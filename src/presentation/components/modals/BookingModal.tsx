@@ -26,7 +26,7 @@ export function BookingModal({
   engagementTrack,
 }: BookingModalProps) {
   const [copied, setCopied] = useState(false);
-  const [timestamp] = useState(() => new Date().toUTCString());
+  const timestampRef = useRef<string>(new Date().toUTCString());
   const modalRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -80,6 +80,7 @@ export function BookingModal({
 
   useEffect(() => {
     if (isOpen) {
+      timestampRef.current = new Date().toUTCString();
       triggerRef.current = document.activeElement as HTMLElement | null;
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
@@ -232,7 +233,7 @@ export function BookingModal({
                 Transmission Timestamp:
               </span>
               <span style={{ fontFamily: 'var(--font-mono), monospace', fontSize: '11px', color: '#FFFFFF' }} className="tabular-nums">
-                {timestamp}
+                {timestampRef.current}
               </span>
             </div>
 

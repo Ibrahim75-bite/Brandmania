@@ -302,7 +302,7 @@ describe('UX Laws & Legal Compliance Verification Suite', () => {
       const cardPath = path.join(rootDir, 'src/presentation/components/compliance/CorporateEntityCard.tsx');
       expect(fs.existsSync(cardPath)).toBe(true);
 
-      const footerContent = fs.readFileSync(path.join(rootDir, 'src/presentation/components/layout/Header.tsx'), 'utf-8');
+      const footerContent = fs.readFileSync(path.join(rootDir, 'src/presentation/components/layout/Footer.tsx'), 'utf-8');
       expect(footerContent).toContain('operatingEntity');
       expect(footerContent).toContain('protocolRef');
     });

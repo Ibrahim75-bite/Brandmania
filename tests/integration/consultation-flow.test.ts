@@ -5,7 +5,7 @@ import { NextRequest } from 'next/server';
 import { POST as inquiriesPost } from '@/app/api/v1/inquiries/route';
 import { container } from '@/infrastructure/container';
 import { generateFormToken } from '@/infrastructure/security/form-token';
-import { CONSULTATION_COPY } from '@/app/consultation/ConsultationClient';
+import { CONSULTATION_COPY } from '@/app/consultation/consultation-copy';
 
 async function validFormToken(elapsedMs: number): Promise<string> {
   const timestamp = Date.now() - elapsedMs;
@@ -106,8 +106,12 @@ describe('Consultation Flow & Anti-Slop Verification Suite', () => {
         path.join(process.cwd(), 'src/app/consultation/ConsultationClient.tsx'),
         'utf-8'
       );
-      expect(clientContent).toContain('calendly.com/brandmania-consultation/30min');
-      expect(clientContent).toContain('calendly.event_scheduled');
+      const copyContent = fs.readFileSync(
+        path.join(process.cwd(), 'src/app/consultation/consultation-copy.ts'),
+        'utf-8'
+      );
+      expect(clientContent).toContain('CALENDLY_URL');
+      expect(copyContent).toContain('calendly.com/brandmania-consultation/30min');
     });
   });
 

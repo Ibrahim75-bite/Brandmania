@@ -1,19 +1,9 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { LockKey, ShieldCheck, Sparkle } from '@phosphor-icons/react/dist/ssr';
 import { Container } from '@/presentation/components/layout/Container';
+import { QualificationFormLoader } from '@/presentation/components/forms/QualificationFormLoader';
 import styles from './QualificationSection.module.css';
-
-const QualificationForm = dynamic(
-  () =>
-    import('@/presentation/components/forms/QualificationForm').then(
-      (mod) => mod.QualificationForm
-    ),
-  { ssr: false }
-);
 
 export const QualificationSection: React.FC = () => {
   const faqs = [
@@ -112,7 +102,7 @@ export const QualificationSection: React.FC = () => {
 
           {}
           <div className={styles.rightCol}>
-            <QualificationForm />
+            <QualificationFormLoader />
           </div>
         </div>
       </Container>

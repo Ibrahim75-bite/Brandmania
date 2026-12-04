@@ -3,19 +3,42 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { LEGAL_CONTENT } from '@/content/legal';
+import { COOKIE_CONSENT_KEY } from './consent';
 
-export const COOKIE_CONSENT_KEY = 'brandmania_cookie_consent';
+export { COOKIE_CONSENT_KEY } from './consent';
 
 export function CookieConsentBanner() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(COOKIE_CONSENT_KEY);
-      if (!stored) {
+    let cancelled = false;
+
+    const reveal = () => {
+      if (cancelled) {
+        return;
+      }
+      try {
+        if (!localStorage.getItem(COOKIE_CONSENT_KEY)) {
+          setIsVisible(true);
+        }
+      } catch {
         setIsVisible(true);
       }
-    } catch {}
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(reveal, { timeout: 2500 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(reveal, 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
   }, []);
 
   const handleAcceptAnalytics = () => {

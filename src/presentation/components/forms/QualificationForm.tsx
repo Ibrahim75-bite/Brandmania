@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback, useOptimistic, useTransition } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useTransition } from 'react';
 import { Input } from '../primitives/Input';
 import { Button } from '../primitives/Button';
 import { Alert } from '../primitives/Alert';
@@ -38,10 +38,7 @@ export function QualificationForm() {
   const [currentStep, setCurrentStep] = useState(1);
   const [, startTransition] = useTransition();
 
-  const [optimisticStep, setOptimisticStep] = useOptimistic(
-    currentStep,
-    (_, next: number) => next
-  );
+  const [visualStep, setVisualStep] = useState(1);
 
   const idempotencyKeyRef = useRef<string>(
     typeof crypto !== 'undefined' && crypto.randomUUID
@@ -153,11 +150,15 @@ export function QualificationForm() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    try {
-      const draft = captureSnapshot();
-      sessionStorage.setItem('brandmania_consultation_draft', JSON.stringify(draft));
-    } catch {
-    }
+
+    const timer = setTimeout(() => {
+      try {
+        const draft = captureSnapshot();
+        sessionStorage.setItem('brandmania_consultation_draft', JSON.stringify(draft));
+      } catch {}
+    }, 400);
+
+    return () => clearTimeout(timer);
   }, [captureSnapshot]);
 
   useEffect(() => {
@@ -266,7 +267,7 @@ export function QualificationForm() {
 
     runViewTransition(() => {
       startTransition(() => {
-        setOptimisticStep(nextStep);
+        setVisualStep(nextStep);
       });
       setCurrentStep(nextStep);
     });
@@ -283,7 +284,7 @@ export function QualificationForm() {
 
     runViewTransition(() => {
       startTransition(() => {
-        setOptimisticStep(prevStep);
+        setVisualStep(prevStep);
       });
       setCurrentStep(prevStep);
     });
@@ -414,7 +415,7 @@ export function QualificationForm() {
     }
   };
 
-  const completionPercent = optimisticStep === 1 ? 33 : optimisticStep === 2 ? 66 : 100;
+  const completionPercent = visualStep === 1 ? 33 : visualStep === 2 ? 66 : 100;
 
   return (
     <>
@@ -422,7 +423,7 @@ export function QualificationForm() {
         {}
         <div className={styles.goalGradientContainer} aria-hidden="true">
           <div className={styles.goalGradientHeader}>
-            <span className="tabular-nums">STEP 0{optimisticStep} OF 03 &bull; {completionPercent}% COMPLETE</span>
+            <span className="tabular-nums">STEP 0{visualStep} OF 03 &bull; {completionPercent}% COMPLETE</span>
             <span className={`${styles.goalGradientPercentage} tabular-nums`}>{completionPercent}%</span>
           </div>
           <div className={styles.goalGradientTrack}>
@@ -435,15 +436,15 @@ export function QualificationForm() {
 
         {}
         <div className={styles.stepIndicator} role="navigation" aria-label="Consultation form steps">
-          <div className={`${styles.stepPill} ${optimisticStep === 1 ? styles.activeStepPill : ''}`}>
+          <div className={`${styles.stepPill} ${visualStep === 1 ? styles.activeStepPill : ''}`}>
             <span className={`${styles.stepNumber} tabular-nums`}>01</span>
             <span>Profile &amp; Engagement Track</span>
           </div>
-          <div className={`${styles.stepPill} ${optimisticStep === 2 ? styles.activeStepPill : ''}`}>
+          <div className={`${styles.stepPill} ${visualStep === 2 ? styles.activeStepPill : ''}`}>
             <span className={`${styles.stepNumber} tabular-nums`}>02</span>
             <span>Diagnostic Focus</span>
           </div>
-          <div className={`${styles.stepPill} ${optimisticStep === 3 ? styles.activeStepPill : ''}`}>
+          <div className={`${styles.stepPill} ${visualStep === 3 ? styles.activeStepPill : ''}`}>
             <span className={`${styles.stepNumber} tabular-nums`}>03</span>
             <span>Executive Contact</span>
           </div>
@@ -465,7 +466,7 @@ export function QualificationForm() {
               padding: 0,
               margin: '-1px',
               overflow: 'hidden',
-              clip: 'rect(0, 0, 0, 0)',
+              clipPath: 'inset(50%)',
               whiteSpace: 'nowrap',
               border: 0,
             }}
@@ -484,7 +485,7 @@ export function QualificationForm() {
           </div>
 
           {}
-          {optimisticStep === 1 && (
+          {visualStep === 1 && (
             <div className={styles.stepContainer}>
               {}
               <div className={styles.fieldGroup}>
@@ -593,7 +594,7 @@ export function QualificationForm() {
           )}
 
           {}
-          {optimisticStep === 2 && (
+          {visualStep === 2 && (
             <div className={styles.stepContainer}>
               <div className={styles.fieldGroup}>
                 <label htmlFor="challenge-select" className={styles.fieldLabel}>Primary Strategic Discipline Needed</label>
@@ -634,7 +635,7 @@ export function QualificationForm() {
           )}
 
           {}
-          {optimisticStep === 3 && (
+          {visualStep === 3 && (
             <div className={styles.stepContainer}>
               <div className={styles.grid2}>
                 <Input

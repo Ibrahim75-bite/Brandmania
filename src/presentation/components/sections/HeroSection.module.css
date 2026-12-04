@@ -1,11 +1,10 @@
 .heroSection {
   position: relative;
   width: 100%;
-  min-height: 90vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: linear-gradient(165deg, #1C0633 0%, #160429 55%, #0D0118 100%);
+  background: radial-gradient(ellipse at 50% 35%, rgba(200, 130, 255, 0.14) 0%, rgba(13, 1, 24, 0) 70%), linear-gradient(165deg, #1C0633 0%, #160429 55%, #0D0118 100%);
   color: var(--ink-primary, #FAF7FF);
   border-bottom: 1px solid rgba(200, 130, 255, 0.16);
   padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 5rem);
@@ -71,13 +70,6 @@
   letter-spacing: -0.02em;
   color: #FAF7FF;
   margin: 0 0 1.5rem 0;
-}
-
-.headlineItalic {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  color: #C882FF;
 }
 
 .lead {
@@ -259,13 +251,6 @@
   gap: 0.35rem;
 }
 
-.disciplineNum {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  color: #C882FF;
-  letter-spacing: 0.08em;
-}
-
 .disciplineName {
   font-family: var(--font-serif), Georgia, serif;
   font-size: 1.25rem;
@@ -313,16 +298,6 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #A8A0B8;
-}
-
-.materialityTexture {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  mask-image: radial-gradient(circle at 50% 40%, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 75%);
-  -webkit-mask-image: radial-gradient(circle at 50% 40%, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 75%);
 }
 
 @media (max-width: 1024px) {

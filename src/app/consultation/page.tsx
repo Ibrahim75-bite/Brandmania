@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
+import { ConsultationHero } from './ConsultationHero';
 import { ConsultationClient } from './ConsultationClient';
 
 export const metadata: Metadata = constructMetadata({
@@ -18,6 +19,7 @@ export default function ConsultationPage() {
         <div style={{ minHeight: '100vh', backgroundColor: '#0D0118' }} />
       }
     >
+      <ConsultationHero />
       <ConsultationClient />
     </Suspense>
   );

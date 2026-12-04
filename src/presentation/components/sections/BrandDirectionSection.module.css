@@ -6,6 +6,8 @@
   border-bottom: 1px solid rgba(13, 1, 24, 0.14);
   padding: clamp(5rem, 9vw, 8.5rem) 0;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }
 
 .grid {

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Script from 'next/script';
-import { COOKIE_CONSENT_KEY } from '../compliance/CookieConsentBanner';
+import { COOKIE_CONSENT_KEY } from '../compliance/consent';
 
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;

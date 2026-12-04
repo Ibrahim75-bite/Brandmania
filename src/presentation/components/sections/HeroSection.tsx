@@ -1,10 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
 import { Container } from '@/presentation/components/layout/Container';
 import { BrandEye } from '@/presentation/components/primitives/BrandEye';
-import { BLUR_PLACEHOLDERS } from '@/content/blurPlaceholders';
 import styles from './HeroSection.module.css';
 
 export const HeroSection: React.FC = () => {
@@ -105,19 +103,6 @@ export const HeroSection: React.FC = () => {
             <span className={styles.metricValue}>Confidential Governance</span>
             <span className={styles.metricLabel}>Protected Under Bilateral Mutual NDA</span>
           </div>
-        </div>
-
-        <div className={styles.materialityTexture} aria-hidden="true">
-          <Image
-            src="/brand/textures/brandmania-cover-clean.jpg"
-            alt="BRANDMANIA — Liquid violet marble materiality, high-craft brand monograph and visual identity artifact"
-            fill
-            sizes="100vw"
-            priority
-            placeholder="blur"
-            blurDataURL={BLUR_PLACEHOLDERS.coverClean}
-            style={{ objectFit: 'cover', opacity: 0.14, mixBlendMode: 'screen', pointerEvents: 'none' }}
-          />
         </div>
       </Container>
     </section>

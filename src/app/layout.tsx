@@ -2,15 +2,15 @@ import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import React from 'react';
 import '../presentation/styles/globals.css';
-import { Header, Footer } from '@/presentation/components/layout/Header';
+import { Header } from '@/presentation/components/layout/Header';
+import { Footer } from '@/presentation/components/layout/Footer';
 import { ErrorBoundary } from '@/presentation/components/feedback/ErrorBoundary';
-import { CookieConsentBanner } from '@/presentation/components/compliance/CookieConsentBanner';
+import { DeferredConsentBanner } from '@/presentation/components/compliance/DeferredConsentBanner';
 import { AnalyticsProvider } from '@/presentation/components/analytics/AnalyticsProvider';
 import { SmoothScroll } from '@/presentation/components/layout/SmoothScroll';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 import { StructuredData } from '@/presentation/components/seo/StructuredData';
 import { SkipToContent } from '@/presentation/components/navigation/SkipToContent';
-import { BrandEyeGlyph } from '@/presentation/components/primitives/BrandEyeGlyph';
 
 const instrumentSerif = Instrument_Serif({
   weight: '400',
@@ -32,6 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = constructMetadata();
@@ -64,7 +65,6 @@ export default function RootLayout({
         }}
       >
         <SkipToContent />
-        <BrandEyeGlyph />
         <AnalyticsProvider>
           <StructuredData />
           <SmoothScroll />
@@ -75,7 +75,7 @@ export default function RootLayout({
             </ErrorBoundary>
           </main>
           <Footer />
-          <CookieConsentBanner />
+          <DeferredConsentBanner />
         </AnalyticsProvider>
       </body>
     </html>

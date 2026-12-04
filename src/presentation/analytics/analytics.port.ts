@@ -13,7 +13,8 @@ export type AnalyticsEventType =
   | 'consultation_submitted'
   | 'booking_initiated'
   | 'booking_completed'
-  | 'outbound_contact_click';
+  | 'outbound_contact_click'
+  | 'ui_error';
 
 export interface AnalyticsEvent {
   type: AnalyticsEventType;

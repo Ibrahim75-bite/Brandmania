@@ -5,6 +5,8 @@
   background: linear-gradient(165deg, #15002C 0%, #0D011A 50%, #07000F 100%);
   border-bottom: 1px solid rgba(200, 130, 255, 0.16);
   overflow: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }
 
 .marker {

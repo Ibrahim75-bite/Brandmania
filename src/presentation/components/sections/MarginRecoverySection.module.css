@@ -5,6 +5,8 @@
   border-bottom: 1px solid rgba(200, 130, 255, 0.16);
   padding: clamp(4.5rem, 8vw, 8rem) 0;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }
 
 .headerBlock {
@@ -35,13 +37,6 @@
   color: #FAF7FF;
   margin: 0 0 1rem 0;
   max-width: 1100px;
-}
-
-.headlineItalic {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  color: #C882FF;
 }
 
 .subhead {

@@ -1,102 +1,12 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { CONSULTATION_COPY, CALENDLY_URL } from './consultation-copy';
 import styles from './Consultation.module.css';
-
-export const CONSULTATION_COPY = {
-  eyebrow: '★★★★★ Proven across the UK, US & UAE • $700K+/yr brands',
-  headline: 'In 30 minutes, see the 2–3 hidden leaks costing you sales—without spending a dollar more on ads',
-  subheadline:
-    'I already reviewed your business and recorded a short video on where buyers hesitate. On this free 1-on-1 call, we will walk through those findings and show you how to use the custom checklist I sent to your inbox.',
-  founderName: 'Ibrahim Badreldin',
-  founderRole: 'Brand Growth Strategist • Online Sales, Marketing & Advertising',
-  founderGeography: 'UK · US · UAE',
-  founderTrackRecord:
-    '7 Years Leading Online Sales, Marketing & Advertising — James Allen Jewellery & Silvia Tcherassi',
-  heroCta: 'Discover what is holding you back →',
-  heroMicrocopy: [
-    '✓ Free 30-Min 1-on-1 Working Session',
-    '✓ Google Meet or Zoom (US ET)',
-    '✓ Strictly Unrecorded',
-    '✓ Zero Sales Pitch',
-  ],
-  agendaEyebrow: 'Working Agenda',
-  agendaHeading: 'What happens on our 30-minute call',
-  agendaPillars: [
-    {
-      num: '01',
-      tag: 'Your 2–3 Video Findings',
-      title: 'Unpacking Your Business Teardown',
-      desc: 'We walk directly through the 2–3 positioning, ad performance, or conversion issues I flagged in your personalized video and what they mean for your revenue.',
-    },
-    {
-      num: '02',
-      tag: 'Unspoken Stress Points',
-      title: 'Naming Hidden Industry Bottlenecks',
-      desc: 'We isolate the day-to-day friction points you feel—like rising ad costs, buyer hesitation, or discount pressure—and pinpoint their actual root cause.',
-    },
-    {
-      num: '03',
-      tag: 'Your Custom Checklist',
-      title: 'Applying Your Email Action Material',
-      desc: 'I show you step-by-step how to implement the custom templates and checklists named in my email so your team gets immediate value from this meeting.',
-    },
-  ],
-  qualificationNote:
-    'Built for established online and high-ticket brands doing $700,000+ in annual sales looking to increase profit—not businesses struggling to survive.',
-  proofEyebrow: 'Verified Track Record',
-  proofHeading: 'Tested across market-leading retail, luxury fashion, and high-ticket services',
-  caseDossiers: [
-    {
-      brand: 'James Allen Jewellery',
-      role: 'Brand Growth Strategist • Online Sales, Marketing & Advertising',
-      scope: 'Scope: Online Retail • Luxury Consumer Goods • Full-Funnel Growth',
-      metrics: [
-        { label: 'Average Order Value', value: '+$2,400' },
-        { label: 'Monthly Off-Season Sales', value: '$780,000+' },
-      ],
-      summary:
-        'Helped lead the online jewellery market with a +$2,400 average order value and over $780,000 in monthly off-season sales by fixing how buyers perceived trust and value before checkout.',
-    },
-    {
-      brand: 'Silvia Tcherassi',
-      role: 'Brand Positioning & Commercial Growth Strategy',
-      scope: 'Scope: Luxury Positioning • Full-Price Conversion Flow',
-      metrics: [],
-      summary:
-        'Clarified luxury brand positioning and online buying flow so high-ticket shoppers bought at full price without waiting for markdowns.',
-    },
-    {
-      brand: 'High-Ticket Service & E-Commerce Brands',
-      role: 'Commercial & Brand Positioning Advisor',
-      scope: 'Scope: D2C Stores ($700K+/yr) • Affluent-Market Service Businesses',
-      metrics: [],
-      summary:
-        'Built clear market positioning and lead systems for established D2C stores and high-ticket service companies targeting affluent demographics.',
-    },
-  ],
-  bookingHeading: 'Select a 30-Minute Time Slot',
-  bookingMeta:
-    'Default Timezone: US Eastern Time (ET) • Conferencing: Google Meet or Zoom • Strictly Unrecorded',
-  customFallbackHeading:
-    "Can't find a time that fits your schedule? Request a custom slot",
-  customFallbackNote:
-    'Submitting this form requests a manual calendar invitation for one of your preferred times—it is not an instant automated booking.',
-  customFallbackCta:
-    'Discover what is holding you back – Request Custom Time →',
-  stickyPrompt:
-    'Ready to unpack the 2–3 findings from your business review?',
-  stickyCta: 'Discover what is holding you back →',
-};
-
-const CALENDLY_URL =
-  'https://calendly.com/brandmania-consultation/30min?hide_gdpr_banner=1&hide_landing_page_details=1&background_color=120321&text_color=faf7ff&primary_color=c882ff';
 
 export function ConsultationClient() {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -113,67 +23,65 @@ export function ConsultationClient() {
 
   const [isStickyVisible, setIsStickyVisible] = useState(false);
   const [calendlyLoaded, setCalendlyLoaded] = useState(false);
+  const [bookingIntersecting, setBookingIntersecting] = useState(false);
 
-  const heroCtaRef = useRef<HTMLAnchorElement | null>(null);
   const bookingStageRef = useRef<HTMLElement | null>(null);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const heroPastRef = useRef<boolean>(false);
   const startTimeRef = useRef<number>(Date.now());
 
+  const bookingObserverRef = useRef<IntersectionObserver | null>(null);
+
+  const updateStickyState = useCallback(() => {
+    setIsStickyVisible(heroPastRef.current && !bookingIntersecting);
+  }, [bookingIntersecting]);
+
   useEffect(() => {
-    let heroPast = false;
-    let bookingIntersecting = false;
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
 
-    const updateStickyState = () => {
-      if (heroPast && !bookingIntersecting) {
-        setIsStickyVisible(true);
-      } else {
-        setIsStickyVisible(false);
-      }
-    };
-
-    const heroObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        heroPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        updateStickyState();
+        for (const entry of entries) {
+          heroPastRef.current = !entry.isIntersecting;
+          updateStickyState();
+        }
       },
       { threshold: 0 }
     );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [updateStickyState]);
 
-    const bookingObserver = new IntersectionObserver(
+  useEffect(() => {
+    const bookingStage = bookingStageRef.current;
+    if (!bookingStage) return;
+
+    const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        bookingIntersecting = entry.isIntersecting;
-        updateStickyState();
+        for (const entry of entries) {
+          setBookingIntersecting(entry.isIntersecting);
+          updateStickyState();
+        }
       },
       { threshold: 0.1 }
     );
+    observer.observe(bookingStage);
+    bookingObserverRef.current = observer;
+    return () => observer.disconnect();
+  }, [updateStickyState]);
 
-    if (heroCtaRef.current) heroObserver.observe(heroCtaRef.current);
-    if (bookingStageRef.current) bookingObserver.observe(bookingStageRef.current);
-
-    return () => {
-      heroObserver.disconnect();
-      bookingObserver.disconnect();
-    };
+  const attachBookingObserver = useCallback((node: HTMLElement | null) => {
+    bookingStageRef.current = node;
+    if (node && bookingObserverRef.current) {
+      bookingObserverRef.current.observe(node);
+    }
   }, []);
 
-  useEffect(() => {
-    const handleMessage = (e: MessageEvent) => {
-      if (e.data && e.data.event === 'calendly.event_scheduled') {
-        router.push('/consultation/thank-you?type=booked');
-      }
-    };
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, [router]);
-
-  const scrollToBooking = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (bookingStageRef.current) {
-      bookingStageRef.current.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      const el = document.getElementById('booking-stage');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+  const scrollToBooking = () => {
+    const el = document.getElementById('booking-stage');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -224,14 +132,6 @@ export function ConsultationClient() {
       .filter(Boolean)
       .join('\n');
 
-    const formInitToken =
-      typeof document !== 'undefined'
-        ? document.cookie
-            .split('; ')
-            .find((row) => row.startsWith('bm_form_init='))
-            ?.split('=')[1]
-        : null;
-
     const payload = {
       clientName: name.trim(),
       companyName: `${name.trim()} (Custom Time)`,
@@ -246,7 +146,7 @@ export function ConsultationClient() {
       questions: questions.trim(),
       company_fax_number: companyFaxNumber,
       submissionDurationMs,
-      consentAccepted: true,
+      consentAccepted,
       message: structuredMessage,
     };
 
@@ -257,7 +157,6 @@ export function ConsultationClient() {
           'Content-Type': 'application/json',
           'Idempotency-Key':
             'custom_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9),
-          ...(formInitToken ? { 'x-form-token': formInitToken } : {}),
         },
         body: JSON.stringify(payload),
       });
@@ -279,59 +178,7 @@ export function ConsultationClient() {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <section className={styles.heroSection}>
-          <div className={styles.eyebrow}>
-            {CONSULTATION_COPY.eyebrow}
-          </div>
-
-          <h1 className={styles.headline}>
-            {CONSULTATION_COPY.headline}
-          </h1>
-
-          <p className={styles.subheadline}>
-            {CONSULTATION_COPY.subheadline}
-          </p>
-
-          <div className={styles.founderBar}>
-            <div className={styles.founderPortraitFrame}>
-              <Image
-                src="/brand/founder/ibrahim-portrait-bw.jpg"
-                alt="Ibrahim Badreldin, Brand Growth Strategist"
-                width={72}
-                height={72}
-                className={styles.founderPortrait}
-                priority
-              />
-            </div>
-            <div className={styles.founderInfo}>
-              <div className={styles.founderName}>
-                {CONSULTATION_COPY.founderName}
-              </div>
-              <div className={styles.founderRole}>
-                {CONSULTATION_COPY.founderRole}
-              </div>
-              <div className={styles.founderTrack}>
-                {CONSULTATION_COPY.founderTrackRecord}
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.heroCtaWrap}>
-            <a
-              ref={heroCtaRef}
-              href="#booking-stage"
-              onClick={scrollToBooking}
-              className={styles.heroCta}
-            >
-              {CONSULTATION_COPY.heroCta}
-            </a>
-            <div className={styles.heroMicrocopyStrip}>
-              {CONSULTATION_COPY.heroMicrocopy.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </div>
-        </section>
+        <div ref={sentinelRef} style={{ height: 0 }} />
 
         <section className={styles.agendaSection}>
           <div className={styles.sectionHeader}>
@@ -352,9 +199,7 @@ export function ConsultationClient() {
                 <h3 className={styles.agendaPillarTitle}>
                   {pillar.title}
                 </h3>
-                <p className={styles.agendaPillarDesc}>
-                  {pillar.desc}
-                </p>
+                <p className={styles.agendaPillarDesc}>{pillar.desc}</p>
               </div>
             ))}
           </div>
@@ -405,7 +250,7 @@ export function ConsultationClient() {
 
         <section
           id="booking-stage"
-          ref={bookingStageRef}
+          ref={attachBookingObserver}
           className={styles.bookingStageSection}
         >
           <div className={styles.bookingStageHeader}>

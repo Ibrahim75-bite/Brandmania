@@ -79,13 +79,20 @@ export function VSLPlayer({
             </div>
           </div>
         ) : (
-          <iframe
-            className={styles.videoFrame}
-            src={videoUrl || 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1'}
-            title={headline}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          videoUrl ? (
+            <iframe
+              className={styles.videoFrame}
+              src={videoUrl}
+              title={headline}
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <div className={styles.fallbackFrame}>
+              <span className={styles.fallbackLabel}>Executive Briefing Unavailable</span>
+              <span className={styles.fallbackNote}>Strategic briefing video not configured.</span>
+            </div>
+          )
         )}
       </div>
     </div>

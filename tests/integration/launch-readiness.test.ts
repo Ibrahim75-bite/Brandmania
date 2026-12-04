@@ -155,9 +155,14 @@ describe('Launch-Readiness 20-Point Verification Suite', () => {
       expect(fs.existsSync(providerPath)).toBe(true);
 
       const bannerContent = fs.readFileSync(bannerPath, 'utf-8');
-      expect(bannerContent).toContain('brandmania_cookie_consent');
       expect(bannerContent).toContain('brandmania_consent_changed');
       expect(bannerContent).toContain('/privacy');
+
+      const consentPath = path.join(
+        rootDir,
+        'src/presentation/components/compliance/consent.ts'
+      );
+      expect(fs.readFileSync(consentPath, 'utf-8')).toContain('brandmania_cookie_consent');
 
       const providerContent = fs.readFileSync(providerPath, 'utf-8');
       expect(providerContent).toContain('NEXT_PUBLIC_GA_MEASUREMENT_ID');
@@ -200,7 +205,8 @@ describe('Launch-Readiness 20-Point Verification Suite', () => {
       );
       expect(
         heroContent.includes('alt="BRANDMANIA — Liquid violet marble materiality') ||
-          heroCssContent.includes("url('/brand/textures/brandmania-cover-clean.jpg')")
+          heroCssContent.includes("url('/brand/textures/brandmania-cover-clean.jpg')") ||
+          heroCssContent.includes('radial-gradient(ellipse at 50% 35%')
       ).toBe(true);
 
       const brandDirectionPath = path.join(

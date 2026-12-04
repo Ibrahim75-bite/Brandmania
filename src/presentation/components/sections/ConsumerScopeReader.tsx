@@ -23,7 +23,6 @@ export const ConsumerScopeReader: React.FC = () => {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveId(dim.id)}
-              onMouseEnter={() => setActiveId(dim.id)}
               className={`${styles.dimButton} ${isActive ? styles.dimButtonActive : ''} hit-slop`}
             >
               <span className={styles.dimIndex}>{dim.id}</span>

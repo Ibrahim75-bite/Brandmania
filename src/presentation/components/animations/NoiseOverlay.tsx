@@ -19,19 +19,23 @@ export const NoiseOverlay: React.FC<NoiseOverlayProps> = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const canvasSize = 128;
-
-    canvas.width = canvasSize * dpr;
-    canvas.height = canvasSize * dpr;
-    canvas.style.width = `${canvasSize}px`;
-    canvas.style.height = `${canvasSize}px`;
-    ctx.scale(dpr, dpr);
-
+    let executed = false;
     const drawGrain = () => {
+      if (executed) return;
+      executed = true;
+
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const canvasSize = 128;
+
+      canvas.width = canvasSize * dpr;
+      canvas.height = canvasSize * dpr;
+      canvas.style.width = `${canvasSize}px`;
+      canvas.style.height = `${canvasSize}px`;
+      ctx.scale(dpr, dpr);
+
       const imageData = ctx.createImageData(canvasSize, canvasSize);
       const data = imageData.data;
       const len = data.length;
@@ -47,24 +51,18 @@ export const NoiseOverlay: React.FC<NoiseOverlayProps> = ({
       ctx.putImageData(imageData, 0, 0);
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            requestIdleCallback(drawGrain, { timeout: 1500 });
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0 }
-    );
-
-    observer.observe(canvas);
-    document.addEventListener('visibilitychange', () => {});
+    window.addEventListener('scroll', drawGrain, { once: true, passive: true });
+    window.addEventListener('wheel', drawGrain, { once: true, passive: true });
+    window.addEventListener('touchstart', drawGrain, { once: true, passive: true });
+    window.addEventListener('pointermove', drawGrain, { once: true, passive: true });
+    window.addEventListener('keydown', drawGrain, { once: true, passive: true });
 
     return () => {
-      document.removeEventListener('visibilitychange', () => {});
-      observer.disconnect();
+      window.removeEventListener('scroll', drawGrain);
+      window.removeEventListener('wheel', drawGrain);
+      window.removeEventListener('touchstart', drawGrain);
+      window.removeEventListener('pointermove', drawGrain);
+      window.removeEventListener('keydown', drawGrain);
     };
   }, [patternAlpha]);
 
@@ -75,4 +73,4 @@ export const NoiseOverlay: React.FC<NoiseOverlayProps> = ({
       aria-hidden="true"
     />
   );
-}
+};
