@@ -12,7 +12,7 @@ import { PainPointCard } from '@/presentation/components/primitives/PainPointCar
 import { StatBlock } from '@/presentation/components/primitives/StatBlock';
 import { ProofQuote } from '@/presentation/components/primitives/ProofQuote';
 import { Check } from '@phosphor-icons/react/dist/ssr';
-import { QualificationForm } from '@/presentation/components/forms/QualificationForm';
+import { QualificationFormLoader } from '@/presentation/components/forms/QualificationFormLoader';
 import dynamic from 'next/dynamic';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 
@@ -527,7 +527,7 @@ export default async function FunnelPage({ params }: FunnelPageProps) {
             </p>
           </div>
 
-          <QualificationForm />
+          <QualificationFormLoader />
         </Container>
       </Section>
     </div>

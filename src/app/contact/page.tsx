@@ -4,7 +4,7 @@ import { Container } from '@/presentation/components/layout/Container';
 import { Section } from '@/presentation/components/layout/Section';
 import { Badge } from '@/presentation/components/primitives/Badge';
 import { BrandEye } from '@/presentation/components/primitives/BrandEye';
-import { QualificationForm } from '@/presentation/components/forms/QualificationForm';
+import { QualificationFormLoader } from '@/presentation/components/forms/QualificationFormLoader';
 
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 
@@ -50,7 +50,7 @@ export default function ContactPage() {
 
       <Section spacing="xl">
         <Container>
-          <QualificationForm />
+          <QualificationFormLoader />
         </Container>
       </Section>
     </div>

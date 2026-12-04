@@ -24,10 +24,10 @@
 **BRANDMANIA** is an enterprise-grade digital flagship designed for high-ticket commercial brand transformation, market perception arbitrage, and margin recovery. 
 
 Rejecting generic SaaS templates and noisy component libraries, the experience follows a disciplined **Swiss Editorial Aesthetic** inspired by classic European editorial design and platforms like `refs.gallery`:
-- Razor-sharp `0px` architectural hairline grids (`1px solid rgba(255, 255, 255, 0.08)`).
+- Razor-sharp `0px` architectural hairline grids (`1px solid rgba(200, 130, 255, 0.16)`).
 - Continuous squircle corners (`6px`) with optical `1px` inner highlights for floating controls.
-- High-contrast obsidian (`#070709`), alabaster surface treatments (`#F3F0EA`), and muted imperial/neon violet accents (`#160029` / `#C882FF`).
-- Editorial typography pairing `Instrument Serif` (Display), `Inter` (Sans), and `JetBrains Mono` (Data/Coordinates).
+- Velvet Imperial Plum-Violet ground (`#0D0118` / `#1A0033`) with ultraviolet white ink (`#FAF7FF`), lavender editorial body (`#C4B8D8`), and electric lilac accents (`#C882FF`).
+- Editorial typography pairing `Instrument Serif` (Display), `Plus Jakarta Sans` (Sans), and `JetBrains Mono` (Data/Coordinates).
 - Uncropped, authentic high-resolution master artboards presented without artificial device bezels or letterboxing.
 
 ---
@@ -42,7 +42,7 @@ The flagship experience is structured into 10 cohesive frames, accessible via sc
 | `02` | **Worldview Manifesto** | Anti-commoditization doctrine, institutional pricing certainty, and commercial sovereignty. |
 | `03` | **The Commercial Divide** | Direct comparative matrix contrasting category command vs. margin erosion. |
 | `04` | **Integrated System** | 6 synchronized operational disciplines (Brand Strategy, Visual Systems, Campaign Infrastructure, Media Architecture, AI Ops, and Performance Engineering). |
-| `05` | **Brand Direction** | Defensible visual and narrative standards with authentic artboard exhibitions on alabaster surfaces. |
+| `05` | **Brand Direction** | Defensible visual and narrative standards with authentic artboard exhibitions on regal amethyst exhibition stages. |
 | `06` | **Margin Recovery** | 6 enterprise audit stages featuring the **Amazon Safe Triangle** cursor suppression pattern for seamless diagonal navigation. |
 | `07` | **Consumer Scope** | 7 behavioral dimensions of executive and high-ticket customer acquisition with dynamic thesis inspector. |
 | `08` | **Selected Artifacts** | Authentic campaign lookbook viewer with keyboard navigation (`←`/`→`), adjacent asset preloading, and full SSR DOM crawlability. |
@@ -114,8 +114,8 @@ The platform implements 20 sophisticated micro-UX and engineering patterns:
 10. **#4 Contextual Shortcut Hints**: Fine-pointer desktop devices display subtle `JetBrains Mono` `<kbd>` badges (`⌘K` for index, `1`/`2` for hero perspective, `←`/`→` for gallery slides, `⌘Z` for undo, and `↵` for progression).
 
 ### Group 4: Perceived Performance & Motion
-11. **#8 BlurHash / LQIP Placeholders**: Deterministic obsidian/imperial violet base64 SVG data-URIs for every authentic brand asset, guaranteeing zero layout shift or blank flashes.
-12. **#1 Architectural Skeleton Loaders**: Subdued obsidian-to-violet directional shimmers (`1.8s` ease) with `1px` hairlines for asynchronous states.
+11. **#8 BlurHash / LQIP Placeholders**: Deterministic plum/imperial-violet base64 SVG data-URIs for every authentic brand asset, guaranteeing zero layout shift or blank flashes.
+12. **#1 Architectural Skeleton Loaders**: Subdued plum-to-violet directional shimmers (`1.8s` ease) with `1px` hairlines for asynchronous states.
 13. **#6 Stale-While-Revalidate (SWR) Caching**: Edge cache headers (`s-maxage=3600, stale-while-revalidate=86400`) configured for static assets, legal documents, and `/llms*.txt` endpoints; `sessionStorage` hydration preserves in-progress consultation drafts across reloads.
 14. **#7 Pre-Rendering & Preloading**: Static site generation (`SSG`) across all primary routes, `priority` high-fetch on hero art, and programmatic background preloading of adjacent lookbook slides.
 15. **#9 Native View Transitions**: Smooth morphing between states via `document.startViewTransition`, respecting user accessibility preferences (`prefers-reduced-motion`).
@@ -141,17 +141,18 @@ The platform includes first-class endpoints for Large Language Models (LLMs), AI
 
 ## Design System & Aesthetic
 
-### Color Palette
-- **Base Obsidian**: `#070709` — Primary background and terminal depth.
-- **Surface Elevation**: `#0B0B0E` — Section and container surface elevation.
-- **Alabaster Contrast**: `#F3F0EA` — Authentic paper surface for high-contrast artboard exhibition.
-- **Deep Imperial Violet**: `#160029` — Shadow depth, gradient midpoints, and brand resonance.
-- **Neon Accent Violet**: `#C882FF` — High-visibility micro-highlights, focus states, and active indicators.
+### Color Palette — Imperial Plum-Violet
+- **Ground Primary**: `#0D0118` — Deep midnight eggplant base and terminal depth.
+- **Ground Imperial**: `#1A0033 → #0D0118` — Atmospheric 165° section gradient.
+- **Ink Primary**: `#FAF7FF` — Warm ultraviolet white for headings and high-contrast labels.
+- **Ink Secondary**: `#C4B8D8` — Lavender-tinted editorial body copy.
+- **Electric Lilac Accent**: `#C882FF` — Eyebrows, focus states, active indicators, and CTA highlights.
+- **Imperial Neon Violet**: `#8E00FA` — High-visibility accent depth.
 
 ### Typography Scales
 - **Display Serif**: `Instrument Serif` (400 weight, italics for editorial emphasis, Georgia fallback).
-- **Interface Sans**: `Inter` (neutral Swiss grotesk typography for structural labels and navigation).
-- **System Monospace**: `JetBrains Mono` (coordinates, index badges, and metadata numerals).
+- **Editorial Sans**: `Plus Jakarta Sans` (warm grotesk typography for structural labels and body copy).
+- **System Monospace**: `JetBrains Mono` (coordinates, index badges, and metadata numerals with `tabular-nums`).
 
 ---
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { IdempotencyStore } from '@/infrastructure/security/idempotency';
-import { isPointInTriangle, sign } from '@/presentation/hooks/useSafeTriangle';
+import { isPointInTriangle, sign } from '@/presentation/utils/pointInTriangle';
 import { CommandMenu } from '@/presentation/components/navigation/CommandMenu';
 import { UndoToast } from '@/presentation/components/primitives/UndoToast';
 
