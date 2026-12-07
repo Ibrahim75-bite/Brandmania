@@ -39,3 +39,18 @@ next-env.d.ts
 # design screenshot captures
 docs/designs/*/screenshots/
 docs/designs/**/screenshots/
+
+# Private artifacts retained locally
+/brandmania_code.md
+/codebase_src.md
+/project_context.md
+/sections_and_styles.md
+/brandmania-brand-assets.zip
+/New Text Document.txt
+/production_grade_website_foundation_plan.md
+
+.env.*
+!.env.example
+!.env.production.example
+!.env.test
+/.superpowers/

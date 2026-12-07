@@ -4,6 +4,7 @@ node_modules
 .gitignore
 .env*.local
 .env
+.env.*
 coverage
 tests
 docs
