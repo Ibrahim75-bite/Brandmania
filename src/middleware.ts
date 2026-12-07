@@ -1,12 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyCsrfOrigin } from './infrastructure/security/guards';
+import { verifyCsrfOrigin } from './infrastructure/security/origins';
 import { generateFormToken } from './infrastructure/security/form-token';
-import {
-  isAllowedHost,
-  isValidSlug,
-  ALLOWED_HOSTS,
-} from './infrastructure/security/vibeShield';
+import { isAllowedHost } from './infrastructure/security/host-policy';
 
 export async function middleware(request: NextRequest) {
   const proto = request.headers.get('x-forwarded-proto');

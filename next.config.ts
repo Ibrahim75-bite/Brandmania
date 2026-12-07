@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
+const isDevelopment = process.env.NODE_ENV === 'development';
+
 const securityHeaders = [
   {
     key: 'X-DNS-Prefetch-Control',
@@ -26,18 +28,24 @@ const securityHeaders = [
     value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
   },
   {
+    key: 'Cross-Origin-Resource-Policy',
+    value: 'same-origin',
+  },
+  {
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://assets.calendly.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob: https:",
-      "connect-src 'self' https: https://assets.calendly.com",
-      "frame-src 'self' https://calendly.com https://*.calendly.com https://cal.com https://*.cal.com https://app.cal.com https://www.youtube-nocookie.com",
+      `script-src 'self'${isDevelopment ? " 'unsafe-eval'" : ''} 'unsafe-inline' https://www.googletagmanager.com`,
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self' data:",
+      "img-src 'self' data: blob:",
+      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com",
+      "frame-src 'self' https://calendly.com https://*.calendly.com",
+      "object-src 'none'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
+      ...(isDevelopment ? [] : ['upgrade-insecure-requests']),
     ].join('; '),
   },
 ];

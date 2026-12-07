@@ -540,7 +540,7 @@ describe('BRANDMANIA 50 PRODUCTION STANDARDS VERIFICATION SUITE', () => {
       expect(isUserInFiftyPercent).toBe(isSameUserConsistent);
     });
 
-    it('Standard #22 & #29: Health check and readiness check include DLQ backlog and circuit breaker status', async () => {
+    it('Standard #22 & #29: Health reports status only and readiness flips when the circuit breaker trips', async () => {
       const repo = new InMemoryInquiryRepository();
       const limiter = new MemoryRateLimiter(100, 60000);
       const clock = new SystemClock();
@@ -551,25 +551,24 @@ describe('BRANDMANIA 50 PRODUCTION STANDARDS VERIFICATION SUITE', () => {
         repo,
         limiter,
         clock,
-        '1.0.0',
         queue,
-        () => circuitTripped,
-        () => ({ MAINTENANCE_MODE: false })
+        () => circuitTripped
       );
 
       const liveness = healthUseCase.getLiveness();
       expect(liveness.status).toBe('healthy');
-      expect(liveness.maintenanceMode).toBe(false);
+      expect(liveness).not.toHaveProperty('version');
+      expect(liveness).not.toHaveProperty('maintenanceMode');
 
       const readyCheck = await healthUseCase.getReadiness();
       expect(readyCheck.status).toBe('ready');
-      expect(readyCheck.checks.circuitBreaker?.tripped).toBe(false);
-      expect(readyCheck.checks.dlq?.deadLetterCount).toBe(0);
+      expect(readyCheck.checks.circuitBreaker.status).toBe('ok');
+      expect(readyCheck.checks.queue.status).toBe('ok');
 
       circuitTripped = true;
       const unreadyCheck = await healthUseCase.getReadiness();
       expect(unreadyCheck.status).toBe('not_ready');
-      expect(unreadyCheck.checks.circuitBreaker?.tripped).toBe(true);
+      expect(unreadyCheck.checks.circuitBreaker.status).toBe('tripped');
     });
   });
 
@@ -701,7 +700,6 @@ describe('BRANDMANIA 50 PRODUCTION STANDARDS VERIFICATION SUITE', () => {
         repo,
         limiter,
         clock,
-        '1.0.0',
         undefined,
         () => isDraining
       );

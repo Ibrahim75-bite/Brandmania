@@ -1,41 +1,7 @@
 
 import crypto from 'crypto';
 
-export function verifyCsrfOrigin(
-  origin: string | null,
-  referer: string | null,
-  allowedOrigins: string[] = []
-): boolean {
-  const allowed = new Set(
-    [
-      process.env.APP_URL,
-      process.env.NEXT_PUBLIC_APP_URL,
-      'http://localhost:3000',
-      'http://127.0.0.1:3000',
-      ...allowedOrigins,
-    ]
-      .filter(Boolean)
-      .map((url) => {
-        try {
-          return new URL(url as string).origin.toLowerCase();
-        } catch {
-          return (url as string).toLowerCase();
-        }
-      })
-  );
-
-  const headerSource = origin || referer;
-  if (!headerSource) {
-    return process.env.NODE_ENV !== 'production';
-  }
-
-  try {
-    const sourceOrigin = new URL(headerSource).origin.toLowerCase();
-    return allowed.has(sourceOrigin);
-  } catch {
-    return false;
-  }
-}
+export { verifyCsrfOrigin } from './origins';
 
 export function verifyJsonContentType(contentType: string | null): boolean {
   if (!contentType) return false;

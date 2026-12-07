@@ -15,7 +15,7 @@ describe('Health & Readiness HTTP Handlers', () => {
     const json = await response.json();
     expect(json.success).toBe(true);
     expect(json.data.status).toBe('healthy');
-    expect(json.data.version).toBe('1.0.0');
+    expect(Object.keys(json.data).sort()).toEqual(['status', 'timestamp']);
     expect(json.meta.requestId).toBe('test-req-health-1');
   });
 
@@ -32,6 +32,11 @@ describe('Health & Readiness HTTP Handlers', () => {
     expect(json.data.status).toBe('ready');
     expect(json.data.checks.persistence.status).toBe('ok');
     expect(json.data.checks.memory.status).toBe('ok');
+    expect(Object.keys(json.data).sort()).toEqual(['checks', 'status', 'timestamp']);
+    expect(Object.keys(json.data.checks).sort()).toEqual(['circuitBreaker', 'memory', 'persistence', 'queue', 'rateLimiter']);
+    for (const check of Object.values(json.data.checks)) {
+      expect(Object.keys(check as object)).toEqual(['status']);
+    }
     expect(json.meta.requestId).toBe('test-req-ready-1');
   });
 });

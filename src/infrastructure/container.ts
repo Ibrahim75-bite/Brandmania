@@ -68,10 +68,8 @@ export class Container {
       this.inquiryRepository,
       this.rateLimiter,
       this.clock,
-      '1.0.0',
       this.jobQueue,
-      () => this.telemetryMonitor.isCircuitBreakerTripped(),
-      () => this.featureFlags.getAllFlags()
+      () => this.telemetryMonitor.isCircuitBreakerTripped()
     );
   }
 

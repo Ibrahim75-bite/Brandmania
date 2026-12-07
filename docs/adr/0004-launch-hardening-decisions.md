@@ -21,8 +21,9 @@ The production-launch audit identified tracked private artifacts, a placeholder 
 | D7 | Legal identity requires owner-supplied registered name, address, jurisdiction, and contact | Engineering cannot attest legal facts. | Awaiting H4; launch blocker |
 | D8 | Sentry and external uptime monitoring | Error reporting needs the owner's DSN and monitoring account. | Awaiting H5 |
 | D9 | Turnstile deferred until keys and measured need exist | Retain the existing intake defenses without fabricating integration credentials. | Deferred |
-| D10 | Remove the unused payment webhook | No payment feature exists. | Decided; implementation L2 |
-| D11 | Readiness reports subsystem status only | Prevent disclosure without adding a new management credential. | Decided; implementation L2 |
+| D10 | Remove the unused payment webhook | No payment feature exists; reviewed route-handler inventory prevents accidental additions. | Decided and implemented (L2 / Phase 1, Task 1.7) |
+| D11 | Readiness reports subsystem status only | Prevent disclosure without adding a new management credential. | Decided and implemented (L2 / Phase 1, Task 1.6) |
+| D12 | Retain exact requested dependency pins and override vulnerable transitive PostCSS | Next 15.5.29 pins PostCSS 8.4.31. Verified 8.5.23 clears the production audit without changing the requested Next version; legacy brace-expansion patched to 1.1.21. | Decided and implemented (L2); full and production audits: zero residual advisories |
 
 ## Consequences
 
