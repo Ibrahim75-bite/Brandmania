@@ -4,6 +4,7 @@ import { POST } from '@/app/api/v1/inquiries/route';
 import { container } from '@/infrastructure/container';
 import { generateFormToken } from '@/infrastructure/security/form-token';
 import { Email } from '@/domain/value-objects/email.vo';
+import { InMemoryInquiryRepository } from '@/infrastructure/persistence/in-memory-inquiry.repository';
 
 const payload = {
   clientName: 'Julian Sterling', companyName: 'Sterling Private Wealth', email: 'julian@sterling.com',
@@ -20,6 +21,7 @@ function request(token: string, key: string) {
 
 describe('Strategic Qualification Inquiry form token verification', () => {
   beforeEach(() => {
+    if (!(container.inquiryRepository instanceof InMemoryInquiryRepository)) throw new Error('Tests require memory persistence');
     container.inquiryRepository.clear();
     container.rateLimiter.clearAll();
   });

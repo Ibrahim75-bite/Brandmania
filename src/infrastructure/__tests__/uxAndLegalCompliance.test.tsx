@@ -20,8 +20,10 @@ import {
   verifyUnsubscribeToken,
   buildExecutiveEmail,
   isEmailSuppressed,
-  emailSuppressionSet,
+  setSuppressionStore,
 } from '@/infrastructure/email/email-templates';
+import { createInMemorySuppressionStore } from '@/infrastructure/email/suppression-store';
+import { generatePrivacyToken } from '@/infrastructure/privacy/privacy-token';
 import { GET as unsubscribeGet, POST as unsubscribePost } from '@/app/api/v1/communications/unsubscribe/route';
 import { POST as deletionRequestPost } from '@/app/api/v1/privacy/deletion-request/route';
 
@@ -29,7 +31,7 @@ describe('UX Laws & Legal Compliance Verification Suite', () => {
   const rootDir = path.resolve(__dirname, '../../../');
 
   beforeEach(() => {
-    emailSuppressionSet.clear();
+    setSuppressionStore(createInMemorySuppressionStore());
   });
 
   describe('Part 1: UX Laws Normalization & Design Tokens', () => {
@@ -168,7 +170,7 @@ describe('UX Laws & Legal Compliance Verification Suite', () => {
       expect(res.status).toBe(200);
       const data = await res.json();
       expect(data.success).toBe(true);
-      expect(isEmailSuppressed(testEmail)).toBe(true);
+      expect(await isEmailSuppressed(testEmail)).toBe(true);
     });
 
     it('Handles POST /api/v1/communications/unsubscribe with JSON body', async () => {
@@ -183,7 +185,7 @@ describe('UX Laws & Legal Compliance Verification Suite', () => {
       expect(res.status).toBe(200);
       const data = await res.json();
       expect(data.success).toBe(true);
-      expect(isEmailSuppressed(testEmail)).toBe(true);
+      expect(await isEmailSuppressed(testEmail)).toBe(true);
     });
 
     it('Rejects unsubscribe request with invalid token', async () => {
@@ -217,7 +219,7 @@ describe('UX Laws & Legal Compliance Verification Suite', () => {
       const foundBefore = await container.inquiryRepository.findByEmail(new Email(deletionEmail));
       expect(foundBefore.length).toBeGreaterThan(0);
 
-      const validToken = generateUnsubscribeToken(deletionEmail);
+      const validToken = generatePrivacyToken(deletionEmail, 'DELETE_ALL_DATA');
       const req = new NextRequest('https://brandmania.agency/api/v1/privacy/deletion-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -241,7 +243,7 @@ describe('UX Laws & Legal Compliance Verification Suite', () => {
       const foundAfter = await container.inquiryRepository.findByEmail(new Email(deletionEmail));
       expect(foundAfter.length).toBe(0);
 
-      expect(isEmailSuppressed(deletionEmail)).toBe(true);
+      expect(await isEmailSuppressed(deletionEmail)).toBe(true);
     });
 
     it('Rejects invalid email format in deletion request', async () => {

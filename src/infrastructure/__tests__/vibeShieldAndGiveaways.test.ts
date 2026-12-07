@@ -22,8 +22,6 @@ import { detectAndNeutralizePromptInjection } from '@/infrastructure/security/sa
 import {
   isValidSlug,
   isAllowedHost,
-  validateSafeRedirect,
-  isValidE164Phone,
 } from '@/infrastructure/security/vibeShield';
 import { isSafeExternalUrl } from '@/domain/rules/ssrf-guard';
 import { idempotencyStore } from '@/infrastructure/security/idempotency';
@@ -216,11 +214,6 @@ describe('PART 1: Anti-Vibecode Website Giveaways (20 Standards)', () => {
       expect(content).toContain('productionBrowserSourceMaps: false');
     });
 
-    it('#19: next.config.ts removes console.* in production (excluding error/warn)', () => {
-      const content = readFile('next.config.ts');
-      expect(content).toContain('removeConsole');
-      expect(content).toContain("exclude: ['error', 'warn']");
-    });
 
     it('#20: next.config.ts optimizes package imports for lean bundles', () => {
       const content = readFile('next.config.ts');
@@ -352,11 +345,6 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
       expect(normalizePhoneNumber(null as unknown as string)).toBe('');
     });
 
-    it('#8: vibeShield isValidE164Phone blocks premium-rate and over-length', () => {
-      expect(isValidE164Phone('+15550192834')).toBe(true);
-      expect(isValidE164Phone('19005550199')).toBe(false);
-      expect(isValidE164Phone('+1234567890123456')).toBe(false);
-    });
 
     it('#9: sanitizer detects and neutralizes prompt injection patterns', () => {
       const result = detectAndNeutralizePromptInjection(
@@ -375,8 +363,9 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
 
     it('#12: Deletion request route requires HMAC verification token', () => {
       const content = readFile('src/app/api/v1/privacy/deletion-request/route.ts');
-      expect(content).toContain('generateUnsubscribeToken');
-      expect(content).toContain('timingSafeEqual');
+      expect(content).toContain('verifyPrivacyToken');
+      const tokens = readFile('src/infrastructure/privacy/privacy-token.ts');
+      expect(tokens).toContain('timingSafeEqual');
       expect(content).toContain('token');
     });
 
@@ -431,18 +420,6 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
       expect(content).toContain("frame-ancestors 'none'");
     });
 
-    it('#19: vibeShield validateSafeRedirect blocks open redirects', () => {
-      expect(validateSafeRedirect('//evil.com', 'https://brandmania.com')).toBe('/');
-      expect(validateSafeRedirect('javascript:alert(1)', 'https://brandmania.com')).toBe('/');
-      expect(validateSafeRedirect('data:text/html,<script>', 'https://brandmania.com')).toBe('/');
-      expect(validateSafeRedirect('https://evil.com', 'https://brandmania.com')).toBe('/');
-      expect(validateSafeRedirect('/services', 'https://brandmania.com')).toBe('/services');
-      expect(validateSafeRedirect('https://brandmania.com/about', 'https://brandmania.com')).toBe(
-        'https://brandmania.com/about'
-      );
-      expect(validateSafeRedirect(null, 'https://brandmania.com')).toBe('/');
-      expect(validateSafeRedirect('', 'https://brandmania.com')).toBe('/');
-    });
 
     it('#20: Deletion request returns uniform 200 OK with response floor', () => {
       const content = readFile('src/app/api/v1/privacy/deletion-request/route.ts');

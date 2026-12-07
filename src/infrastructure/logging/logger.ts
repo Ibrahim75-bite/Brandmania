@@ -7,19 +7,23 @@ const SENSITIVE_KEYS = new Set([
   'authorization',
   'api_key',
   'apikey',
-  'credit_card',
+  'creditcard',
   'cvv',
   'access_token',
   'refresh_token',
+  'email', 'clientname', 'companyname', 'fax', 'preferredtimes', 'actor', 'recipientemail',
+  'ip', 'clientip', 'ipaddress', 'reason', 'message', 'phone', 'name', 'companyfaxnumber',
 ]);
 
 function scrubContext(context: LogContext): LogContext {
   const clean: LogContext = {};
   for (const [key, value] of Object.entries(context)) {
-    const lower = key.toLowerCase();
+    const lower = key.toLowerCase().replace(/[_-]/g, '');
     if (SENSITIVE_KEYS.has(lower) || lower.includes('secret') || lower.includes('token')) {
       clean[key] = '[REDACTED]';
-    } else if (value && typeof value === 'object' && !Array.isArray(value)) {
+    } else if (Array.isArray(value)) {
+      clean[key] = value.map(item => item && typeof item === 'object' ? scrubContext(item as LogContext) : '[REDACTED]');
+    } else if (value && typeof value === 'object') {
       clean[key] = scrubContext(value as LogContext);
     } else {
       clean[key] = value;
@@ -62,15 +66,14 @@ export class StructuredLogger implements ILogger {
     if (err instanceof Error) {
       payload.error = {
         name: err.name,
-        message: err.message,
+        message: process.env.NODE_ENV === 'production' ? '[REDACTED]' : err.message,
         stack: process.env.NODE_ENV !== 'production' ? err.stack : undefined,
       };
     } else if (err) {
-      payload.error = { message: String(err) };
+      payload.error = { message: process.env.NODE_ENV === 'production' ? '[REDACTED]' : String(err) };
     }
 
     const output = JSON.stringify(payload);
-    if (process.env.NODE_ENV === 'production') return;
     if (level === 'error') {
       console.error(output);
     } else if (level === 'warn') {
@@ -97,7 +100,7 @@ export class StructuredLogger implements ILogger {
   }
 
   public audit(action: string, actor: string, details?: LogContext): void {
-    this.write('audit', `AUDIT: [${action}] by [${actor}]`, {
+    this.write('audit', `AUDIT: [${action}]`, {
       action,
       actor,
       ...details,

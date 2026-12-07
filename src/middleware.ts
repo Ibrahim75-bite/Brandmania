@@ -44,8 +44,9 @@ export async function middleware(request: NextRequest) {
   const isApiRoute = pathname.startsWith('/api/');
   const isStateChanging = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method);
   const isWebhook = pathname.startsWith('/api/v1/webhooks');
+  const isOneClickUnsubscribe = request.method === 'POST' && pathname === '/api/v1/communications/unsubscribe';
 
-  if (isApiRoute && isStateChanging && !isWebhook) {
+  if (isApiRoute && isStateChanging && !isWebhook && !isOneClickUnsubscribe) {
     const origin = request.headers.get('origin');
     const referer = request.headers.get('referer');
 

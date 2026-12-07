@@ -8,6 +8,8 @@ async function configuration(overrides: Record<string, string | undefined> = {})
   const vars = {
     NODE_ENV: 'production', NEXT_RUNTIME: 'nodejs', NEXT_PHASE: 'phase-production-server',
     API_SECRET_KEY: strong, UNSUBSCRIBE_SECRET: independent,
+    PRIVACY_VERIFICATION_SECRET: 'privacy-independent-production-123456789Abc!',
+    SUPABASE_URL: 'https://db.example', SUPABASE_SERVICE_ROLE_KEY: 'test-key', RESEND_API_KEY: 'test-resend', EMAIL_FROM_ADDRESS: 'notifications@brandmania.co', OWNER_NOTIFICATION_EMAIL: 'owner@brandmania.co',
     APP_URL: 'https://brandmania.co', NEXT_PUBLIC_SITE_URL: 'https://brandmania.co', ALLOW_LOCAL_ORIGIN: 'false',
     ...overrides,
   };
@@ -20,9 +22,10 @@ async function configuration(overrides: Record<string, string | undefined> = {})
 }
 
 describe('explicit runtime production configuration', () => {
-  afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+  afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.resetModules(); });
 
   it('boots with independent strong keys and HTTPS production origins', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (_url, init) => init.method === 'HEAD' ? new Response(null, { headers: { 'content-range': '*/0' } }) : Response.json([], { headers: { 'content-range': '*/0' } })));
     await expect((await configuration()).register()).resolves.toBeUndefined();
   });
 
@@ -45,7 +48,7 @@ describe('explicit runtime production configuration', () => {
   });
 
   it('allows configured loopback origins for an explicit production preview', async () => {
-    const mod = await configuration({ APP_URL: 'http://localhost:3999', NEXT_PUBLIC_SITE_URL: 'http://localhost:3999', ALLOW_LOCAL_ORIGIN: 'true' });
+    const mod = await configuration({ APP_URL: 'http://localhost:3999', NEXT_PUBLIC_SITE_URL: 'http://localhost:3999', ALLOW_LOCAL_ORIGIN: 'true', SUPABASE_URL: undefined, SUPABASE_SERVICE_ROLE_KEY: undefined, RESEND_API_KEY: undefined, EMAIL_FROM_ADDRESS: undefined, OWNER_NOTIFICATION_EMAIL: undefined });
     await expect(mod.register()).resolves.toBeUndefined();
   });
 

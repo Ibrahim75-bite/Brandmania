@@ -6,6 +6,7 @@ import { POST as inquiriesPost } from '@/app/api/v1/inquiries/route';
 import { container } from '@/infrastructure/container';
 import { generateFormToken } from '@/infrastructure/security/form-token';
 import { CONSULTATION_COPY } from '@/app/consultation/consultation-copy';
+import { InMemoryInquiryRepository } from '@/infrastructure/persistence/in-memory-inquiry.repository';
 
 async function validFormToken(elapsedMs: number): Promise<string> {
   const timestamp = Date.now() - elapsedMs;
@@ -14,6 +15,7 @@ async function validFormToken(elapsedMs: number): Promise<string> {
 
 describe('Consultation Flow & Anti-Slop Verification Suite', () => {
   beforeEach(async () => {
+    if (!(container.inquiryRepository instanceof InMemoryInquiryRepository)) throw new Error('Tests require memory persistence');
     container.inquiryRepository.clear();
   });
 

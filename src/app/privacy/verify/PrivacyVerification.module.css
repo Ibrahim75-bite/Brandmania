@@ -1,0 +1,24 @@
+.page {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 8rem 1.5rem 4rem;
+  background: #0D011A;
+  color: #FAF7FF;
+}
+
+.panel {
+  width: min(100%, 42rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(200, 130, 255, 0.24);
+  background: #1A0033;
+  overflow-wrap: anywhere;
+}
+
+.panel h1 { font-family: var(--font-serif), serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin: 0 0 1.5rem; }
+.panel p { color: #C4B8D8; line-height: 1.7; margin: 0 0 1.5rem; }
+.panel .label { color: #C882FF; font-family: var(--font-mono), monospace; font-size: 0.8rem; }
+.panel button { display: block; border: 0; border-radius: 0; background: #C882FF; color: #0D011A; min-height: 44px; padding: 0.75rem 1.5rem; margin-bottom: 1.5rem; font: inherit; cursor: pointer; }
+.panel button:disabled { opacity: 0.65; cursor: wait; }
+.panel a { color: #C882FF; text-underline-offset: 0.25em; display: inline-flex; min-height: 44px; align-items: center; }
+.panel :is(button, a):focus-visible { outline: 2px solid #FAF7FF; outline-offset: 4px; }

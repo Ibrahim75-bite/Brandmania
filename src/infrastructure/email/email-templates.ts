@@ -1,9 +1,19 @@
 import crypto from 'crypto';
 import { env } from '../config/env';
+import type { EmailSuppressionPort } from '../../application/ports/email-suppression.port';
+import { createInMemorySuppressionStore } from './suppression-store';
 
 const UNSUBSCRIBE_SECRET = env.UNSUBSCRIBE_SECRET;
 
-export const emailSuppressionSet = new Set<string>();
+let suppressionStore: EmailSuppressionPort = createInMemorySuppressionStore();
+
+export function setSuppressionStore(store: EmailSuppressionPort): void {
+  suppressionStore = store;
+}
+
+export function escapeEmailHtml(text: string): string {
+  return text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
+}
 
 function signPayload(payload: string): string {
   return crypto.createHmac('sha256', UNSUBSCRIBE_SECRET).update(payload).digest('hex');
@@ -46,12 +56,12 @@ export function extractEmailFromToken(token: string): string | null {
   }
 }
 
-export function suppressEmail(email: string): void {
-  emailSuppressionSet.add(email.toLowerCase().trim());
+export async function suppressEmail(email: string): Promise<void> {
+  await suppressionStore.suppress(email);
 }
 
-export function isEmailSuppressed(email: string): boolean {
-  return emailSuppressionSet.has(email.toLowerCase().trim());
+export async function isEmailSuppressed(email: string): Promise<boolean> {
+  return suppressionStore.isSuppressed(email);
 }
 
 export interface ExecutiveEmailParams {
@@ -89,7 +99,7 @@ export function buildExecutiveEmail({
   const footerText = `\n\n---\nBRANDMANIA — Strategic Brand & Commercial Advisory\nUnsubscribe from executive briefings & communications: ${unsubscribeUrl}`;
   const text = `${bodyText}${footerText}`;
 
-  const defaultHtmlBody = bodyHtml || `<p style="font-family: sans-serif; font-size: 15px; color: #111;">${bodyText.replace(/\n/g, '<br/>')}</p>`;
+  const defaultHtmlBody = bodyHtml || `<p style="font-family: sans-serif; font-size: 15px; color: #111;">${escapeEmailHtml(bodyText).replace(/\n/g, '<br/>')}</p>`;
   const html = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #111;">
       ${defaultHtmlBody}

@@ -1,4 +1,4 @@
-import { env } from './config/env';
+import { env, assertAdapterConfiguration, assertProductionSecret } from './config/env';
 import { StructuredLogger } from './logging/logger';
 import { MemoryRateLimiter } from './security/rate-limiter';
 import { MemoryCacheStore } from './cache/memory-cache';
@@ -8,8 +8,17 @@ import { SystemClock } from '../application/ports/clock.port';
 import { SubmitInquiryUseCase } from '../application/use-cases/submit-inquiry.use-case';
 import { GetSystemHealthUseCase } from '../application/use-cases/get-system-health.use-case';
 import { TelemetryMonitor, telemetryMonitor } from './observability/telemetry-monitor';
-import { FeatureFlagService, featureFlagService } from './config/feature-flags';
-import { BackupRestoreService, backupRestoreService } from './persistence/backup-restore.service';
+import type { IInquiryRepository } from '../domain/repositories/inquiry.repository.interface';
+import type { IEmailSender } from '../application/ports/email.port';
+import type { BookingStore } from '../application/ports/booking-store.port';
+import { SupabaseInquiryRepository } from './persistence/supabase-inquiry.repository';
+import { createInMemorySuppressionStore, createSupabaseSuppressionStore } from './email/suppression-store';
+import { setSuppressionStore } from './email/email-templates';
+import { createInMemoryBookingStore, createSupabaseBookingStore } from './persistence/booking-store';
+import { createLogEmailAdapter } from './email/log-email.adapter';
+import { createResendEmailAdapter } from './email/resend-email.adapter';
+import { registerNotificationHandlers } from './jobs/handlers';
+import { createInquiryExporter } from './privacy/inquiry-export';
 import { KeyedMutex, keyedMutex } from './security/mutex';
 import { IdempotencyStore, idempotencyStore } from './security/idempotency';
 
@@ -21,10 +30,10 @@ export class Container {
   public readonly rateLimiter: MemoryRateLimiter;
   public readonly cache: MemoryCacheStore;
   public readonly jobQueue: InMemoryJobQueue;
-  public readonly inquiryRepository: InMemoryInquiryRepository;
+  public readonly inquiryRepository: IInquiryRepository;
+  public readonly bookingStore: BookingStore;
+  public readonly emailSender: IEmailSender;
   public readonly telemetryMonitor: TelemetryMonitor;
-  public readonly featureFlags: FeatureFlagService;
-  public readonly backupRestore: BackupRestoreService;
   public readonly mutex: KeyedMutex;
   public readonly idempotency: IdempotencyStore;
 
@@ -32,6 +41,8 @@ export class Container {
   public readonly getSystemHealthUseCase: GetSystemHealthUseCase;
 
   private constructor() {
+    assertAdapterConfiguration();
+    assertProductionSecret();
     this.clock = new SystemClock();
     this.logger = new StructuredLogger(env.LOG_LEVEL as any, 'brandmania-platform');
     this.rateLimiter = new MemoryRateLimiter(
@@ -40,19 +51,22 @@ export class Container {
     );
     this.cache = new MemoryCacheStore(env.CACHE_DEFAULT_TTL_MS);
     this.jobQueue = new InMemoryJobQueue();
-    this.inquiryRepository = new InMemoryInquiryRepository();
+    this.inquiryRepository = env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
+      ? new SupabaseInquiryRepository(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY) : new InMemoryInquiryRepository();
+    this.bookingStore = env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
+      ? createSupabaseBookingStore(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY) : createInMemoryBookingStore();
+    const suppression = env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
+      ? createSupabaseSuppressionStore(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY) : createInMemorySuppressionStore();
+    setSuppressionStore(suppression);
+    this.emailSender = env.RESEND_API_KEY && env.EMAIL_FROM_ADDRESS
+      ? createResendEmailAdapter({ apiKey: env.RESEND_API_KEY, fromAddress: env.EMAIL_FROM_ADDRESS, suppression }) : createLogEmailAdapter(suppression);
     this.telemetryMonitor = telemetryMonitor;
-    this.featureFlags = featureFlagService;
-    this.backupRestore = backupRestoreService;
     this.mutex = keyedMutex;
     this.idempotency = idempotencyStore;
 
-    this.jobQueue.registerHandler('SEND_INQUIRY_NOTIFICATION', async (job) => {
-      this.logger.info(`Processing async notification for inquiry:`, {
-        jobId: job.id,
-        data: job.data,
-      });
-    });
+    registerNotificationHandlers(this.jobQueue, { repository: this.inquiryRepository, bookings: this.bookingStore, emailSender: this.emailSender,
+      exportInquiries: createInquiryExporter(this.inquiryRepository, env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY),
+      ownerEmail: env.OWNER_NOTIFICATION_EMAIL ?? 'owner@localhost', appUrl: env.APP_URL, logger: this.logger });
 
     this.submitInquiryUseCase = new SubmitInquiryUseCase(
       this.inquiryRepository,

@@ -3,6 +3,9 @@ export interface EmailMessage {
   subject: string;
   bodyText: string;
   bodyHtml?: string;
+  category?: 'commercial' | 'transactional';
+  idempotencyKey?: string;
+  signal?: AbortSignal;
 }
 
 export interface IEmailSender {

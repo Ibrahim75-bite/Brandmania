@@ -36,6 +36,7 @@ async function validFormToken(elapsedMs: number): Promise<string> {
 
 describe('Inquiry Intake Public Seam & Adapter Verification', () => {
   beforeEach(async () => {
+    if (!(container.inquiryRepository instanceof InMemoryInquiryRepository)) throw new Error('Tests require memory persistence');
     container.inquiryRepository.clear();
   });
 

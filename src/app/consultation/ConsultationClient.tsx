@@ -26,11 +26,21 @@ export function ConsultationClient() {
   const [bookingIntersecting, setBookingIntersecting] = useState(false);
 
   const bookingStageRef = useRef<HTMLElement | null>(null);
+  const calendarRef = useRef<HTMLIFrameElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const heroPastRef = useRef<boolean>(false);
   const startTimeRef = useRef<number>(Date.now());
 
   const bookingObserverRef = useRef<IntersectionObserver | null>(null);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== 'https://calendly.com' || !calendarRef.current?.contentWindow || event.source !== calendarRef.current.contentWindow) return;
+      if (event.data?.event === 'calendly.event_scheduled') router.push('/consultation/thank-you?type=booked');
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [router]);
 
   const updateStickyState = useCallback(() => {
     setIsStickyVisible(heroPastRef.current && !bookingIntersecting);
@@ -275,6 +285,7 @@ export function ConsultationClient() {
             </button>
           ) : (
             <iframe
+              ref={calendarRef}
               src={CALENDLY_URL}
               title="Schedule a 30-minute strategy call"
               className={styles.calendlyFrame}

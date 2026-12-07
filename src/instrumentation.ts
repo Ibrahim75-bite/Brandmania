@@ -3,6 +3,15 @@ export async function register(): Promise<void> {
     try {
       const { assertProductionSecret } = await import('./infrastructure/config/env');
       assertProductionSecret();
+      const { env, assertAdapterConfiguration } = await import('./infrastructure/config/env');
+      assertAdapterConfiguration();
+      if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+        const { container } = await import('./infrastructure/container');
+        await container.inquiryRepository.count();
+        const { replayPendingBookings } = await import('./infrastructure/jobs/handlers');
+        await replayPendingBookings(container.jobQueue, container.bookingStore);
+        container.logger.info('Configured persistence probe completed');
+      }
     } catch (error) {
       console.error(error instanceof Error ? error.message : 'FATAL: Production configuration validation failed.');
       process.exit(1);

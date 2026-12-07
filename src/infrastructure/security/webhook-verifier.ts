@@ -6,6 +6,7 @@ export interface VerifyWebhookOptions {
   signatureHeader: string | null;
   secret: string;
   toleranceSeconds?: number;
+  requireTimestamp?: boolean;
 }
 
 export interface WebhookVerificationResult {
@@ -19,6 +20,7 @@ export function verifyWebhookSignature({
   signatureHeader,
   secret,
   toleranceSeconds = 300,
+  requireTimestamp = false,
 }: VerifyWebhookOptions): WebhookVerificationResult {
   if (!signatureHeader) {
     return { isValid: false, error: 'SIGNATURE_HEADER_MISSING' };
@@ -27,7 +29,8 @@ export function verifyWebhookSignature({
     return { isValid: false, error: 'SECRET_KEY_MISSING' };
   }
 
-  const payloadString = typeof payload === 'string' ? payload : payload.toString('utf-8');
+  const payloadBytes = typeof payload === 'string' ? Buffer.from(payload) : payload;
+  if (requireTimestamp && !/^t=\d+,v1=[0-9a-fA-F]{64}$/.test(signatureHeader)) return { isValid: false, error: 'SIGNATURE_FORMAT_INVALID' };
 
   if (signatureHeader.includes('t=') && signatureHeader.includes('v1=')) {
     const parts = signatureHeader.split(',');
@@ -40,12 +43,12 @@ export function verifyWebhookSignature({
       if (key === 'v1') signatureHex = value;
     }
 
-    if (!timestampStr || !signatureHex) {
+    if (!/^\d+$/.test(timestampStr) || !/^[0-9a-fA-F]{64}$/.test(signatureHex)) {
       return { isValid: false, error: 'SIGNATURE_FORMAT_INVALID' };
     }
 
-    const timestamp = parseInt(timestampStr, 10);
-    if (isNaN(timestamp)) {
+    const timestamp = Number(timestampStr);
+    if (!Number.isSafeInteger(timestamp)) {
       return { isValid: false, error: 'TIMESTAMP_INVALID' };
     }
 
@@ -54,7 +57,7 @@ export function verifyWebhookSignature({
       return { isValid: false, error: 'TIMESTAMP_EXPIRED', timestamp };
     }
 
-    const signedPayload = `${timestamp}.${payloadString}`;
+    const signedPayload = Buffer.concat([Buffer.from(`${timestampStr}.`), payloadBytes]);
     const expectedSignature = crypto
       .createHmac('sha256', secret)
       .update(signedPayload)
@@ -75,7 +78,7 @@ export function verifyWebhookSignature({
 
   const expectedSignature = crypto
     .createHmac('sha256', secret)
-    .update(payloadString)
+    .update(payloadBytes)
     .digest('hex');
 
   const cleanHeader = signatureHeader.replace(/^sha256=/, '');
