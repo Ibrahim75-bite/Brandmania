@@ -6,8 +6,8 @@ import { apiError, ApiErrorEnvelope } from './api-response';
 
 export function handleHttpError(err: unknown, requestId: string): NextResponse<ApiErrorEnvelope> {
   if (err instanceof ZodError) {
-    const formattedErrors = err.errors.map((e) => ({
-      path: e.path.join('.'),
+    const formattedErrors = err.issues.map((e) => ({
+      path: e.path.map(String).join('.'),
       message: e.message,
     }));
 

@@ -40,8 +40,8 @@ export type Env = z.infer<typeof envSchema>;
 function parseEnv(): Env {
   const result = envSchema.safeParse(process.env);
   if (!result.success) {
-    const errorDetails = result.error.errors
-      .map((err) => `${err.path.join('.')}: ${err.message}`)
+    const errorDetails = result.error.issues
+      .map((err) => `${err.path.map(String).join('.')}: ${err.message}`)
       .join('\n');
     throw new Error(`FATAL: Application configuration validation failed. Process cannot boot safely:\n${errorDetails}`);
   }

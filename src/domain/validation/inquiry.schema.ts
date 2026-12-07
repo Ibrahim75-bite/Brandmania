@@ -42,11 +42,11 @@ export const submitInquirySchema = z.object({
   website: websiteValidator.optional(),
   companyTier: z.enum(
     ['EMERGING_ENTERPRISE', 'MID_MARKET', 'GLOBAL_ENTERPRISE', 'HAUTE_LUXURY'],
-    { errorMap: () => ({ message: 'Please select a valid annual commercial revenue tier' }) }
+    { error: () => 'Please select a valid annual commercial revenue tier' }
   ),
   budgetRange: z.enum(
     ['TIER_50K_100K', 'TIER_100K_250K', 'TIER_250K_500K', 'TIER_500K_PLUS'],
-    { errorMap: () => ({ message: 'Please select a valid advisory budget allocation' }) }
+    { error: () => 'Please select a valid advisory budget allocation' }
   ),
   services: z
     .array(z.string())

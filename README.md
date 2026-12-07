@@ -159,7 +159,7 @@ The platform includes first-class endpoints for Large Language Models (LLMs), AI
 ## Getting Started
 
 ### Prerequisites
-- Node.js 20.x or later
+- Node.js 22.12.0 or later
 - npm 10.x or later
 
 ### Installation
