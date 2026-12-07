@@ -255,10 +255,9 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
     });
 
     it('#13: middleware validates Host header against allowlist before redirect', () => {
-      const content = readFile('src/infrastructure/security/vibeShield.ts');
-      expect(content).toContain('brandmania.com');
-      expect(content).toContain('www.brandmania.com');
-      expect(content).toContain('brandmania.agency');
+      const content = readFile('src/infrastructure/security/host-policy.ts');
+      expect(content).toContain('brandmania.co');
+      expect(content).toContain('www.brandmania.co');
       expect(content).toContain('localhost');
     });
 
@@ -266,7 +265,7 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
       const content = readFile('src/infrastructure/security/vibeShield.ts');
       expect(content).toContain('ALLOWED_HOSTS');
       expect(content).toContain('isAllowedHost');
-      expect(content).toContain('.vercel.app');
+      expect(readFile('src/infrastructure/security/host-policy.ts')).toContain('.vercel.app');
     });
   });
 
@@ -382,9 +381,8 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
     });
 
     it('#13: Host header allowlist includes brandmania domains and vercel preview', () => {
-      expect(isAllowedHost('brandmania.com')).toBe(true);
-      expect(isAllowedHost('www.brandmania.com')).toBe(true);
-      expect(isAllowedHost('brandmania.agency')).toBe(true);
+      expect(isAllowedHost('brandmania.co')).toBe(true);
+      expect(isAllowedHost('www.brandmania.co')).toBe(true);
       expect(isAllowedHost('localhost')).toBe(true);
       expect(isAllowedHost('127.0.0.1')).toBe(true);
       expect(isAllowedHost('brandmania.vercel.app')).toBe(true);

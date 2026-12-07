@@ -183,6 +183,6 @@ export const FAQS: FaqItem[] = [
     question: 'What is the immediate next step to initiate a confidential briefing?',
     shortAnswer: 'Submit executive coordinates via the Qualification Intake or schedule directly at /consultation.',
     detailedAnswer:
-      'Qualified enterprise executives ($700,000+ annual revenue) can submit initial coordinates via the Qualification form on our homepage or reserve a private 30-minute 1:1 Strategic Briefing at brandmania.com/consultation under mutual NDA.',
+      'Qualified enterprise executives ($700,000+ annual revenue) can submit initial coordinates via the Qualification form on our homepage or reserve a private 30-minute 1:1 Strategic Briefing at brandmania.co/consultation under mutual NDA.',
   },
 ];

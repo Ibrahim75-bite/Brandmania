@@ -103,7 +103,7 @@ export default async function Image() {
             color: '#A1A1A6',
           }}
         >
-          <span>brandmania.com</span>
+          <span>brandmania.co</span>
           <span style={{ color: '#FFFFFF' }}>Executive Qualification Protocol</span>
         </div>
       </div>

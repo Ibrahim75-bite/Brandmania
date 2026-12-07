@@ -5,6 +5,7 @@ import { extractRequestContext } from '@/infrastructure/http/request-context';
 import { apiSuccess } from '@/infrastructure/http/api-response';
 import { handleHttpError } from '@/infrastructure/http/error-handler';
 import { withTimeout } from '@/infrastructure/http/timeout';
+import { readBoundedJson, PayloadTooLargeError, payloadTooLargeResponse } from '@/infrastructure/http/request-guards';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,8 +31,9 @@ export async function POST(req: NextRequest) {
 
   let rawBody: unknown;
   try {
-    rawBody = await req.json();
-  } catch {
+    rawBody = await readBoundedJson(req);
+  } catch (error) {
+    if (error instanceof PayloadTooLargeError) return payloadTooLargeResponse(ctx.requestId);
     return handleHttpError(
       new z.ZodError([
         {

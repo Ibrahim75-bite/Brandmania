@@ -35,9 +35,11 @@ function extractClientIp(req: NextRequest): string {
 }
 
 export function extractRequestContext(req: NextRequest): RequestContext {
+  const suppliedId = req.headers.get('x-request-id');
   const requestId =
-    req.headers.get('x-request-id') ||
-    `req_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    suppliedId && /^[A-Za-z0-9._-]{1,64}$/.test(suppliedId)
+      ? suppliedId
+      : `req_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
 
   const clientIp = extractClientIp(req);
 

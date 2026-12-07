@@ -8,6 +8,7 @@ import {
 } from '@/infrastructure/email/email-templates';
 import { enforceResponseFloor, uniformConfirmationResponse } from '@/infrastructure/security/vibeShield';
 import crypto from 'crypto';
+import { renderUnsubscribeResultPage } from './unsubscribe-page';
 
 export const dynamic = 'force-dynamic';
 
@@ -89,75 +90,19 @@ export async function GET(req: NextRequest) {
   if (acceptHeader.includes('text/html')) {
     await enforceResponseFloor();
 
-    const htmlResponse = `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>Unsubscribed — BRANDMANIA</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    body {
-      background-color: #070709;
-      color: #EAE6F0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px;
+    if (verifyUnsubscribeToken(email, token)) {
+      suppressEmail(email);
+      container.logger.audit('EMAIL_UNSUBSCRIBED', email, {
+        clientIp: ctx.clientIp,
+        requestId: ctx.requestId,
+        method: req.method,
+        channel: 'browser',
+      });
     }
-    .card {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background-color: rgba(255, 255, 255, 0.02);
-      max-width: 500px;
-      padding: 40px;
-      text-align: center;
-    }
-    .badge {
-      font-family: monospace;
-      font-size: 11px;
-      color: #C882FF;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-    h1 {
-      font-size: 24px;
-      margin: 0 0 16px;
-      color: #FFFFFF;
-      font-weight: 500;
-    }
-    p {
-      color: #A8A0B8;
-      font-size: 14px;
-      line-height: 1.6;
-      margin: 0 0 24px;
-    }
-    a {
-      color: #FFFFFF;
-      text-decoration: underline;
-      font-size: 13px;
-      font-family: monospace;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <span class="badge">RFC 8058 PROTOCOL</span>
-    <h1>Unsubscribed Successfully</h1>
-    <p>The address <strong>${email}</strong> has been removed from executive briefings and communications.</p>
-    <a href="/">← Return to BRANDMANIA</a>
-  </div>
-</body>
-</html>
-    `.trim();
 
-    return new Response(htmlResponse, {
+    return new Response(renderUnsubscribeResultPage(email), {
       status: 200,
-      headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
     });
   }
 

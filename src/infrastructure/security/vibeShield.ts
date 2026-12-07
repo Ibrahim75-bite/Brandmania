@@ -1,23 +1,18 @@
 
 import crypto from 'crypto';
 
-export const ALLOWED_HOSTS = new Set([
-  'localhost',
-  '127.0.0.1',
-  'brandmania.com',
-  'www.brandmania.com',
-  'brandmania.agency',
-]);
-
-export function isAllowedHost(host: string | null | undefined): boolean {
-  if (!host) return false;
-  const hostname = host.split(':')[0].toLowerCase();
-  if (ALLOWED_HOSTS.has(hostname)) return true;
-  if (hostname.endsWith('.vercel.app')) return true;
-  return false;
-}
+export { ALLOWED_HOSTS, isAllowedHost } from './host-policy';
 
 export { isSafeExternalUrl } from '../../domain/rules/ssrf-guard';
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 export const SLUG_ALLOWLIST = /^[a-z0-9-]+$/;
 

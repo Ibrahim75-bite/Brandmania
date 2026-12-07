@@ -42,7 +42,7 @@ export default function ContactPage() {
             </p>
             <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap', fontSize: '14px', color: '#C4B8D8' }}>
               <span>Operating Locations: <strong style={{ color: '#FAF7FF' }}>London &bull; New York &bull; Dubai / Cairo</strong></span>
-              <span>Direct Liaison: <a href="mailto:contact@brandmania.com" style={{ color: '#C882FF', textDecoration: 'none' }}>contact@brandmania.com</a></span>
+              <span>Direct Liaison: <a href="mailto:contact@brandmania.co" style={{ color: '#C882FF', textDecoration: 'none' }}>contact@brandmania.co</a></span>
             </div>
           </div>
         </Container>

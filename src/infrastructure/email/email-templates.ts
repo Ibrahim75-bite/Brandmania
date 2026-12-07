@@ -22,7 +22,7 @@ export function verifyUnsubscribeToken(email: string, token: string): boolean {
   if (parts.length !== 2) return false;
   const [encodedEmail, signature] = parts;
   const expectedSignature = signPayload(encodedEmail);
-  if (signature.length !== expectedSignature.length) return false;
+  if (!/^[0-9a-f]{64}$/.test(signature)) return false;
   const sigValid = crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
   if (!sigValid) return false;
   const normalizedEmail = email.toLowerCase().trim();
@@ -37,7 +37,7 @@ export function extractEmailFromToken(token: string): string | null {
   if (parts.length !== 2) return null;
   const [encodedEmail, signature] = parts;
   const expectedSignature = signPayload(encodedEmail);
-  if (signature.length !== expectedSignature.length) return null;
+  if (!/^[0-9a-f]{64}$/.test(signature)) return null;
   if (!crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))) return null;
   try {
     return Buffer.from(encodedEmail, 'base64url').toString('utf-8');

@@ -25,7 +25,7 @@ export function Footer() {
             </span>
             <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '13px', color: '#C4B8D8' }}>
               <span>Operating Locations: <strong style={{ color: '#FAF7FF' }}>London &bull; New York &bull; Dubai / Cairo</strong></span>
-              <span>Direct Inquiries: <a href="mailto:contact@brandmania.com" style={{ color: '#C882FF', textDecoration: 'none' }}>contact@brandmania.com</a></span>
+              <span>Direct Inquiries: <a href="mailto:contact@brandmania.co" style={{ color: '#C882FF', textDecoration: 'none' }}>contact@brandmania.co</a></span>
             </div>
           </div>
 

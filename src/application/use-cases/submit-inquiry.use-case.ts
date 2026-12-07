@@ -186,7 +186,22 @@ export class SubmitInquiryUseCase {
 
     if (context.formInitToken) {
       const verified = await verifyFormToken(context.formInitToken);
-      if (verified.valid && typeof verified.elapsedMs === 'number' && verified.elapsedMs < 2500) {
+      if (!verified.valid) {
+        this.logger.warn('Rejected: invalid form token', { ip: context.clientIp });
+        if (idempotencyKey && this.idempotency) {
+          this.idempotency.release(idempotencyKey);
+        }
+        return {
+          status: 'SPAM_REJECTED',
+          statusCode: 400,
+          error: {
+            code: 'INVALID_FORM_TOKEN',
+            message: 'Your session could not be verified. Please reload the page and submit again.',
+          },
+          headers: rateLimitHeaders,
+        };
+      }
+      if (typeof verified.elapsedMs === 'number' && verified.elapsedMs < 2500) {
         this.logger.warn('Spam rejected: Form token time lock violation', {
           ip: context.clientIp,
           elapsedMs: verified.elapsedMs,

@@ -6,6 +6,7 @@ import { container } from '@/infrastructure/container';
 import { Email } from '@/domain/value-objects/email.vo';
 import { suppressEmail, generateUnsubscribeToken } from '@/infrastructure/email/email-templates';
 import { enforceResponseFloor, uniformConfirmationResponse } from '@/infrastructure/security/vibeShield';
+import { readBoundedJson, PayloadTooLargeError, payloadTooLargeResponse } from '@/infrastructure/http/request-guards';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,8 +48,9 @@ export async function POST(req: NextRequest) {
 
   let body: unknown;
   try {
-    body = await req.json();
-  } catch {
+    body = await readBoundedJson(req);
+  } catch (error) {
+    if (error instanceof PayloadTooLargeError) return payloadTooLargeResponse(ctx.requestId);
     return NextResponse.json(
       uniformConfirmationResponse('Malformed JSON payload.'),
       { status: 200 }

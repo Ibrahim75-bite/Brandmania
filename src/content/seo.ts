@@ -4,7 +4,7 @@ export const SEO_CONFIG = {
   titleTemplate: '%s | BRANDMANIA',
   defaultDescription:
     'Strategic premium agency and executive growth partner. We engineer Margin Recovery, Brand Direction, and Consumer Scope for ambitious market leaders.',
-  siteUrl: process.env.APP_URL || 'https://brandmania.agency',
+  siteUrl: process.env.APP_URL || 'https://brandmania.co',
   keywords: [
     'Brand Direction',
     'Margin Recovery',
@@ -38,8 +38,8 @@ export const SEO_CONFIG = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'BRANDMANIA',
-    url: 'https://brandmania.agency',
-    logo: 'https://brandmania.agency/brand/logo/brandmania-logo.svg',
+    url: 'https://brandmania.co',
+    logo: 'https://brandmania.co/brand/logo/brandmania-logo.svg',
     slogan: 'Branded for the best',
     description:
       'Executive-level strategic brand consultancy specializing in Margin Recovery, Brand Direction, and Consumer Scope.',
