@@ -378,26 +378,30 @@ ON CONFLICT (id) DO UPDATE SET
   file_size_limit = 5242880,
   allowed_mime_types = ARRAY['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
--- #6: Enforce RLS on storage.objects so PostgREST never exposes raw storage to browser clients
-ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+-- #6: Enforce RLS on storage.objects where permitted (already enabled and owned by supabase_storage_admin on hosted Supabase)
+DO $storage_lockdown$
+BEGIN
+    ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 
--- Revoke all default permissions on storage.objects
-REVOKE ALL ON storage.objects FROM anon, authenticated;
+    REVOKE ALL ON storage.objects FROM anon, authenticated;
 
--- Only service_role can manage storage.objects
-DROP POLICY IF EXISTS "service_role_manage_storage_objects" ON storage.objects;
-CREATE POLICY "service_role_manage_storage_objects"
-    ON storage.objects
-    FOR ALL
-    TO service_role
-    USING (true)
-    WITH CHECK (true);
+    DROP POLICY IF EXISTS "service_role_manage_storage_objects" ON storage.objects;
+    CREATE POLICY "service_role_manage_storage_objects"
+        ON storage.objects
+        FOR ALL
+        TO service_role
+        USING (true)
+        WITH CHECK (true);
 
--- Deny all access to anon and authenticated on storage.objects (explicit lock-down)
-DROP POLICY IF EXISTS "deny_anon_storage_access" ON storage.objects;
-CREATE POLICY "deny_anon_storage_access"
-    ON storage.objects
-    FOR ALL
-    TO anon, authenticated
-    USING (false)
-    WITH CHECK (false);
+    DROP POLICY IF EXISTS "deny_anon_storage_access" ON storage.objects;
+    CREATE POLICY "deny_anon_storage_access"
+        ON storage.objects
+        FOR ALL
+        TO anon, authenticated
+        USING (false)
+        WITH CHECK (false);
+EXCEPTION
+    WHEN insufficient_privilege THEN
+        NULL;
+END
+$storage_lockdown$;
