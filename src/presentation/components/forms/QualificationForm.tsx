@@ -448,11 +448,13 @@ export function QualificationForm() {
           </div>
         </div>
 
-        {formError && (
-          <Alert variant="error" title="Validation Notice" style={{ marginBottom: 'var(--space-6)' }}>
-            {formError}
-          </Alert>
-        )}
+        <div aria-live="polite">
+          {formError && (
+            <Alert variant="error" title="Validation Notice" style={{ marginBottom: 'var(--space-6)' }}>
+              {formError}
+            </Alert>
+          )}
+        </div>
 
         <form onSubmit={handleSubmit} noValidate>
           <div
@@ -746,6 +748,8 @@ export function QualificationForm() {
                   className={styles.hiddenNativeCheckbox}
                   required
                   aria-checked={consentAccepted}
+                  aria-invalid={Boolean(errors.consent)}
+                  aria-describedby={errors.consent ? 'consent-checkbox-error' : undefined}
                 />
                 <span
                   className={`${styles.customCheckbox} ${consentAccepted ? styles.customCheckboxChecked : ''}`}
@@ -793,6 +797,7 @@ export function QualificationForm() {
               </label>
               {errors.consent && (
                 <span
+                  id="consent-checkbox-error"
                   style={{
                     fontSize: '11px',
                     color: 'var(--color-status-error)',

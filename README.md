@@ -7,10 +7,10 @@
 **High-Ticket Strategic Brand Transformation & Margin Recovery Platform**  
 *Built with Next.js 15 (App Router), React 19, Motion, and Clean Layered Architecture.*
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.2-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-15.5-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.0-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vitest](https://img.shields.io/badge/Vitest-3.0-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-5.1-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](#license)
 
 [Overview](#overview) • [Architecture](#architecture) • [20 UI/UX Engineering Patterns](#20-flagship-uiux-engineering-patterns) • [Design System](#design-system--aesthetic) • [Getting Started](#getting-started) • [Testing & Verification](#testing--verification)
@@ -38,16 +38,16 @@ The flagship experience is structured into 10 cohesive frames, accessible via sc
 
 | Frame | Section | Focus & Interactive Mechanics |
 |---|---|---|
-| `01` | **Hero** | *The Perception Arbitrage* — Interactive perspective switcher (`Command Preference` vs. `Compete On Price`), shortcut keys `1`/`2`, high-priority LCP asset loading. |
-| `02` | **Worldview Manifesto** | Anti-commoditization doctrine, institutional pricing certainty, and commercial sovereignty. |
-| `03` | **The Commercial Divide** | Direct comparative matrix contrasting category command vs. margin erosion. |
-| `04` | **Integrated System** | 6 synchronized operational disciplines (Brand Strategy, Visual Systems, Campaign Infrastructure, Media Architecture, AI Ops, and Performance Engineering). |
-| `05` | **Brand Direction** | Defensible visual and narrative standards with authentic artboard exhibitions on regal amethyst exhibition stages. |
-| `06` | **Margin Recovery** | 6 enterprise audit stages featuring the **Amazon Safe Triangle** cursor suppression pattern for seamless diagonal navigation. |
-| `07` | **Consumer Scope** | 7 behavioral dimensions of executive and high-ticket customer acquisition with dynamic thesis inspector. |
-| `08` | **Selected Artifacts** | Authentic campaign lookbook viewer with keyboard navigation (`←`/`→`), adjacent asset preloading, and full SSR DOM crawlability. |
-| `09` | **Institutional Capabilities** | 11 core supporting disciplines with safe-triangle cursor protection. |
-| `10` | **Strategic Consultation** | Multi-step executive qualification assessment powered by React 19 optimistic updates, draft recovery, predictive back sync, and idempotency guarantees. |
+| `01` | **Hero** | Static LCP-first editorial layout showcasing BrandEye seal, 3 flagship pillars, and direct qualification CTAs (`#hero`). |
+| `02` | **Worldview Manifesto** | Anti-commoditization doctrine, institutional pricing certainty, and commercial sovereignty (`#manifesto`). |
+| `03` | **The Commercial Divide** | Direct comparative matrix contrasting commodity traffic traps vs. sovereign positioning (`#dilemma`). |
+| `04` | **Integrated System** | 6 synchronized operational disciplines (`#system`). |
+| `05` | **Brand Direction** | Defensible visual and narrative standards with authentic artboard exhibitions (`#disciplines`). |
+| `06` | **Margin Recovery** | 6 enterprise audit stages backed by cursor-geometry utilities (`#margin-recovery`). |
+| `07` | **Consumer Scope** | 7 behavioral dimensions with interactive BrandEye optical aperture (`#consumer-scope`). |
+| `08` | **Selected Artifacts** | Authentic campaign gallery rendered statically in SSR DOM (`#work`). |
+| `09` | **Institutional Capabilities** | 11 core supporting disciplines (`#capabilities`). |
+| `10` | **Strategic Consultation** | Multi-step executive qualification assessment powered by React 19 optimistic updates, draft recovery, predictive back sync, and idempotency guarantees (`#qualification`). |
 
 ---
 
@@ -103,7 +103,7 @@ The platform implements 20 sophisticated micro-UX and engineering patterns:
 3. **#18 Continuous Corners (Squircle Geometry)**: Avoids generic rounded card styling. Structural containers use razor-sharp `0px` grids, while compact floating surfaces (Command Menu, Undo Toast, Keycaps) utilize `6px` squircle curves with `1px` optical inner borders (`inset 0 0 0 1px rgba(255, 255, 255, 0.12)`).
 
 ### Group 2: Cursor Physics & Touch Ergonomics
-4. **#20 Amazon Safe Triangle (`useSafeTriangle.ts`)**: Tracks cursor velocity and creates a dynamic 2D vector triangle between the cursor and the active detail pane. Diagonal navigation across rows suppresses accidental hover switching for `180ms`.
+4. **#20 Safe Triangle Geometry (`useSafeTriangleGeometry.ts`)**: Pure cursor-triangle containment math used for diagonal submenu tolerance.
 5. **#13 Hit Slop Touch Targets**: Global `.hit-slop` pseudo-elements expand interactive click/touch hit boxes by `12px` in every direction, guaranteeing a minimum `44px × 44px` physical touch area.
 6. **#14 Safe Area Insets**: Full support for edge-to-edge mobile screens using `viewportFit: "cover"` and `env(safe-area-inset-*)` padding for sticky headers, drawers, and floating toasts.
 7. **#10 Swipe-to-Dismiss Sheets (`SwipeableSheet.tsx`)**: Spring-physics mobile bottom sheet drawer powered by `motion/react` with velocity tracking (auto-dismiss on `>110px` drag or `>450px/s` velocity).

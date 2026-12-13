@@ -13,7 +13,7 @@ const rawConfig = {
   coverImagePath: '/brand/graphics/og-image.png',
   priceRange: '$$$$',
   currenciesAccepted: 'USD',
-  locales: ['x-default', 'en', 'en-US', 'en-GB', 'en-AE', 'en-CA', 'en-AU'],
+  locales: ['x-default'],
   defaultLocale: 'en',
   contactPoint: {
     contactType: 'Strategic Consultation & Qualification',

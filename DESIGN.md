@@ -79,5 +79,7 @@ Every section abandons flat `#000000` / `#070709` monotony in favor of the rich,
 1. **Hero Entry:** Fluid fade and upward glide of the monumental typography coupled with an atmospheric radial violet glow behind the liquid marble monolith.
 2. **Turning-Point Diagnostic Router:** Interactive 4-row Stuurmen/Gatzara leverage loss selector revealing remedies and smooth-scrolling to corresponding disciplines.
 3. **Alexandre Rochet Work Showcase (`#work`):** Scroll-linked parallax and scale-clip-path choreography. As each campaign deliverable enters the focal zone, it scales from `0.88` with `clipPath: inset(12% 8%)` into full `1.0` scale with `clipPath: inset(0%)`, synchronized with a sticky left/top kinetic HUD counter (`01 / 05` -> `05 / 05`).
+   > Status: implemented as `ArtifactGallery` + `ArtifactShowcase` (`src/presentation/components/sections/ArtifactGallery.tsx`, `ArtifactShowcase.tsx`) with compositor-safe focus states.
 4. **Birch 2D Physics Footer:** 60fps zero-dependency rigid-body physics engine raining down 20 neon stickers upon scroll entry, with realistic floor/wall collisions, rotational inertia, grab-and-fling mouse/touch gestures, and a "Shake / Respawn" trigger.
+   > Status: removed 2026-11 (`f7a4c5b`) to eliminate visual clipping and dark void below the directory footer; reintroduction requires an owner decision.
 5. **Reduced Motion:** Strict respect for `prefers-reduced-motion: reduce` by disabling physics velocity loops and spring transforms in favor of clean static layouts.

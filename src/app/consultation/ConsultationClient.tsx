@@ -331,9 +331,10 @@ export function ConsultationClient() {
                       className={`${styles.input} ${formErrors.name ? styles.inputError : ''}`}
                       placeholder="e.g. Julian Sterling"
                       aria-invalid={!!formErrors.name}
+                      aria-describedby={formErrors.name ? 'custom-name-error' : undefined}
                     />
                     {formErrors.name && (
-                      <span className={styles.fieldError}>{formErrors.name}</span>
+                      <span id="custom-name-error" className={styles.fieldError} role="alert">{formErrors.name}</span>
                     )}
                   </div>
 
@@ -354,9 +355,10 @@ export function ConsultationClient() {
                       className={`${styles.input} ${formErrors.email ? styles.inputError : ''}`}
                       placeholder="e.g. julian@company.com"
                       aria-invalid={!!formErrors.email}
+                      aria-describedby={formErrors.email ? 'custom-email-error' : undefined}
                     />
                     {formErrors.email && (
-                      <span className={styles.fieldError}>{formErrors.email}</span>
+                      <span id="custom-email-error" className={styles.fieldError} role="alert">{formErrors.email}</span>
                     )}
                   </div>
                 </div>
@@ -378,9 +380,10 @@ export function ConsultationClient() {
                     className={`${styles.input} ${formErrors.phone ? styles.inputError : ''}`}
                     placeholder="e.g. +1 (555) 019-2834 or +44 20 7946 0912"
                     aria-invalid={!!formErrors.phone}
+                    aria-describedby={formErrors.phone ? 'custom-phone-error' : undefined}
                   />
                   {formErrors.phone && (
-                    <span className={styles.fieldError}>{formErrors.phone}</span>
+                    <span id="custom-phone-error" className={styles.fieldError} role="alert">{formErrors.phone}</span>
                   )}
                 </div>
 
@@ -400,9 +403,10 @@ export function ConsultationClient() {
                     className={`${styles.textarea} ${formErrors.preferredTimes ? styles.textareaError : ''}`}
                     placeholder={`e.g. 1) Tuesday Nov 10 at 2pm EST\n2) Wednesday Nov 11 at 10am EST\n3) Thursday Nov 12 at 4pm EST`}
                     aria-invalid={!!formErrors.preferredTimes}
+                    aria-describedby={formErrors.preferredTimes ? 'custom-times-error' : undefined}
                   />
                   {formErrors.preferredTimes && (
-                    <span className={styles.fieldError}>{formErrors.preferredTimes}</span>
+                    <span id="custom-times-error" className={styles.fieldError} role="alert">{formErrors.preferredTimes}</span>
                   )}
                 </div>
 
@@ -447,6 +451,8 @@ export function ConsultationClient() {
                     }}
                     className={styles.hiddenNativeCheckbox}
                     aria-checked={consentAccepted}
+                    aria-invalid={!!formErrors.consent}
+                    aria-describedby={formErrors.consent ? 'custom-consent-error' : undefined}
                   />
                   <span
                     className={`${styles.customCheckbox} ${consentAccepted ? styles.customCheckboxChecked : ''}`}
@@ -482,14 +488,16 @@ export function ConsultationClient() {
                   </span>
                 </label>
                 {formErrors.consent && (
-                  <span className={styles.fieldError}>{formErrors.consent}</span>
+                  <span id="custom-consent-error" className={styles.fieldError} role="alert">{formErrors.consent}</span>
                 )}
 
-                {submitError && (
-                  <div className={styles.submitError} role="alert">
-                    {submitError}
-                  </div>
-                )}
+                <div aria-live="polite">
+                  {submitError && (
+                    <div className={styles.submitError} role="alert">
+                      {submitError}
+                    </div>
+                  )}
+                </div>
 
                 <button
                   type="submit"
