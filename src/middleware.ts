@@ -3,19 +3,31 @@ import type { NextRequest } from 'next/server';
 import { verifyCsrfOrigin } from './infrastructure/security/origins';
 import { generateFormToken } from './infrastructure/security/form-token';
 import { isAllowedHost } from './infrastructure/security/host-policy';
+import { createCspNonce, buildContentSecurityPolicy } from './infrastructure/security/csp';
 
 export async function middleware(request: NextRequest) {
   const proto = request.headers.get('x-forwarded-proto');
   const host = request.headers.get('host') || '';
   const hostname = host.split(':')[0].toLowerCase();
   const pathname = request.nextUrl.pathname;
+  const nonce = createCspNonce();
+  const cspHeader = buildContentSecurityPolicy({
+    isDevelopment: process.env.NODE_ENV === 'development',
+    nonce,
+  });
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('Content-Security-Policy', cspHeader);
 
   if (
     process.env.NODE_ENV === 'production' &&
     hostname.endsWith('.vercel.app')
   ) {
-    const response = NextResponse.next();
+    const response = NextResponse.next({
+      request: { headers: requestHeaders },
+    });
     response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    response.headers.set('Content-Security-Policy', cspHeader);
     return response;
   }
 
@@ -66,7 +78,10 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  const response = NextResponse.next();
+  const response = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
+  response.headers.set('Content-Security-Policy', cspHeader);
   if (request.method === 'GET' && !isApiRoute) {
     if (!request.cookies.has('bm_form_init')) {
       const token = await generateFormToken();

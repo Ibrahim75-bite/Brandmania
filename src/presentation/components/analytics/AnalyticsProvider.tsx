@@ -4,7 +4,13 @@ import React, { useEffect, useState } from 'react';
 import Script from 'next/script';
 import { COOKIE_CONSENT_KEY } from '../compliance/consent';
 
-export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
+export function AnalyticsProvider({
+  children,
+  nonce,
+}: {
+  children: React.ReactNode;
+  nonce?: string;
+}) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const [hasConsent, setHasConsent] = useState(false);
 
@@ -39,8 +45,9 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
             strategy="afterInteractive"
+            nonce={nonce}
           />
-          <Script id="google-analytics" strategy="afterInteractive">
+          <Script id="google-analytics" strategy="afterInteractive" nonce={nonce}>
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}

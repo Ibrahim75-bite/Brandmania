@@ -35,7 +35,7 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      `script-src 'self'${isDevelopment ? " 'unsafe-eval'" : ''} 'unsafe-inline' https://www.googletagmanager.com`,
+      `script-src 'self'${isDevelopment ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com`,
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
       "img-src 'self' data: blob:",
