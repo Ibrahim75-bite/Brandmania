@@ -9,7 +9,7 @@ export class RestClient {
     let response: Response;
     try {
       response = await fetch(`${this.url.replace(/\/$/, '')}/rest/v1/${resource}`, {
-        ...init, headers: { ...this.headers, ...init.headers }, signal: init.signal ?? AbortSignal.timeout(1000), cache: 'no-store',
+        ...init, headers: { ...this.headers, ...init.headers }, signal: init.signal ?? AbortSignal.timeout(10000), cache: 'no-store',
       });
     } catch {
       throw new Error('Supabase request failed');
