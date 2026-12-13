@@ -10,6 +10,7 @@ import { BrandEye } from '@/presentation/components/primitives/BrandEye';
 import { getAllArticles, getArticleBySlug } from '@/content/articles';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
 interface ArticlePageProps {
   params: Promise<{
@@ -53,6 +54,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
+  const siteUrl = resolveSiteOrigin();
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -61,19 +64,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: seoConfig.siteUrl,
+        item: siteUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Executive Insights',
-        item: `${seoConfig.siteUrl}/insights`,
+        item: `${siteUrl}/insights`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: article.title,
-        item: `${seoConfig.siteUrl}/insights/${article.slug}`,
+        item: `${siteUrl}/insights/${article.slug}`,
       },
     ],
   };
@@ -94,11 +97,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     publisher: {
       '@type': 'Organization',
       name: seoConfig.brandName,
-      url: seoConfig.siteUrl,
+      url: siteUrl,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${seoConfig.siteUrl}/insights/${article.slug}`,
+      '@id': `${siteUrl}/insights/${article.slug}`,
     },
   };
 

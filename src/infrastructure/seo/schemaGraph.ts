@@ -112,8 +112,7 @@ export function buildFaqPageSchema(
   faqs: FaqItem[],
   customConfig?: SeoConfig
 ): Record<string, unknown> {
-  const config = customConfig || defaultSeoConfig;
-  const siteUrl = config.siteUrl;
+  const siteUrl = customConfig?.siteUrl || resolveSiteOrigin();
 
   return stripUndefined({
     '@type': 'FAQPage',
@@ -135,7 +134,7 @@ export function buildBlogPostingSchema(
   customConfig?: SeoConfig
 ): Record<string, unknown> {
   const config = customConfig || defaultSeoConfig;
-  const siteUrl = config.siteUrl;
+  const siteUrl = customConfig?.siteUrl || resolveSiteOrigin();
   const canonicalUrl = `${siteUrl}/briefings/${post.slug}`;
 
   return stripUndefined({
@@ -226,7 +225,7 @@ export function generateSchemaGraph(options: SchemaGraphOptions = {}): JsonLdGra
       slogan: disc.slogan,
       description: disc.description,
       provider: { '@id': `${siteUrl}/#organization` },
-      url: disc.anchor,
+      url: options.config ? disc.anchor : `${siteUrl}/#${disc.id}`,
     });
     graphNodes.push(serviceNode);
   }
@@ -280,7 +279,7 @@ export function generateSchemaGraph(options: SchemaGraphOptions = {}): JsonLdGra
     '@id': `${siteUrl}/#contact-point`,
     contactType: config.contactPoint.contactType,
     availableLanguage: config.contactPoint.availableLanguage,
-    url: config.contactPoint.url,
+    url: options.config ? config.contactPoint.url : `${siteUrl}/#qualification`,
     ...(config.contactPoint.email ? { email: config.contactPoint.email } : {}),
     ...(config.contactPoint.telephone ? { telephone: config.contactPoint.telephone } : {}),
   });
@@ -373,7 +372,7 @@ export function generateSchemaGraph(options: SchemaGraphOptions = {}): JsonLdGra
         '@type': 'ListItem',
         position: 5,
         name: 'Selected Work',
-        item: `${siteUrl}/#campaigns`,
+        item: `${siteUrl}/#work`,
       },
       {
         '@type': 'ListItem',
@@ -386,11 +385,11 @@ export function generateSchemaGraph(options: SchemaGraphOptions = {}): JsonLdGra
   graphNodes.push(breadcrumbNode);
 
   if (options.includeBlogPosting) {
-    graphNodes.push(buildBlogPostingSchema(options.includeBlogPosting, config));
+    graphNodes.push(buildBlogPostingSchema(options.includeBlogPosting, options.config));
   }
 
   if (config.faqs && config.faqs.length > 0) {
-    graphNodes.push(buildFaqPageSchema(config.faqs, config));
+    graphNodes.push(buildFaqPageSchema(config.faqs, options.config));
   }
 
   const flagshipDisciplinesList = stripUndefined({

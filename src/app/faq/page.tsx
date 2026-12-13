@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
-import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 import { FAQS, FAQ_CATEGORIES } from '@/content/faqs';
 import { FaqClient } from './FaqClient';
 
@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function FaqPage() {
+  const siteUrl = resolveSiteOrigin();
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -42,13 +43,13 @@ export default function FaqPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: seoConfig.siteUrl,
+        item: siteUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Executive FAQ',
-        item: `${seoConfig.siteUrl}/faq`,
+        item: `${siteUrl}/faq`,
       },
     ],
   };

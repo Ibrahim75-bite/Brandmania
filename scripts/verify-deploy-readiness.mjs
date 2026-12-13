@@ -197,6 +197,7 @@ if (process.env.VERIFY_BASE_URL) {
   console.log(`\n7. Running Live HTTP Verification Probes against ${base}:`);
 
   const homeRes = await fetch(`${base}/`);
+  const homeHtml = await homeRes.text();
   assert(homeRes.status === 200, `GET / returns HTTP 200 (got ${homeRes.status})`);
   const csp = homeRes.headers.get('content-security-policy') || '';
   assert(csp.includes("object-src 'none'"), "Live CSP includes object-src 'none'");
@@ -221,10 +222,48 @@ if (process.env.VERIFY_BASE_URL) {
     'Live Cross-Origin-Resource-Policy is same-origin'
   );
 
+  const parsedBase = new URL(base);
+  const isLoopbackTarget = ['localhost', '127.0.0.1', '[::1]'].includes(parsedBase.hostname);
+  const canonicalHref = homeHtml.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)?.[1] || '';
+  const ogUrl = homeHtml.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+  const ogImage = homeHtml.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+  const twitterImage = homeHtml.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+  const ldBlocks = [...homeHtml.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  assert(canonicalHref.startsWith('http'), `Live canonical tag present (${canonicalHref || 'missing'})`);
+  assert(ogUrl.startsWith('http'), `Live og:url tag present (${ogUrl || 'missing'})`);
+  assert(ogImage.startsWith('http'), `Live og:image tag present (${ogImage || 'missing'})`);
+  assert(twitterImage.startsWith('http'), `Live twitter:image tag present (${twitterImage || 'missing'})`);
+  assert(ldBlocks.length > 0, 'Live JSON-LD structured data present');
+  if (!isLoopbackTarget) {
+    assert(!/localhost|127\.0\.0\.1/i.test(canonicalHref), `Live canonical excludes localhost (${canonicalHref})`);
+    assert(!/localhost|127\.0\.0\.1/i.test(ogUrl), `Live og:url excludes localhost (${ogUrl})`);
+    assert(!/localhost|127\.0\.0\.1/i.test(ogImage), `Live og:image excludes localhost (${ogImage})`);
+    assert(!/localhost|127\.0\.0\.1/i.test(twitterImage), `Live twitter:image excludes localhost (${twitterImage})`);
+    assert(
+      ldBlocks.every((block) => !/localhost|127\.0\.0\.1/i.test(block)),
+      'Live JSON-LD excludes localhost URLs'
+    );
+    const ogImgRes = await fetch(ogImage);
+    assert(
+      ogImgRes.status === 200 && (ogImgRes.headers.get('content-type') || '').startsWith('image/'),
+      `Live og:image resolves to an image (${ogImgRes.status} ${ogImgRes.headers.get('content-type') || ''})`
+    );
+  }
+
   const sitemapRes = await fetch(`${base}/sitemap.xml`);
   const sitemapXml = await sitemapRes.text();
   assert(sitemapRes.status === 200, `GET /sitemap.xml returns HTTP 200 (got ${sitemapRes.status})`);
   assert(sitemapXml.includes('<urlset') && !sitemapXml.includes('/consultation'), 'Live sitemap excludes /consultation');
+  if (!isLoopbackTarget) {
+    assert(!/localhost|127\.0\.0\.1/i.test(sitemapXml), 'Live sitemap excludes localhost URLs');
+  }
+
+  const robotsRes = await fetch(`${base}/robots.txt`);
+  const robotsTxt = await robotsRes.text();
+  assert(robotsRes.status === 200 && robotsTxt.includes('Sitemap:'), 'Live /robots.txt declares Sitemap');
+  if (!isLoopbackTarget) {
+    assert(!/localhost|127\.0\.0\.1/i.test(robotsTxt), 'Live /robots.txt excludes localhost URLs');
+  }
 
   const healthRes = await fetch(`${base}/api/health`);
   const healthText = await healthRes.text();

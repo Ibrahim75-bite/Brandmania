@@ -9,7 +9,12 @@ export function verifyCsrfOrigin(
 ): boolean {
   const production = process.env.NODE_ENV === 'production';
   const preview = process.env.ALLOW_LOCAL_ORIGIN === 'true';
-  const configured = [process.env.APP_URL, process.env.NEXT_PUBLIC_SITE_URL].filter(Boolean) as string[];
+  const vercelOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? (/^https?:\/\//i.test(process.env.VERCEL_PROJECT_PRODUCTION_URL)
+        ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+        : `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
+    : undefined;
+  const configured = [process.env.APP_URL, process.env.NEXT_PUBLIC_SITE_URL, vercelOrigin].filter(Boolean) as string[];
   const configuredOrigins = new Set(configured.flatMap((value) => {
     try { return [new URL(value).origin]; } catch { return []; }
   }));

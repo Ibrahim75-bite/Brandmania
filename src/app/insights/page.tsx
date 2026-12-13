@@ -7,7 +7,7 @@ import { BrandEye } from '@/presentation/components/primitives/BrandEye';
 import { getAllArticles } from '@/content/articles';
 import { InsightsClient } from './InsightsClient';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
-import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
 export const metadata: Metadata = constructMetadata({
   title: 'Executive Insights & Strategic Commercial Articles | BRANDMANIA',
@@ -18,6 +18,7 @@ export const metadata: Metadata = constructMetadata({
 
 export default function InsightsIndexPage() {
   const articles = getAllArticles();
+  const siteUrl = resolveSiteOrigin();
 
   const collectionSchema = {
     '@context': 'https://schema.org',
@@ -25,13 +26,13 @@ export default function InsightsIndexPage() {
     name: 'Executive Insights & Strategic Commercial Articles',
     description:
       'Forensic analyses on brand perception, margin recovery frameworks, consumer behavioral pricing, and AI connected systems for $700K+ enterprises.',
-    url: `${seoConfig.siteUrl}/insights`,
+    url: `${siteUrl}/insights`,
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: articles.map((article, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: `${seoConfig.siteUrl}/insights/${article.slug}`,
+        url: `${siteUrl}/insights/${article.slug}`,
         name: article.title,
       })),
     },
@@ -45,13 +46,13 @@ export default function InsightsIndexPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: seoConfig.siteUrl,
+        item: siteUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Executive Insights',
-        item: `${seoConfig.siteUrl}/insights`,
+        item: `${siteUrl}/insights`,
       },
     ],
   };
