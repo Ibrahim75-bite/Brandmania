@@ -319,11 +319,11 @@ export class SubmitInquiryUseCase {
       'SEND_INQUIRY_NOTIFICATION',
       {
         inquiryId: inquiry.id,
-        recipientEmail: email.value,
-        clientName: inquiry.clientName,
       },
       `notify_${inquiry.id}`
     );
+
+    await this.jobQueue.enqueue('SEND_INQUIRY_CONFIRMATION', { inquiryId: inquiry.id }, `confirm_${inquiry.id}`);
 
     return {
       inquiryId: inquiry.id,

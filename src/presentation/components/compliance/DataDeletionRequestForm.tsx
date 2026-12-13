@@ -9,6 +9,7 @@ export function DataDeletionRequestForm() {
   const [reason, setReason] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [inboxMessage, setInboxMessage] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<{
     deletionReceiptId: string;
     timestamp: string;
@@ -40,11 +41,12 @@ export function DataDeletionRequestForm() {
       });
 
       const data = await res.json();
-      if (!res.ok) {
+      if (!res.ok || !data.success) {
         throw new Error(data.message || 'Failed to submit privacy request.');
       }
 
-      setReceipt(data);
+      if (data.deletionReceiptId) setReceipt(data);
+      else setInboxMessage(data.message || 'Check your email to confirm this request.');
     } catch (err: any) {
       setError(err.message || 'An error occurred while processing your request.');
     } finally {
@@ -96,11 +98,11 @@ export function DataDeletionRequestForm() {
           Self-Serve Data Deletion &amp; Rights Portal
         </h2>
         <p style={{ color: '#A8A0B8', fontSize: '0.925rem', lineHeight: 1.6, maxWidth: '720px' }}>
-          Exercise your statutory right to permanent erasure (GDPR Article 17 Right to Be Forgotten) or full records export. Submissions immediately scrub or suppress matching records across our active repositories and issue an immutable receipt.
+          Request erasure or export of your inquiry and booking records. We send a verification email first. Open the link and confirm your request before any records change. Hash-only suppression and booking deduplication tombstones are retained after erasure.
         </p>
       </div>
 
-      {receipt ? (
+      {inboxMessage ? <div role="status"><h3>Check your inbox</h3><p>{inboxMessage}</p><button type="button" onClick={() => setInboxMessage(null)}>Submit another request</button></div> : receipt ? (
         <div
           style={{
             border: '1px solid #34D399',
@@ -119,7 +121,7 @@ export function DataDeletionRequestForm() {
                 letterSpacing: '0.05em',
               }}
             >
-              REQUEST RECORDED &amp; PURGE EXECUTED
+              VERIFIED REQUEST COMPLETED
             </span>
           </div>
 
@@ -349,7 +351,7 @@ export function DataDeletionRequestForm() {
             >
               <option value="DELETE_ALL_DATA">GDPR Art. 17 Erasure (Permanently purge all data &amp; suppress email)</option>
               <option value="EXPORT_DATA">GDPR Art. 15 / CCPA Export (Request full data export dossier)</option>
-              <option value="OPT_OUT_ANALYTICS">Global Opt-Out (Suppress all analytics and email briefings)</option>
+              <option value="OPT_OUT_ANALYTICS">Communications opt-out (Manage optional analytics on this device)</option>
             </select>
           </div>
 
@@ -407,7 +409,7 @@ export function DataDeletionRequestForm() {
               transition: 'background-color 0.2s ease',
             }}
           >
-            {loading ? 'Processing Cryptographic Purge...' : 'Submit Statutory Deletion Request ↗'}
+            {loading ? 'Sending verification…' : 'Submit Privacy Request ↗'}
           </button>
         </form>
       )}

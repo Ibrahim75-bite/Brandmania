@@ -11,7 +11,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- 2. Create inquiries table if not exists
 CREATE TABLE IF NOT EXISTS public.inquiries (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id TEXT PRIMARY KEY DEFAULT ('inq_' || gen_random_uuid()::text),
     client_name VARCHAR(100) NOT NULL,
     company_name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL,
@@ -25,6 +25,10 @@ CREATE TABLE IF NOT EXISTS public.inquiries (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.inquiries ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE public.inquiries ALTER COLUMN id TYPE text USING id::text;
+ALTER TABLE public.inquiries ALTER COLUMN id SET DEFAULT ('inq_' || gen_random_uuid()::text);
 
 -- 3. Create immutable audit_logs table
 CREATE TABLE IF NOT EXISTS public.audit_logs (
@@ -73,10 +77,13 @@ ALTER TABLE public.dead_letter_jobs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.idempotency_records ENABLE ROW LEVEL SECURITY;
 
 -- Revoke all default public/anon permissions
-REVOKE ALL ON public.inquiries FROM anon, authenticated;
-REVOKE ALL ON public.audit_logs FROM anon, authenticated;
-REVOKE ALL ON public.dead_letter_jobs FROM anon, authenticated;
-REVOKE ALL ON public.idempotency_records FROM anon, authenticated;
+REVOKE ALL ON public.inquiries FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.audit_logs FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.dead_letter_jobs FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.idempotency_records FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.audit_logs FROM service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.inquiries, public.dead_letter_jobs, public.idempotency_records TO service_role;
+GRANT SELECT, INSERT ON public.audit_logs TO service_role;
 
 -- Drop any pre-existing policies for clean idempotent migration
 DROP POLICY IF EXISTS "service_role_manage_inquiries" ON public.inquiries;
@@ -174,7 +181,7 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
 DECLARE
-    v_inquiry_id UUID;
+    v_inquiry_id TEXT;
     v_now TIMESTAMPTZ := NOW();
     v_result JSONB;
 BEGIN
@@ -311,7 +318,7 @@ DECLARE
 BEGIN
     -- 1. Delete rejected or unqualified inquiries beyond retention window
     DELETE FROM public.inquiries
-    WHERE status IN ('REJECTED', 'UNQUALIFIED', 'SPAM')
+    WHERE status IN ('REJECTED', 'UNQUALIFIED')
       AND created_at < v_cutoff_time;
     GET DIAGNOSTICS v_inquiries_purged = ROW_COUNT;
 
@@ -378,7 +385,8 @@ ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON storage.objects FROM anon, authenticated;
 
 -- Only service_role can manage storage.objects
-CREATE POLICY IF NOT EXISTS "service_role_manage_storage_objects"
+DROP POLICY IF EXISTS "service_role_manage_storage_objects" ON storage.objects;
+CREATE POLICY "service_role_manage_storage_objects"
     ON storage.objects
     FOR ALL
     TO service_role
@@ -386,7 +394,8 @@ CREATE POLICY IF NOT EXISTS "service_role_manage_storage_objects"
     WITH CHECK (true);
 
 -- Deny all access to anon and authenticated on storage.objects (explicit lock-down)
-CREATE POLICY IF NOT EXISTS "deny_anon_storage_access"
+DROP POLICY IF EXISTS "deny_anon_storage_access" ON storage.objects;
+CREATE POLICY "deny_anon_storage_access"
     ON storage.objects
     FOR ALL
     TO anon, authenticated

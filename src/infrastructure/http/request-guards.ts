@@ -4,7 +4,7 @@ export const MAX_JSON_BODY_BYTES = 64 * 1024;
 
 export class PayloadTooLargeError extends Error {}
 
-export async function readBoundedJson(request: Request): Promise<unknown> {
+export async function readBoundedBytes(request: Request): Promise<Uint8Array> {
   const length = request.headers.get('content-length');
   if (length && /^\d+$/.test(length) && Number(length) > MAX_JSON_BODY_BYTES) {
     await request.body?.cancel().catch(() => undefined);
@@ -12,11 +12,10 @@ export async function readBoundedJson(request: Request): Promise<unknown> {
   }
 
   const reader = request.body?.getReader();
-  if (!reader) return JSON.parse('');
+  if (!reader) return new Uint8Array();
 
-  const decoder = new TextDecoder();
   let bytes = 0;
-  let text = '';
+  const chunks: Uint8Array[] = [];
   try {
     while (true) {
       const { done, value } = await reader.read();
@@ -26,13 +25,19 @@ export async function readBoundedJson(request: Request): Promise<unknown> {
         await reader.cancel().catch(() => undefined);
         throw new PayloadTooLargeError();
       }
-      text += decoder.decode(value, { stream: true });
+      chunks.push(value);
     }
-    text += decoder.decode();
-    return JSON.parse(text);
+    const result = new Uint8Array(bytes);
+    let offset = 0;
+    for (const chunk of chunks) { result.set(chunk, offset); offset += chunk.byteLength; }
+    return result;
   } finally {
     reader.releaseLock();
   }
+}
+
+export async function readBoundedJson(request: Request): Promise<unknown> {
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(await readBoundedBytes(request)));
 }
 
 export function payloadTooLargeResponse(requestId: string) {

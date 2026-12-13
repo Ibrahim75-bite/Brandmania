@@ -1,6 +1,4 @@
 
-import crypto from 'crypto';
-
 export { ALLOWED_HOSTS, isAllowedHost } from './host-policy';
 
 export { isSafeExternalUrl } from '../../domain/rules/ssrf-guard';
@@ -26,40 +24,6 @@ export function isValidSlug(slug: string | null | undefined): boolean {
   return SLUG_ALLOWLIST.test(slug);
 }
 
-export function validateSafeRedirect(
-  url: string | null | undefined,
-  allowedOrigin: string,
-): string {
-  if (!url || typeof url !== 'string') return '/';
-
-  const trimmed = url.trim();
-  if (!trimmed) return '/';
-
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
-
-  if (trimmed.startsWith('//')) return '/';
-
-  const lower = trimmed.toLowerCase();
-  if (lower.startsWith('javascript:')) return '/';
-  if (lower.startsWith('data:')) return '/';
-  if (lower.startsWith('vbscript:')) return '/';
-
-  try {
-    const parsed = new URL(trimmed);
-
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '/';
-
-    const allowed = new URL(allowedOrigin);
-    const allowedHost = allowed.hostname.toLowerCase();
-
-    if (parsed.hostname.toLowerCase() === allowedHost) return trimmed;
-
-    return '/';
-  } catch {
-    return '/';
-  }
-}
-
 export const ENUMERATION_RESPONSE_FLOOR_MS = 150;
 
 export async function enforceResponseFloor(ms: number = ENUMERATION_RESPONSE_FLOOR_MS): Promise<void> {
@@ -77,7 +41,6 @@ export function uniformConfirmationResponse(
   return {
     success: true,
     message,
-    deletionReceiptId: `del_${crypto.randomBytes(6).toString('hex')}_${Date.now().toString(36)}`,
     timestamp: new Date().toISOString(),
     ...overrides,
   };
@@ -87,15 +50,3 @@ export {
   detectAndNeutralizePromptInjection,
   sanitizeText,
 } from './sanitizer';
-
-import { normalizePhoneNumber } from '@/domain/validation/inquiry.schema';
-
-export function isValidE164Phone(input: string | null | undefined): boolean {
-  if (!input || typeof input !== 'string') return false;
-  const normalized = normalizePhoneNumber(input);
-  if (!normalized) return false;
-  const digits = normalized.replace(/\D/g, '');
-  if (digits.length > 15) return false;
-  if (/^(1?900|0900)/i.test(digits)) return false;
-  return true;
-}

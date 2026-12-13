@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { verifyCsrfOrigin } from '@/infrastructure/security/guards';
+import { verifyCsrfOrigin } from '@/infrastructure/security/origins';
 
 describe('production CSRF origins', () => {
   beforeEach(() => {

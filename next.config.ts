@@ -56,10 +56,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   productionBrowserSourceMaps: false,
-  compiler: {
-    removeConsole:
-      process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
-  },
   experimental: {
     viewTransition: true,
     optimizeCss: true,
@@ -121,6 +117,14 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      {
+        source: '/privacy/verify',
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+        ],
       },
     ];
   },

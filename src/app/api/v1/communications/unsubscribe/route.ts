@@ -58,7 +58,7 @@ async function handleUnsubscribe(
     );
   }
 
-  suppressEmail(email);
+  try { await suppressEmail(email); } catch { return suppressionFailure(); }
   container.logger.audit('EMAIL_UNSUBSCRIBED', email, {
     clientIp: ctx.clientIp,
     requestId: ctx.requestId,
@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
     await enforceResponseFloor();
 
     if (verifyUnsubscribeToken(email, token)) {
-      suppressEmail(email);
+      try { await suppressEmail(email); } catch { return suppressionFailure(); }
       container.logger.audit('EMAIL_UNSUBSCRIBED', email, {
         clientIp: ctx.clientIp,
         requestId: ctx.requestId,
@@ -121,4 +121,9 @@ export async function POST(req: NextRequest) {
   }
 
   return handleUnsubscribe(req, email, token, ctx);
+}
+
+function suppressionFailure() {
+  container.logger.error('Durable email suppression failed');
+  return NextResponse.json({ success: false, message: 'Your request could not be completed. Please try again.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
 }
