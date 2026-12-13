@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import React from 'react';
 import '../presentation/styles/globals.css';
@@ -43,11 +44,12 @@ export const viewport: Viewport = {
   themeColor: '#0D011A',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   const fontVariables = `${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`;
 
   return (
@@ -64,8 +66,8 @@ export default function RootLayout({
         }}
       >
         <SkipToContent />
-        <AnalyticsProvider>
-          <StructuredData />
+        <AnalyticsProvider nonce={nonce}>
+          <StructuredData nonce={nonce} />
           <SmoothScroll />
           <Header />
           <main id="main-content" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>

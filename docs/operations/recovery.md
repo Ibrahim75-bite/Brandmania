@@ -1,17 +1,80 @@
-# Disaster Recovery & Rollback Procedures
+# Disaster Recovery, Backup & Restore Drill Procedures
 
-## 1. Rollback Strategy
-Because deployments produce immutable Docker containers tagged with Git commit SHAs, rolling back is instantaneous:
+## 1. Automated Weekly Encrypted Backups
+- **Schedule:** Every Sunday at `03:00 UTC` via `.github/workflows/backup.yml` (plus on-demand `workflow_dispatch`).
+- **Mechanism:** `pg_dump "$BACKUP_DATABASE_URL" --format=custom --no-owner | gzip -9` encrypted symmetrically with `gpg --cipher-algo AES256` using `BACKUP_PASSPHRASE` and uploaded as an encrypted GitHub Actions artifact retained for 30 days.
+- **Required GitHub Repository Secrets:**
+  - `BACKUP_DATABASE_URL` — Supabase Session Pooler connection string (`postgresql://postgres.<ref>:<password>@aws-0-us-west-1.pooler.supabase.com:5432/postgres`).
+  - `BACKUP_PASSPHRASE` — High-entropy passphrase stored in the owner's password manager outside GitHub.
+
+---
+
+## 2. Decrypt & Restore Drill Procedure (Monthly Target)
+
+Perform against a **temporary staging or scratch PostgreSQL database / Supabase branch** — never overwrite production directly until parity is verified.
 
 ```bash
-# Roll back to previous container image tag
-docker stop agency-platform
-docker run -d -p 3000:3000 --name agency-platform agency-platform:<PREVIOUS_GIT_SHA>
+# 1. Decrypt the downloaded archive artifact
+gpg --batch --yes --decrypt --passphrase-fd 0 \
+  -o brandmania.dump.gz \
+  brandmania-YYYY-MM-DD.dump.gz.gpg <<< "$BACKUP_PASSPHRASE"
+
+gunzip -f brandmania.dump.gz
+
+# 2. Restore into scratch / recovery PostgreSQL instance
+pg_restore --clean --if-exists --no-owner --dbname="$STAGING_DATABASE_URL" brandmania.dump
+
+# 3. Remove unencrypted temporary dump immediately
+shred -u brandmania.dump 2>/dev/null || rm -f brandmania.dump
 ```
 
-## 2. In-Memory Persistence & Future Database Migration
-Currently, the persistence port `IInquiryRepository` is backed by an in-memory store for development and testing. When migrating to a permanent SQL database (e.g. PostgreSQL + Prisma/Drizzle):
-1. Create schema migrations under `prisma/migrations/` or `drizzle/`.
-2. Apply migrations during the deployment pre-start hook: `npm run db:migrate`.
-3. If a migration fails, the readiness probe (`/api/ready`) will fail, preventing the orchestrator from directing production traffic to the new instance.
-4. Database backups must be executed via automated snapshots before applying any schema migration.
+---
+
+## 3. Row-Count Parity & Schema Verification Query
+
+Execute against both the restored staging DB and production after any restore drill or migration rollout:
+
+```sql
+SELECT 'inquiries' AS tbl, COUNT(*) AS rows FROM public.inquiries
+UNION ALL
+SELECT 'audit_logs', COUNT(*) FROM public.audit_logs
+UNION ALL
+SELECT 'dead_letter_jobs', COUNT(*) FROM public.dead_letter_jobs
+UNION ALL
+SELECT 'idempotency_records', COUNT(*) FROM public.idempotency_records
+UNION ALL
+SELECT 'email_suppressions', COUNT(*) FROM public.email_suppressions
+UNION ALL
+SELECT 'booking_events', COUNT(*) FROM public.booking_events
+ORDER BY tbl;
+```
+
+Confirm all six tables have `relrowsecurity = true`:
+
+```sql
+SELECT relname, relrowsecurity
+FROM pg_class
+JOIN pg_namespace ON pg_namespace.oid = pg_class.relnamespace
+WHERE nspname = 'public'
+  AND relname IN (
+    'inquiries',
+    'audit_logs',
+    'dead_letter_jobs',
+    'idempotency_records',
+    'email_suppressions',
+    'booking_events'
+  )
+ORDER BY relname;
+```
+
+---
+
+## 4. Application Container Rollback
+
+Because deployments produce immutable Git-tagged builds and containers:
+
+```bash
+git checkout <PREVIOUS_RELEASE_TAG_OR_SHA>
+docker compose --env-file .env.production up -d --build
+VERIFY_BASE_URL=https://brandmania.co npm run deploy:verify
+```

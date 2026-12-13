@@ -136,12 +136,131 @@ if (filesWithComments.length > 0) {
   }
 }
 
+function parseSemver(raw) {
+  const cleaned = String(raw || '').replace(/^[^\d]*/, '').split('-')[0];
+  const parts = cleaned.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  return [parts[0] || 0, parts[1] || 0, parts[2] || 0];
+}
+
+function isVersionAtLeast(actual, minimum) {
+  const a = parseSemver(actual);
+  const m = parseSemver(minimum);
+  for (let i = 0; i < 3; i++) {
+    if (a[i] > m[i]) return true;
+    if (a[i] < m[i]) return false;
+  }
+  return true;
+}
+
+console.log('\n5. Checking Framework Security Baseline:');
+const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
+const lock = JSON.parse(fs.readFileSync(path.join(rootDir, 'package-lock.json'), 'utf8'));
+const declaredNext = pkg?.dependencies?.next;
+const lockedNext = lock?.packages?.['node_modules/next']?.version;
+assert(
+  isVersionAtLeast(declaredNext, '15.5.29'),
+  `Declared Next.js version (${declaredNext}) is >= 15.5.29`
+);
+assert(
+  isVersionAtLeast(lockedNext, '15.5.29'),
+  `Locked Next.js version (${lockedNext}) is >= 15.5.29`
+);
+
+if (process.env.VERIFY_ENV_CONTRACT === 'true') {
+  console.log('\n6. Checking Production Environment Variable Contract:');
+  const requiredVars = [
+    'API_SECRET_KEY',
+    'UNSUBSCRIBE_SECRET',
+    'PRIVACY_VERIFICATION_SECRET',
+    'SUPABASE_URL',
+    'SUPABASE_SERVICE_ROLE_KEY',
+    'RESEND_API_KEY',
+    'EMAIL_FROM_ADDRESS',
+    'OWNER_NOTIFICATION_EMAIL',
+    'APP_URL',
+  ];
+  for (const key of requiredVars) {
+    const val = (process.env[key] || '').trim();
+    assert(val.length > 0 && !val.includes('REPLACE_'), `Env var ${key} is populated`);
+  }
+  const secrets = [
+    process.env.API_SECRET_KEY || '',
+    process.env.UNSUBSCRIBE_SECRET || '',
+    process.env.PRIVACY_VERIFICATION_SECRET || '',
+  ];
+  assert(secrets.every((s) => s.length >= 32), 'All 3 cryptographic secrets are >= 32 characters');
+  assert(new Set(secrets).size === 3, 'All 3 cryptographic secrets are distinct');
+}
+
+if (process.env.VERIFY_BASE_URL) {
+  const base = process.env.VERIFY_BASE_URL.replace(/\/+$/, '');
+  console.log(`\n7. Running Live HTTP Verification Probes against ${base}:`);
+
+  const homeRes = await fetch(`${base}/`);
+  assert(homeRes.status === 200, `GET / returns HTTP 200 (got ${homeRes.status})`);
+  const csp = homeRes.headers.get('content-security-policy') || '';
+  assert(csp.includes("object-src 'none'"), "Live CSP includes object-src 'none'");
+  assert(csp.includes("frame-ancestors 'none'"), "Live CSP includes frame-ancestors 'none'");
+  assert(!csp.includes("'unsafe-eval'"), "Live CSP excludes 'unsafe-eval'");
+  const scriptSrcMatch = csp.match(/script-src[^;]*/i);
+  const scriptSrcDirective = scriptSrcMatch ? scriptSrcMatch[0] : '';
+  assert(
+    scriptSrcDirective.length > 0 && !scriptSrcDirective.includes("'unsafe-inline'"),
+    "Live script-src excludes 'unsafe-inline'"
+  );
+  assert(
+    (homeRes.headers.get('strict-transport-security') || '').includes('preload'),
+    'Live Strict-Transport-Security includes preload'
+  );
+  assert(
+    (homeRes.headers.get('x-frame-options') || '').toUpperCase() === 'DENY',
+    'Live X-Frame-Options is DENY'
+  );
+  assert(
+    (homeRes.headers.get('cross-origin-resource-policy') || '') === 'same-origin',
+    'Live Cross-Origin-Resource-Policy is same-origin'
+  );
+
+  const sitemapRes = await fetch(`${base}/sitemap.xml`);
+  const sitemapXml = await sitemapRes.text();
+  assert(sitemapRes.status === 200, `GET /sitemap.xml returns HTTP 200 (got ${sitemapRes.status})`);
+  assert(sitemapXml.includes('<urlset') && !sitemapXml.includes('/consultation'), 'Live sitemap excludes /consultation');
+
+  const healthRes = await fetch(`${base}/api/health`);
+  const healthText = await healthRes.text();
+  const healthJson = JSON.parse(healthText);
+  assert(
+    healthRes.status === 200 && healthJson?.data?.status === 'healthy',
+    'Live /api/health returns healthy status'
+  );
+  assert(
+    !healthText.includes('heapUsedMb') && !healthText.includes('featureFlags'),
+    'Live /api/health omits runtime telemetry and flags'
+  );
+
+  const readyRes = await fetch(`${base}/api/ready`);
+  const readyText = await readyRes.text();
+  assert(readyRes.status === 200, `Live /api/ready returns HTTP 200 (got ${readyRes.status})`);
+  assert(
+    !readyText.includes('heapUsedMb') && !readyText.includes('featureFlags'),
+    'Live /api/ready omits runtime telemetry and flags'
+  );
+
+  const devRes = await fetch(`${base}/dev/foundation`);
+  assert(devRes.status === 404, `Live /dev/foundation returns HTTP 404 (got ${devRes.status})`);
+
+  const xssRes = await fetch(
+    `${base}/api/v1/communications/unsubscribe?token=%3Cscript%3Ealert(1)%3C%2Fscript%3E`
+  );
+  const xssHtml = await xssRes.text();
+  assert(!xssHtml.includes('<script>alert(1)</script>'), 'Live unsubscribe endpoint escapes reflected HTML');
+}
+
 console.log('\n--- VERIFICATION SUMMARY ---');
 if (failureCount === 0) {
   console.log('✓ All 100% pre-flight deployment checks passed successfully.\n');
-  process.exit(0);
 } else {
   console.error(`✗ Deployment readiness failed with ${failureCount} errors.\n`);
-  process.exit(1);
+  process.exitCode = 1;
 }
 

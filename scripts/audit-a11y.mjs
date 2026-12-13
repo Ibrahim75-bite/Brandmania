@@ -38,5 +38,7 @@ try {
   await browser.close();
 }
 
-process.exit(violations > 0 ? 1 : 0);
+if (violations > 0) {
+  process.exitCode = 1;
+}
 

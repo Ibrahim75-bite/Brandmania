@@ -129,7 +129,7 @@ describe('PART 1: Anti-Vibecode Website Giveaways (20 Standards)', () => {
     it('#8: layout.tsx injects <StructuredData /> with JSON-LD @graph', () => {
       const layoutContent = readFile('src/app/layout.tsx');
       expect(layoutContent).toContain('StructuredData');
-      expect(layoutContent).toContain('<StructuredData />');
+      expect(layoutContent).toContain('<StructuredData nonce={nonce} />');
     });
 
     it('#12: /llms.txt route exists and returns machine-readable content', () => {

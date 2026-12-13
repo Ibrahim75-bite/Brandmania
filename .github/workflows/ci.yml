@@ -37,9 +37,20 @@ jobs:
       - name: Run Test Suite (Unit, Integration, Component, Architectural)
         run: npm test
 
+      - name: Run Pre-Flight Deploy Verification
+        run: npm run deploy:verify
+
       - name: Verify Production Next.js Build
         run: npm run build
         env:
           NODE_ENV: production
-          APP_URL: https://agency.example.com
+          APP_URL: https://brandmania.co
           API_SECRET_KEY: ci-build-test-secret-key-32-chars-long!
+
+      - name: Audit Production Dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Scan for Secrets
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
