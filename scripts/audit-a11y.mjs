@@ -1,5 +1,10 @@
+import { readFileSync } from 'fs';
+import { createRequire } from 'module';
 import puppeteer from 'puppeteer';
 import AxePuppeteer from '@axe-core/puppeteer';
+
+const require = createRequire(import.meta.url);
+const axeSource = readFileSync(require.resolve('axe-core'), 'utf8');
 
 const BASE = process.env.A11Y_BASE_URL ?? 'http://localhost:3999';
 const routes = ['/', '/consultation', '/contact', '/privacy', '/faq', '/cookies'];
@@ -15,7 +20,7 @@ try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1440, height: 900 });
     await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle0', timeout: 30000 });
-    const { violations: found } = await new AxePuppeteer(page).analyze();
+    const { violations: found } = await new AxePuppeteer(page, axeSource).analyze();
     const serious = found.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     for (const v of serious) {
       violations++;
