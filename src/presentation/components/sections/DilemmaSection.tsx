@@ -37,7 +37,7 @@ export const DilemmaSection: React.FC = () => {
   ];
 
   return (
-    <section id="disciplines" className={styles.section}>
+    <section id="dilemma" className={styles.section}>
       <Container size="full">
         <div className={styles.tableGrid}>
           <div className={styles.trapCol}>

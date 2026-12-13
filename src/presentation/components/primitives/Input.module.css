@@ -38,6 +38,11 @@
   border-color: #ffffff;
 }
 
+.input:focus-visible {
+  outline: 2px solid var(--accent-lilac, #C882FF);
+  outline-offset: 2px;
+}
+
 .input:disabled {
   opacity: 0.5;
   cursor: not-allowed;

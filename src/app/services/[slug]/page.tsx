@@ -18,6 +18,8 @@ interface ServiceDetailPageProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return Object.keys(FLAGSHIP_SERVICES).map((slug) => ({ slug }));
 }

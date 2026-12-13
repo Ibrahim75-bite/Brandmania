@@ -16,6 +16,8 @@ import { QualificationFormLoader } from '@/presentation/components/forms/Qualifi
 import dynamic from 'next/dynamic';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 
+export const dynamicParams = false;
+
 const MarginLeakageCalculator = dynamic(
   () =>
     import('@/presentation/components/diagnostics/MarginLeakageCalculator').then(

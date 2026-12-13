@@ -19,6 +19,8 @@ interface WorkSlugProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const studies = getAllCaseStudies();
   return studies.map((study) => ({

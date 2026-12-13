@@ -37,7 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const coreRoutes: RouteDefinition[] = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' },
-    { path: '/consultation', priority: 0.95, changeFrequency: 'weekly' },
     { path: '/services', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/services/brand-direction', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/services/margin-recovery', priority: 0.9, changeFrequency: 'weekly' },

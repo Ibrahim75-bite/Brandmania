@@ -33,10 +33,11 @@ export async function middleware(request: NextRequest) {
   }
 
   const sensitivePathRegex = /^\/(\.git|\.env|\.agents|\.next\/server|supabase|docker|package\.json|tsconfig\.json)/i;
+  const devRouteRegex = /^\/dev(\/|$)/i;
   const mapRegex = /\.map($|\?)/i;
   if (
     sensitivePathRegex.test(pathname) ||
-    (process.env.NODE_ENV === 'production' && (mapRegex.test(pathname) || mapRegex.test(request.url)))
+    (process.env.NODE_ENV === 'production' && (devRouteRegex.test(pathname) || mapRegex.test(pathname) || mapRegex.test(request.url)))
   ) {
     return new NextResponse(null, { status: 404 });
   }

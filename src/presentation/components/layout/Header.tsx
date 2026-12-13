@@ -83,7 +83,7 @@ export function Header() {
             <button
               onClick={() => setIsCommandOpen(true)}
               className={`${headerStyles.indexTrigger} hit-slop`}
-              aria-label="Open Command Menu Palette"
+              aria-label="Index — Open Command Menu Palette"
             >
               <span>Index</span>
             </button>
@@ -109,7 +109,7 @@ export function Header() {
             <button
               className={`${headerStyles.mobileToggle} hit-slop`}
               onClick={() => setIsMobileOpen(true)}
-              aria-label={isMobileOpen ? 'Close Menu' : 'Open Navigation Menu'}
+              aria-label={isMobileOpen ? 'Menu — Close Navigation' : 'Menu — Open Navigation'}
               aria-expanded={isMobileOpen}
             >
               <span className={headerStyles.mobileToggleLabel}>MENU &darr;</span>

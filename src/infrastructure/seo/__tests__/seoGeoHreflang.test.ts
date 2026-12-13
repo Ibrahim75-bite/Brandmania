@@ -18,13 +18,8 @@ describe('SEO, GEO, International Hreflang & AI Optimization Tests', () => {
 
       const languages = metadata.alternates?.languages as Record<string, string>;
       expect(languages).toBeDefined();
+      expect(Object.keys(languages)).toEqual(['x-default']);
       expect(languages['x-default']).toBe(siteUrl);
-      expect(languages['en']).toBe(siteUrl);
-      expect(languages['en-US']).toBe(siteUrl);
-      expect(languages['en-GB']).toBe(siteUrl);
-      expect(languages['en-AE']).toBe(siteUrl);
-      expect(languages['en-CA']).toBe(siteUrl);
-      expect(languages['en-AU']).toBe(siteUrl);
     });
 
     it('outputs compliant OpenGraph and Twitter cards with high-res cover art', () => {
@@ -120,9 +115,8 @@ describe('SEO, GEO, International Hreflang & AI Optimization Tests', () => {
       expect(urls).toContain(`${siteUrl}/llms-full.txt`);
 
       const homeEntry = sitemapEntries.find((e) => e.url === siteUrl);
+      expect(Object.keys(homeEntry?.alternates?.languages ?? {})).toEqual(['x-default']);
       expect(homeEntry?.alternates?.languages?.['x-default']).toBe(siteUrl);
-      expect(homeEntry?.alternates?.languages?.['en']).toBe(siteUrl);
-      expect(homeEntry?.alternates?.languages?.['en-GB']).toBe(siteUrl);
     });
   });
 
