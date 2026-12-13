@@ -4,7 +4,6 @@ import React from 'react';
 import '../presentation/styles/globals.css';
 import { Header } from '@/presentation/components/layout/Header';
 import { Footer } from '@/presentation/components/layout/Footer';
-import { ErrorBoundary } from '@/presentation/components/feedback/ErrorBoundary';
 import { DeferredConsentBanner } from '@/presentation/components/compliance/DeferredConsentBanner';
 import { AnalyticsProvider } from '@/presentation/components/analytics/AnalyticsProvider';
 import { SmoothScroll } from '@/presentation/components/layout/SmoothScroll';
@@ -70,9 +69,7 @@ export default function RootLayout({
           <SmoothScroll />
           <Header />
           <main id="main-content" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>
-            <ErrorBoundary>
-              {children}
-            </ErrorBoundary>
+            {children}
           </main>
           <Footer />
           <DeferredConsentBanner />
