@@ -17,6 +17,8 @@ interface ArticlePageProps {
   }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const articles = getAllArticles();
   return articles.map((article) => ({
