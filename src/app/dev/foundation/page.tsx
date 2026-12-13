@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 import FoundationClient from './FoundationClient';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = constructMetadata({
   title: 'Foundation Verification Harness | BRANDMANIA',
   description: 'Internal architectural boundary and primitive verification harness.',
