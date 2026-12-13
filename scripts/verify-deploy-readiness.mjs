@@ -259,9 +259,8 @@ if (process.env.VERIFY_BASE_URL) {
 console.log('\n--- VERIFICATION SUMMARY ---');
 if (failureCount === 0) {
   console.log('✓ All 100% pre-flight deployment checks passed successfully.\n');
-  process.exit(0);
 } else {
   console.error(`✗ Deployment readiness failed with ${failureCount} errors.\n`);
-  process.exit(1);
+  process.exitCode = 1;
 }
 
