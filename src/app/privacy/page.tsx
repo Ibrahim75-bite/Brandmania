@@ -38,11 +38,9 @@ export default function PrivacyPage() {
         borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
       }}
     >
-      {}
       <CornerArcs position="top-right" size={260} opacity={0.06} color="#FFFFFF" />
       <CornerArcs position="bottom-left" size={200} opacity={0.04} color="#FFFFFF" />
 
-      {}
       <div
         style={{
           position: 'absolute',
@@ -60,7 +58,6 @@ export default function PrivacyPage() {
       </div>
 
       <Container size="lg">
-        {}
         <div
           style={{
             borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
@@ -136,7 +133,6 @@ export default function PrivacyPage() {
           </div>
         </div>
 
-        {}
         <div
           style={{
             display: 'grid',
@@ -144,7 +140,6 @@ export default function PrivacyPage() {
             gap: 'var(--space-12)',
           }}
         >
-          {}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-10)' }}>
             {policy.sections.map((sec) => (
               <article
@@ -222,7 +217,6 @@ export default function PrivacyPage() {
               </article>
             ))}
 
-            {}
             {dpaSchedule && (
               <div
                 style={{
@@ -268,7 +262,6 @@ export default function PrivacyPage() {
               </div>
             )}
 
-            {}
             {privacyFaqs.length > 0 && (
               <div
                 style={{
@@ -348,11 +341,9 @@ export default function PrivacyPage() {
               </div>
             )}
 
-            {}
             <DataDeletionRequestForm />
           </div>
 
-          {}
           <aside aria-label="Official Channel Inquiries and Cross Links">
             <div
               style={{
@@ -363,7 +354,6 @@ export default function PrivacyPage() {
                 top: '6rem',
               }}
             >
-              {}
               <div
                 style={{
                   border: '1px solid rgba(255, 255, 255, 0.12)',
@@ -426,7 +416,6 @@ export default function PrivacyPage() {
                 </div>
               </div>
 
-              {}
               <div
                 style={{
                   border: '1px solid rgba(255, 255, 255, 0.12)',
@@ -520,7 +509,6 @@ export default function PrivacyPage() {
                 </Link>
               </div>
 
-              {}
               <CorporateEntityCard />
             </div>
           </aside>

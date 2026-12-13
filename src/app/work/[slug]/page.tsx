@@ -11,6 +11,7 @@ import { BrandEye } from '@/presentation/components/primitives/BrandEye';
 import { getAllCaseStudies, getCaseStudyBySlug } from '@/content/caseStudies';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
 interface WorkSlugProps {
   params: Promise<{
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: WorkSlugProps): Promise<Metad
   }
 
   return constructMetadata({
-    title: `${study.title} | Architectural Dossier | BRANDMANIA`,
+    title: `${study.title} | Illustrative Architectural Scenario | BRANDMANIA`,
     description: study.executiveSummary,
     canonicalPath: `/work/${study.slug}`,
   });
@@ -52,6 +53,8 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
     notFound();
   }
 
+  const siteUrl = resolveSiteOrigin();
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -60,19 +63,19 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: seoConfig.siteUrl,
+        item: siteUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Selected Work',
-        item: `${seoConfig.siteUrl}/work`,
+        item: `${siteUrl}/work`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: study.title,
-        item: `${seoConfig.siteUrl}/work/${study.slug}`,
+        item: `${siteUrl}/work/${study.slug}`,
       },
     ],
   };
@@ -86,11 +89,11 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
     creator: {
       '@type': 'Organization',
       name: seoConfig.brandName,
-      url: seoConfig.siteUrl,
+      url: siteUrl,
     },
     datePublished: study.publishedAt,
     dateModified: study.updatedAt,
-    image: `${seoConfig.siteUrl}${study.imageSrc}`,
+    image: `${siteUrl}${study.imageSrc}`,
     genre: study.flagship,
   };
 
@@ -148,10 +151,10 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
             >
               <BrandEye size="sm" />
               <Badge variant="neutral" size="sm">
-                DOSSIER [{study.catalogNumber}] &bull; {study.flagship}
+                MODEL [{study.catalogNumber}] &bull; {study.flagship}
               </Badge>
               <Badge variant="neutral" size="sm">
-                {study.confidentialityStatus}
+                ILLUSTRATIVE NON-CLIENT SCENARIO
               </Badge>
             </div>
 
@@ -191,13 +194,13 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
               }}
             >
               <div>
-                <span style={{ color: '#C882FF' }}>SECTOR:</span> {study.clientSector}
+                <span style={{ color: '#C882FF' }}>MODEL SCOPE:</span> {study.clientSector}
               </div>
               <div>
-                <span style={{ color: '#C882FF' }}>LOCATION:</span> {study.location}
+                <span style={{ color: '#C882FF' }}>ENGAGEMENT TRACK:</span> {study.engagementTrack}
               </div>
               <div>
-                <span style={{ color: '#C882FF' }}>TIMEFRAME:</span> {study.timeframe}
+                <span style={{ color: '#C882FF' }}>QUALIFICATION FLOOR:</span> {study.qualificationFloor}
               </div>
             </div>
           </div>
@@ -208,7 +211,7 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
         <Container>
           <div style={{ maxWidth: '960px', margin: '0 auto' }}>
             <aside
-              aria-label="Executive Mandate and Outcome"
+              aria-label="Illustrative Scenario Disclosure and Scope"
               style={{
                 backgroundColor: '#160429',
                 border: '1px solid #C882FF',
@@ -226,17 +229,28 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
                   fontWeight: 600,
                 }}
               >
-                AEO DIRECT SUMMARY &bull; EXECUTIVE MANDATE &amp; ARCHITECTURAL OUTCOME
+                ILLUSTRATIVE NON-CLIENT MODEL &bull; ARCHITECTURAL METHODOLOGY SUMMARY
               </div>
               <p
                 style={{
                   fontSize: 'var(--font-size-base)',
                   lineHeight: 'var(--line-height-relaxed)',
                   color: '#FAF7FF',
-                  margin: 0,
+                  margin: '0 0 var(--space-3) 0',
                 }}
               >
                 {study.executiveSummary}
+              </p>
+              <p
+                style={{
+                  fontSize: 'var(--font-size-xs)',
+                  fontFamily: 'var(--font-mono), monospace',
+                  color: '#A8A0B8',
+                  margin: 0,
+                  lineHeight: 1.5,
+                }}
+              >
+                {study.scenarioDisclosure}
               </p>
             </aside>
 
@@ -500,7 +514,7 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
                   fontWeight: 600,
                 }}
               >
-                PROVEN COMMERCIAL RETURN
+                ILLUSTRATIVE DIAGNOSTIC MODEL &bull; NON-CLIENT EVALUATION LEVERS
               </div>
               <h2
                 style={{
@@ -508,11 +522,21 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
                   fontSize: 'var(--font-size-3xl)',
                   fontWeight: 400,
                   color: '#FAF7FF',
-                  marginBottom: 'var(--space-6)',
+                  marginBottom: 'var(--space-3)',
                 }}
               >
-                Empirical Performance Metrics
+                Commercial Diagnostic Levers
               </h2>
+              <p
+                style={{
+                  fontSize: 'var(--font-size-sm)',
+                  color: '#C4B8D8',
+                  marginBottom: 'var(--space-6)',
+                  lineHeight: 'var(--line-height-relaxed)',
+                }}
+              >
+                No historical client outcomes or guaranteed figures are published here. Each lever below illustrates what BRANDMANIA diagnoses and restructures under mutual NDA.
+              </p>
 
               <div
                 style={{
@@ -521,7 +545,7 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
                   gap: 'var(--space-4)',
                 }}
               >
-                {study.metrics.map((m, idx) => (
+                {study.diagnosticLevers.map((lever, idx) => (
                   <div
                     key={idx}
                     style={{
@@ -538,17 +562,17 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
                         fontFamily: 'var(--font-mono), monospace',
                       }}
                     >
-                      {m.label}
+                      {lever.label}
                     </span>
                     <div
                       style={{
-                        fontSize: 'var(--font-size-3xl)',
+                        fontSize: 'var(--font-size-xl)',
                         fontFamily: 'var(--font-family-serif)',
                         color: '#C882FF',
                         margin: 'var(--space-2) 0',
                       }}
                     >
-                      {m.change}
+                      {lever.targetMechanism}
                     </div>
                     <span
                       style={{
@@ -557,7 +581,7 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
                         fontFamily: 'var(--font-mono), monospace',
                       }}
                     >
-                      {m.before} → {m.after}
+                      {lever.baselineBottleneck} &bull; {lever.engagementTrack}
                     </span>
                   </div>
                 ))}
@@ -646,14 +670,21 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
                   Deploy this architectural standard to your enterprise.
                 </h3>
                 <p style={{ color: '#C4B8D8', margin: '4px 0 0 0', fontSize: 'var(--font-size-sm)' }}>
-                  Bilateral NDA execution &bull; Verified $700K+ qualification floor.
+                  Proven track record across the UK, US &amp; UAE &bull; Bilateral NDA execution &bull; $700,000+ annual revenue floor.
                 </p>
               </div>
-              <Link href="/#qualification" style={{ textDecoration: 'none' }}>
-                <Button variant="primary" size="md">
-                  Request Strategic Consultation →
-                </Button>
-              </Link>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+                <Link href="/consultation" style={{ textDecoration: 'none' }}>
+                  <Button variant="primary" size="md">
+                    Reserve Confidential Briefing →
+                  </Button>
+                </Link>
+                <Link href="/#qualification" style={{ textDecoration: 'none' }}>
+                  <Button variant="secondary" size="md">
+                    Executive Qualification →
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </Container>

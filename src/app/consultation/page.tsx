@@ -5,9 +5,9 @@ import { ConsultationHero } from './ConsultationHero';
 import { ConsultationClient } from './ConsultationClient';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Private Executive Consultation | BRANDMANIA',
+  title: 'Confidential Executive Briefing | BRANDMANIA',
   description:
-    'In 30 minutes, see the 2–3 hidden leaks costing you sales—without spending a dollar more on ads. Private 1-on-1 working session.',
+    'Proven track record across the UK, US, and UAE. Reserve a confidential 30-minute executive briefing for established businesses ($700,000+ annual revenue) across Brand Direction, Margin Recovery, and Consumer Scope under mutual NDA.',
   canonicalPath: '/consultation',
   noIndex: true,
 });

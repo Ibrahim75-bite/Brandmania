@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = seoConfig.siteUrl;
+  const siteUrl = resolveSiteOrigin();
 
   const aiAndSearchBots = [
     '*',

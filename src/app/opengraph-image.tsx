@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
 export const runtime = 'nodejs';
 export const alt = 'BRANDMANIA — Branded for the Best';
@@ -9,6 +10,9 @@ export const size = {
 export const contentType = 'image/png';
 
 export default async function Image() {
+  const host = new URL(resolveSiteOrigin()).host;
+  const displayHost = host === 'brandmania.co' ? 'Brandmania.co' : host;
+
   return new ImageResponse(
     (
       <div
@@ -19,9 +23,11 @@ export default async function Image() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '60px 80px',
-          backgroundColor: '#070709',
-          color: '#FFFFFF',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
+          backgroundColor: '#0D011A',
+          backgroundImage:
+            'radial-gradient(circle at 82% 18%, rgba(200, 130, 255, 0.24) 0%, rgba(22, 4, 41, 0.72) 45%, rgba(13, 1, 26, 1) 100%)',
+          color: '#FAF7FF',
+          border: '2px solid rgba(200, 130, 255, 0.35)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -31,7 +37,7 @@ export default async function Image() {
                 width: '36px',
                 height: '36px',
                 borderRadius: '50%',
-                backgroundColor: '#FFFFFF',
+                backgroundColor: '#FAF7FF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -42,15 +48,16 @@ export default async function Image() {
                   width: '14px',
                   height: '14px',
                   borderRadius: '50%',
-                  backgroundColor: '#070709',
+                  backgroundColor: '#0D011A',
                 }}
               />
             </div>
             <span
               style={{
                 fontSize: 24,
-                fontWeight: 600,
-                letterSpacing: '0.04em',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                color: '#FAF7FF',
               }}
             >
               BRANDMANIA
@@ -58,24 +65,26 @@ export default async function Image() {
           </div>
           <div
             style={{
-              fontSize: 13,
-              letterSpacing: '0.02em',
-              color: '#A1A1A6',
-              border: '1px solid rgba(255, 255, 255, 0.14)',
-              padding: '6px 16px',
+              fontSize: 14,
+              letterSpacing: '0.06em',
+              color: '#C882FF',
+              border: '1px solid rgba(200, 130, 255, 0.42)',
+              backgroundColor: 'rgba(26, 0, 51, 0.85)',
+              padding: '8px 18px',
             }}
           >
-            Commercial advisory &bull; $700K+
+            UK &bull; US &bull; UAE &bull; $700,000+ ANNUAL REVENUE &bull; MUTUAL NDA
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div
             style={{
-              fontSize: 72,
+              fontSize: 74,
               fontWeight: 400,
-              lineHeight: 1.05,
+              lineHeight: 1.04,
               letterSpacing: '-0.02em',
+              color: '#FAF7FF',
             }}
           >
             Branded for the Best
@@ -83,9 +92,9 @@ export default async function Image() {
           <div
             style={{
               fontSize: 24,
-              color: '#A1A1A6',
+              color: '#C4B8D8',
               lineHeight: 1.4,
-              maxWidth: '900px',
+              maxWidth: '920px',
             }}
           >
             Brand Direction &bull; Margin Recovery &bull; Consumer Scope
@@ -97,14 +106,14 @@ export default async function Image() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '1px solid rgba(255, 255, 255, 0.12)',
+            borderTop: '1px solid rgba(200, 130, 255, 0.28)',
             paddingTop: '24px',
             fontSize: 16,
-            color: '#A1A1A6',
+            color: '#C4B8D8',
           }}
         >
-          <span>brandmania.co</span>
-          <span style={{ color: '#FFFFFF' }}>Executive Qualification Protocol</span>
+          <span style={{ color: '#C882FF', letterSpacing: '0.06em' }}>{displayHost}</span>
+          <span style={{ color: '#FAF7FF' }}>Track I Rebuild &bull; Track II Strategic Consultancy</span>
         </div>
       </div>
     ),

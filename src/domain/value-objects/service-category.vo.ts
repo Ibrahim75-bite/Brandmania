@@ -14,8 +14,8 @@ export class ServiceCategory {
   private static readonly VALID_SERVICES: Record<ServiceCode, { name: string; isCorePillar: boolean }> = {
     BRAND_DIRECTION: { name: 'Brand Direction', isCorePillar: true },
     MARGIN_RECOVERY: { name: 'Margin Recovery', isCorePillar: true },
-    CONSUMER_SCOPE: { name: 'Consumer Scope (Neuromarketing)', isCorePillar: true },
-    NEUROMARKETING: { name: 'Neuromarketing (Consumer Scope)', isCorePillar: true },
+    CONSUMER_SCOPE: { name: 'Consumer Scope', isCorePillar: true },
+    NEUROMARKETING: { name: 'Consumer Scope', isCorePillar: true },
     AI_AUTOMATION: { name: 'AI Connected Systems & Automation', isCorePillar: false },
     GROWTH_MARKETING: { name: 'Growth & Performance Marketing', isCorePillar: false },
     PERFORMANCE_CONTENT: { name: 'Performance Content Creation', isCorePillar: false },

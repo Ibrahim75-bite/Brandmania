@@ -123,9 +123,9 @@ export default async function FunnelPage({ params }: FunnelPageProps) {
                   {funnel.hero.primaryCta} &rarr;
                 </Button>
               </a>
-              <a href="#briefing" style={{ textDecoration: 'none' }}>
+              <a href="/consultation" style={{ textDecoration: 'none' }}>
                 <Button variant="secondary" size="lg">
-                  {funnel.hero.secondaryCta}
+                  Reserve Confidential NDA Briefing
                 </Button>
               </a>
             </div>
@@ -362,7 +362,7 @@ export default async function FunnelPage({ params }: FunnelPageProps) {
         <Container>
           <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
             <Badge variant="purple" size="sm" style={{ marginBottom: '1rem' }}>
-              PROOF OF EXECUTION
+              ARCHITECTURAL SCOPE
             </Badge>
             <h2
               style={{
@@ -397,23 +397,25 @@ export default async function FunnelPage({ params }: FunnelPageProps) {
             ))}
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-              gap: '1.5rem',
-            }}
-          >
-            {funnel.proof.quotes.map((q, idx) => (
-              <ProofQuote
-                key={idx}
-                quote={q.text}
-                author={q.author}
-                title={q.title}
-                industry={q.industry}
-              />
-            ))}
-          </div>
+          {funnel.proof.quotes.length > 0 && (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+                gap: '1.5rem',
+              }}
+            >
+              {funnel.proof.quotes.map((q, idx) => (
+                <ProofQuote
+                  key={idx}
+                  quote={q.text}
+                  author={q.author}
+                  title={q.title}
+                  industry={q.industry}
+                />
+              ))}
+            </div>
+          )}
         </Container>
       </Section>
 

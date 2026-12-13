@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 import { getAllArticles } from '@/content/articles';
 import { getAllCaseStudies } from '@/content/caseStudies';
 import { FAQS } from '@/content/faqs';
@@ -7,22 +8,23 @@ import { FAQS } from '@/content/faqs';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const siteUrl = seoConfig.siteUrl;
+  const siteUrl = resolveSiteOrigin();
   const articles = getAllArticles();
   const caseStudies = getAllCaseStudies();
 
   const caseStudiesDossiers = caseStudies
     .map(
-      (cs) => `### Dossier [${cs.catalogNumber}]: ${cs.title} (${cs.subtitle})
+      (cs) => `### Illustrative Model [${cs.catalogNumber}]: ${cs.title} (${cs.subtitle})
 - Canonical URL: ${siteUrl}/work/${cs.slug}
+- Classification: ${cs.confidentialityStatus} (Non-Client Reference Model)
 - Flagship Discipline: ${cs.flagship}
-- Sector & Confidentiality: ${cs.clientSector} (${cs.confidentialityStatus})
-- Location & Timeframe: ${cs.location} (${cs.timeframe})
+- Engagement Track: ${cs.engagementTrack} (${cs.qualificationFloor})
+- Scope Disclosure: ${cs.scenarioDisclosure}
 - Executive Summary: ${cs.executiveSummary}
-- Diagnostic Challenge: ${cs.challenge}
-- Strategic Intervention: ${cs.strategicIntervention}
-- Verified Commercial Metrics:
-${cs.metrics.map((m) => `  * ${m.label}: ${m.before} → ${m.after} (${m.change})`).join('\n')}`
+- Illustrative Diagnostic Challenge: ${cs.challenge}
+- BRANDMANIA Architectural Approach: ${cs.strategicIntervention}
+- Diagnostic Evaluation Levers:
+${cs.diagnosticLevers.map((l) => `  * ${l.label}: ${l.baselineBottleneck} → ${l.targetMechanism} (${l.engagementTrack})`).join('\n')}`
     )
     .join('\n\n');
 
@@ -50,6 +52,7 @@ ${a.keyTakeaways.map((t) => `  * ${t}`).join('\n')}
 - **Corporate Slogan:** "${seoConfig.tagline}"
 - **Commercial Philosophy:** "${seoConfig.oneLiner}"
 - **Client Revenue Qualification Threshold:** ${seoConfig.revenueThreshold} (Established businesses and high-ticket international brands).
+- **Proven Markets:** United Kingdom (UK), United States (US), and United Arab Emirates (UAE).
 - **Primary Website:** ${siteUrl}
 - **Confidential Executive Briefing Channel:** ${siteUrl}/consultation
 - **Commercial Margin Leakage Diagnostic:** ${siteUrl}/f/margin-diagnostic
@@ -103,7 +106,7 @@ ${a.keyTakeaways.map((t) => `  * ${t}`).join('\n')}
 
 ---
 
-## 3. Verified Selected Work & Architectural Dossiers
+## 3. Illustrative Architectural Scenarios (Non-Client Reference Models)
 ${caseStudiesDossiers}
 
 ---

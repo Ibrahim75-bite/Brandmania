@@ -39,9 +39,7 @@ export const DilemmaSection: React.FC = () => {
   return (
     <section id="disciplines" className={styles.section}>
       <Container size="full">
-        {}
         <div className={styles.tableGrid}>
-          {}
           <div className={styles.trapCol}>
             <div>
               <div className={styles.trapMarker}>
@@ -71,7 +69,6 @@ export const DilemmaSection: React.FC = () => {
             </div>
           </div>
 
-          {}
           <div className={styles.archCol}>
             <div>
               <div className={styles.archMarker}>
@@ -102,7 +99,6 @@ export const DilemmaSection: React.FC = () => {
           </div>
         </div>
 
-        {}
         <div className={styles.turningPointBlock}>
           <div className={styles.turningPointHeader}>
             <div>

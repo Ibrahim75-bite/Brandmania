@@ -37,7 +37,7 @@ export default function FoundationVerificationPage() {
   const [email, setEmail] = useState('test@example.com');
   const [companyTier, setCompanyTier] = useState('HAUTE_LUXURY');
   const [budgetRange, setBudgetRange] = useState('TIER_100K_250K');
-  const [services, setServices] = useState<string[]>(['BRAND_DIRECTION', 'MARGIN_RECOVERY', 'NEUROMARKETING']);
+  const [services, setServices] = useState<string[]>(['BRAND_DIRECTION', 'MARGIN_RECOVERY', 'CONSUMER_SCOPE']);
   const [message, setMessage] = useState('Seeking complete brand direction realignment and margin recovery across European boutique channels.');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -105,7 +105,6 @@ export default function FoundationVerificationPage() {
 
   return (
     <div>
-      {}
       <Section spacing="sm" style={{ borderBottom: '1px solid var(--color-border-subtle)', backgroundColor: 'var(--color-bg-surface)' }}>
         <Container>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
@@ -125,7 +124,6 @@ export default function FoundationVerificationPage() {
       </Section>
 
       <Container>
-        {}
         <Section spacing="sm">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-4)' }}>
             <h2 style={{ fontSize: 'var(--font-size-lg)', fontWeight: 'var(--font-weight-semibold)' }}>
@@ -182,14 +180,12 @@ export default function FoundationVerificationPage() {
           </div>
         </Section>
 
-        {}
         <Section spacing="sm">
           <h2 style={{ fontSize: 'var(--font-size-lg)', fontWeight: 'var(--font-weight-semibold)', marginBottom: 'var(--space-4)' }}>
             2. Design Tokens & UI Primitives Sandbox
           </h2>
 
           <Card variant="surface" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-            {}
             <div>
               <h3 style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-muted)', marginBottom: 'var(--space-3)' }}>
                 PALETTE TOKENS
@@ -214,7 +210,6 @@ export default function FoundationVerificationPage() {
               </div>
             </div>
 
-            {}
             <div>
               <h3 style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-muted)', marginBottom: 'var(--space-3)' }}>
                 BUTTON VARIANTS & DIALOGS
@@ -231,7 +226,6 @@ export default function FoundationVerificationPage() {
           </Card>
         </Section>
 
-        {}
         <Section spacing="md">
           <h2 style={{ fontSize: 'var(--font-size-lg)', fontWeight: 'var(--font-weight-semibold)', marginBottom: 'var(--space-2)' }}>
             3. End-to-End Boundary Verification: Inquiry Intake API
@@ -343,7 +337,6 @@ export default function FoundationVerificationPage() {
               </form>
             </Card>
 
-            {}
             <Card variant="surface" style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-3)' }}>
                 <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
@@ -383,7 +376,6 @@ export default function FoundationVerificationPage() {
         </Section>
       </Container>
 
-      {}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title="Foundation Modal Primitive">
         <p style={{ marginBottom: 'var(--space-4)', lineHeight: 'var(--line-height-normal)' }}>
           This modal validates the accessible dialog primitive: focus trapping, Escape key listener, backdrop click dismiss, and luxury styling tokens.

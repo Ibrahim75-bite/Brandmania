@@ -145,7 +145,7 @@ export const BRAND: BrandConfig = {
     ],
   },
   targetClient: {
-    primaryMarkets: ['United Kingdom', 'North America'],
+    primaryMarkets: ['United Kingdom', 'United States', 'United Arab Emirates'],
     expansionMarkets: ['Europe', 'GCC'],
     currencies: ['USD', 'EUR', 'GBP'],
     minimumAnnualRevenueUsd: 700000,

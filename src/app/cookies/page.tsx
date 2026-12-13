@@ -33,11 +33,9 @@ export default function CookiesPage() {
         borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
       }}
     >
-      {}
       <CornerArcs position="top-right" size={260} opacity={0.06} color="#FFFFFF" />
       <CornerArcs position="bottom-left" size={200} opacity={0.04} color="#FFFFFF" />
 
-      {}
       <div
         style={{
           position: 'absolute',
@@ -55,7 +53,6 @@ export default function CookiesPage() {
       </div>
 
       <Container size="lg">
-        {}
         <div
           style={{
             borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
@@ -131,7 +128,6 @@ export default function CookiesPage() {
           </div>
         </div>
 
-        {}
         <nav
           aria-label="Legal document cross-links"
           style={{
@@ -182,7 +178,6 @@ export default function CookiesPage() {
           </Link>
         </nav>
 
-        {}
         <div
           style={{
             borderLeft: '2px solid #C882FF',
@@ -202,10 +197,8 @@ export default function CookiesPage() {
           </p>
         </div>
 
-        {}
         <CookiePreferenceManager />
 
-        {}
         <div style={{ marginTop: 'var(--space-12)', marginBottom: 'var(--space-12)' }}>
           <div style={{ marginBottom: 'var(--space-4)' }}>
             <span
@@ -370,7 +363,6 @@ export default function CookiesPage() {
           </div>
         </div>
 
-        {}
         <div style={{ marginTop: 'var(--space-12)', marginBottom: 'var(--space-12)' }}>
           <div style={{ marginBottom: 'var(--space-4)' }}>
             <span
@@ -517,7 +509,6 @@ export default function CookiesPage() {
           </div>
         </div>
 
-        {}
         <div
           style={{
             marginTop: 'var(--space-12)',
@@ -581,7 +572,6 @@ export default function CookiesPage() {
           </div>
         </div>
 
-        {}
         <div style={{ marginTop: 'var(--space-12)', maxWidth: '540px' }}>
           <CorporateEntityCard />
         </div>

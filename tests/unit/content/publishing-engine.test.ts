@@ -99,13 +99,14 @@ describe('Publishing Engine & Campaign Route Integration Suite', () => {
       }
     });
 
-    it('validates full architectural dossier schema on every study', () => {
+    it('validates full illustrative architectural model schema on every study with zero fabricated metrics', () => {
       for (const study of CASE_STUDIES) {
         expect(study.catalogNumber).toMatch(/^ART-\d{2}$/);
         expect(study.title.length).toBeGreaterThan(10);
         expect(study.flagship).toBeTruthy();
         expect(study.clientSector).toBeTruthy();
-        expect(['CONFIDENTIAL', 'ANONYMIZED', 'NAMED']).toContain(study.confidentialityStatus);
+        expect(study.confidentialityStatus).toBe('ILLUSTRATIVE');
+        expect(study.scenarioDisclosure.toLowerCase()).toContain('illustrative');
         expect(study.executiveSummary.length).toBeGreaterThan(50);
         expect(study.challenge.length).toBeGreaterThan(50);
         expect(study.strategicIntervention.length).toBeGreaterThan(50);
@@ -113,13 +114,13 @@ describe('Publishing Engine & Campaign Route Integration Suite', () => {
 
         expect(study.deliverables.length).toBeGreaterThanOrEqual(3);
         expect(study.executionTable.length).toBeGreaterThanOrEqual(3);
-        expect(study.metrics.length).toBeGreaterThanOrEqual(3);
+        expect(study.diagnosticLevers.length).toBeGreaterThanOrEqual(3);
 
-        for (const metric of study.metrics) {
-          expect(metric.label).toBeTruthy();
-          expect(metric.before).toBeTruthy();
-          expect(metric.after).toBeTruthy();
-          expect(metric.change).toBeTruthy();
+        for (const lever of study.diagnosticLevers) {
+          expect(lever.label).toBeTruthy();
+          expect(lever.baselineBottleneck).toBeTruthy();
+          expect(lever.targetMechanism).toBeTruthy();
+          expect(lever.engagementTrack).toBeTruthy();
         }
       }
     });

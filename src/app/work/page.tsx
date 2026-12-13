@@ -12,9 +12,9 @@ import { CASE_STUDIES } from '@/content/caseStudies';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Selected Artifacts & Commercial Architectural Dossiers | BRANDMANIA',
+  title: 'Selected Artifacts & Illustrative Architectural Scenarios | BRANDMANIA',
   description:
-    'Visual identity systems, uncropped master deliverables, and commercial diagnostic architectural dossiers engineered for verified category leadership.',
+    'Visual identity systems, uncropped brand deliverables, and illustrative non-client architectural scenarios demonstrating Brand Direction, Margin Recovery, and Consumer Scope.',
   canonicalPath: '/work',
 });
 
@@ -77,15 +77,15 @@ const EXHIBITION_ARTIFACTS: ExhibitionArtifact[] = [
   {
     id: 'artboard-3',
     catalogNumber: 'ART-04',
-    title: 'Performance Content & Neuro-Marketing Architecture',
+    title: 'Performance Content & Consumer Scope Architecture',
     medium: 'Cognitive Touchpoint Systems & Campaign Design',
     flagship: 'Flagship III • Consumer Scope',
     description:
-      'Every customer touchpoint structured through behavioral economics and decision psychology, driving customer lifetime value and organic brand allegiance.',
+      'Every customer touchpoint structured through behavioral economics and decision psychology, supporting full-price conversion and durable customer loyalty.',
     src: '/brand/graphics/artboard-3-services-social.jpg',
     width: 1400,
     height: 900,
-    alt: 'Performance Content & Neuro-Marketing Architecture Artboard',
+    alt: 'Performance Content and Consumer Scope Architecture Artboard',
     caseStudySlug: 'social-and-conversion-campaign-system',
   },
   {
@@ -146,7 +146,7 @@ export default function WorkPage() {
                 lineHeight: 1.1,
               }}
             >
-              Selected Artifacts &amp; Commercial Architectural Dossiers
+              Selected Artifacts &amp; Illustrative Architectural Scenarios
             </h1>
             <p
               style={{
@@ -156,7 +156,7 @@ export default function WorkPage() {
                 maxWidth: '760px',
               }}
             >
-              Master visual identity systems, uncropped physical artboards, and verified architectural dossiers engineered for sovereign pricing power.
+              Uncropped BRANDMANIA visual artifacts alongside illustrative, non-client architectural scenarios demonstrating Brand Direction, Margin Recovery, and Consumer Scope under mutual NDA.
             </p>
           </div>
         </Container>
@@ -180,7 +180,7 @@ export default function WorkPage() {
                 textTransform: 'uppercase',
               }}
             >
-              Architectural Dossiers &bull; Strategic Verification
+              Illustrative Reference Models &bull; Non-Client Scenarios
             </span>
             <h2
               style={{
@@ -191,10 +191,10 @@ export default function WorkPage() {
                 marginTop: 'var(--space-2)',
               }}
             >
-              Documented Client Interventions
+              Illustrative Architectural Scenarios
             </h2>
             <p style={{ color: '#C4B8D8', marginTop: 'var(--space-3)', fontSize: 'var(--font-size-base)' }}>
-              Select an architectural dossier to inspect the mandate, challenge diagnostic, execution comparison matrix, and empirical commercial outcome.
+              BRANDMANIA publishes only owner-approved named or anonymized client case studies and verified figures. The architectural models below are non-client reference blueprints illustrating how we structure Track I (Full Strategic &amp; Performance Engagement) and Track II (Strategic Consultancy) across the UK, US, and UAE; confidential client dossiers are shared privately under mutual NDA.
             </p>
           </div>
 
@@ -243,7 +243,7 @@ export default function WorkPage() {
                       [{cs.catalogNumber}]
                     </span>
                     <Badge variant="neutral" size="sm">
-                      {cs.confidentialityStatus}
+                      NON-CLIENT MODEL
                     </Badge>
                   </div>
                   <h3
@@ -291,20 +291,21 @@ export default function WorkPage() {
                       marginBottom: 'var(--space-4)',
                     }}
                   >
-                    {cs.metrics.map((m, idx) => (
+                    {cs.diagnosticLevers.map((lever, idx) => (
                       <div key={idx}>
                         <div style={{ fontSize: '10px', color: '#A8A0B8', textTransform: 'uppercase' }}>
-                          {m.label}
+                          {lever.label}
                         </div>
                         <div
                           style={{
-                            fontSize: 'var(--font-size-lg)',
-                            fontFamily: 'var(--font-family-serif)',
+                            fontSize: 'var(--font-size-xs)',
+                            fontFamily: 'var(--font-mono), monospace',
                             color: '#C882FF',
-                            marginTop: '2px',
+                            marginTop: '4px',
+                            lineHeight: 1.4,
                           }}
                         >
-                          {m.change}
+                          {lever.targetMechanism}
                         </div>
                       </div>
                     ))}
@@ -328,7 +329,7 @@ export default function WorkPage() {
                     transition: 'all 0.2s ease',
                   }}
                 >
-                  <span>Explore Architectural Dossier</span>
+                  <span>Inspect Illustrative Scenario</span>
                   <span style={{ color: '#C882FF' }}>→</span>
                 </Link>
               </Card>
@@ -509,10 +510,23 @@ export default function WorkPage() {
             ))}
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: 'var(--space-16)' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+              gap: 'var(--space-4)',
+              marginTop: 'var(--space-16)',
+            }}
+          >
             <Link href="/#qualification" style={{ textDecoration: 'none' }}>
               <Button variant="primary" size="lg">
-                Request Diagnostic for Your Enterprise →
+                Request Executive Qualification →
+              </Button>
+            </Link>
+            <Link href="/consultation" style={{ textDecoration: 'none' }}>
+              <Button variant="secondary" size="lg">
+                Reserve Confidential NDA Briefing →
               </Button>
             </Link>
           </div>

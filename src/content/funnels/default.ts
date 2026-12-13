@@ -14,9 +14,9 @@ export const DEFAULT_FUNNEL: FunnelConfig = {
     headline: 'Attention Does Not Equal Revenue',
     subheadline:
       'Fix the machine before buying more traffic. We diagnose hidden margin leaks, re-engineer brand perception, and build category leaders.',
-    primaryCta: 'Book Now',
-    secondaryCta: 'Watch Strategic Briefing',
-    supportingText: 'Consult an Expert for Free — Discover How to Make the Best Decision for Your Brand',
+    primaryCta: 'Request Executive Qualification',
+    secondaryCta: 'Read Diagnostic Briefing',
+    supportingText: 'Proven Track Record Across the UK, US & UAE • $700,000+ Annual Revenue • Mutual NDA',
   },
   painPoints: [
     {
@@ -103,51 +103,37 @@ export const DEFAULT_FUNNEL: FunnelConfig = {
       'We reject the notion that AI replaces human creative and strategic brilliance. We leverage AI to eliminate operational friction, automate repetitive tasks, and synthesize data at machine speed. Human intellect remains solely responsible for strategy, psychology, storytelling, and nuanced commercial judgment.',
   },
   vsl: {
-    headline: 'The Executive Video Briefing',
-    subheadline: 'A 6-minute diagnostic breakdown of the Dilemma of Branding and how to break free.',
+    headline: 'The Executive Diagnostic Briefing',
+    subheadline:
+      'A structured long-form breakdown of the Dilemma of Branding, 6-stage margin leakage, and two-track engagement across the UK, US, and UAE.',
     posterUrl: '/brand/textures/brandmania-cover.jpg',
     durationMinutes: 6,
     keyTakeaways: [
       'Why conventional marketing agencies sell ad spend to businesses that cannot retain profit',
-      'The 6 verified commercial stages where established brands quietly leak 15% to 40% of their net margin',
-      'How luxury jewelry, boutiques, and high-ticket brands command 3x higher perceived value',
-      'The exact diagnostic framework BRANDMANIA uses before accepting a partner engagement',
+      'The 6 commercial stages where established brands commonly leak net margin across the value chain',
+      'How luxury jewelry, boutiques, and high-ticket brands build perceptual rarity and pricing power',
+      'The exact diagnostic framework BRANDMANIA uses before accepting a Track I or Track II engagement under mutual NDA',
     ],
   },
   proof: {
-    headline: 'Engineered Authority',
-    subheadline: 'Real results from high-ticket engagements across Europe, the UK, and North America.',
-    quotes: [
-      {
-        text:
-          'BRANDMANIA completely diagnosed our margin leak within 72 hours, transforming our acquisition economics and eliminating promotional discounts.',
-        author: 'Managing Director',
-        title: 'Executive Leadership',
-        industry: 'Haute Horlogerie & Jewelry',
-      },
-      {
-        text:
-          'The Brand Direction repositioning unlocked a 45% increase in average transaction size without increasing advertising budget.',
-        author: 'Brand Director',
-        title: 'Creative Principal',
-        industry: 'Designer Boutique',
-      },
-    ],
+    headline: 'Engagement Architecture',
+    subheadline: 'Proven track record across the UK, US, and UAE — structured two-track commercial governance under mutual NDA.',
+    quotes: [],
     metrics: [
       {
-        value: '72 Hours',
-        label: 'Margin Recovery Velocity',
-        context: 'Average timeframe to identify primary operational leaks',
-      },
-      {
-        value: '$700K+',
-        label: 'Client Annual Revenue Scope',
-        context: 'Engineered strictly for ambitious and established businesses',
+        value: '$700,000+',
+        label: 'Annual Revenue Qualification Floor',
+        context: 'Engineered strictly for established and high-ticket international businesses',
       },
       {
         value: '3 Flagships',
-        label: 'Unified System',
-        context: 'Margin Recovery • Brand Direction • Consumer Scope',
+        label: 'Unified Commercial System',
+        context: 'Brand Direction • Margin Recovery • Consumer Scope',
+      },
+      {
+        value: '2 Tracks',
+        label: 'Engagement Architecture',
+        context: 'Track I Full Rebuild & Performance • Track II Strategic Consultancy',
       },
     ],
   },
@@ -177,8 +163,8 @@ export const DEFAULT_FUNNEL: FunnelConfig = {
     description:
       'BRANDMANIA does not accept every business that requests an audit. We partner strictly with ambitious founders whose products and commercial foundations possess genuine market potential.',
     criteria: [
-      'Established or ambitious business with ~$700k+ in annual revenue trajectory',
-      'High-ticket or high-LTV sectors (Jewelry, Designer Boutiques, Luxury, Wellness, Specialized Goods)',
+      'Established or ambitious business with $700,000+ in annual revenue',
+      'High-ticket or high-LTV sectors across the UK, US, UAE, and international markets',
       'Leadership open to rigorous strategic truth, operational restructuring, and category dominance',
       'Desire to build a market leader rather than chase short-term vanity deliverables',
     ],

@@ -1,8 +1,7 @@
 import { SeoConfigSchema, type SeoConfig } from '@/domain/seo/schemaTypes';
-import { env } from '@/infrastructure/config/env';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
-const rawSiteUrl = env.NEXT_PUBLIC_SITE_URL;
-const siteUrl = rawSiteUrl.replace(/\/+$/, '');
+const siteUrl = resolveSiteOrigin();
 
 const rawConfig = {
   brandName: 'BRANDMANIA',
@@ -10,8 +9,8 @@ const rawConfig = {
   oneLiner: "Let's make you a market leader",
   siteUrl,
   revenueThreshold: '$700,000+ annual revenue',
-  logoPath: '/brand/textures/brandmania-cover-clean.jpg',
-  coverImagePath: '/brand/textures/brandmania-cover-clean.jpg',
+  logoPath: '/brand/logo/brandmania-logo-white.png',
+  coverImagePath: '/brand/graphics/og-image.png',
   priceRange: '$$$$',
   currenciesAccepted: 'USD',
   locales: ['x-default', 'en', 'en-US', 'en-GB', 'en-AE', 'en-CA', 'en-AU'],

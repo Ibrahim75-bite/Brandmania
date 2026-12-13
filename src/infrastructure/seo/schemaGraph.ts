@@ -1,4 +1,5 @@
 import { seoConfig as defaultSeoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 import type {
   SeoConfig,
   Founder,
@@ -176,7 +177,7 @@ export interface JsonLdGraph {
 
 export function generateSchemaGraph(options: SchemaGraphOptions = {}): JsonLdGraph {
   const config = options.config || defaultSeoConfig;
-  const siteUrl = config.siteUrl;
+  const siteUrl = options.config?.siteUrl || resolveSiteOrigin();
   const pageUrl = options.canonicalPath ? `${siteUrl}${options.canonicalPath}` : siteUrl;
 
   const graphNodes: Record<string, unknown>[] = [];

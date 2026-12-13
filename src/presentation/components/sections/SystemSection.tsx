@@ -59,7 +59,6 @@ export const SystemSection: React.FC = () => {
   return (
     <section id="system" className={styles.section}>
       <Container size="full">
-        {}
         <div className={styles.headerBlock}>
           <div className={styles.marker}>
             03 &mdash; THE INTEGRATED SYSTEM &bull; 6 INTERLOCKED NODES
@@ -71,7 +70,6 @@ export const SystemSection: React.FC = () => {
 
         <SystemPipeline />
 
-        {}
         <div className={styles.matrixGrid}>
           {nodes.map((node) => (
             <div key={node.step} className={styles.matrixCell}>

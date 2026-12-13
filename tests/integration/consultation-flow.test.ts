@@ -74,8 +74,15 @@ describe('Consultation Flow & Anti-Slop Verification Suite', () => {
       expect(copyString.includes('[PLACEHOLDER')).toBe(false);
     });
 
-    it('ensures zero fabricated testimonials exist in CONSULTATION_COPY or ConsultationClient.tsx', () => {
+    it('ensures zero fabricated testimonials, star ratings, or unverified claims exist on /consultation while retaining UK, US, and UAE positioning', () => {
       expect('testimonials' in CONSULTATION_COPY).toBe(false);
+      const copyString = JSON.stringify(CONSULTATION_COPY);
+      expect(copyString).toContain('UK, US & UAE');
+      expect(copyString).not.toContain('★');
+      expect(copyString).not.toContain('+$2,400');
+      expect(copyString).not.toContain('$780,000+');
+      expect(copyString).not.toContain('7 Years Leading');
+      expect(copyString).not.toContain('I already reviewed your business');
       const clientContent = fs.readFileSync(
         path.join(process.cwd(), 'src/app/consultation/ConsultationClient.tsx'),
         'utf-8'

@@ -405,7 +405,7 @@ export function ConsultationClient() {
                     value={topics}
                     onChange={(e) => setTopics(e.target.value)}
                     className={styles.input}
-                    placeholder="e.g. Teardown review, ROAS plateau, luxury checkout friction"
+                    placeholder="e.g. Brand Direction positioning, Margin Recovery audit, Consumer Scope pricing power"
                   />
                 </div>
 
@@ -419,7 +419,7 @@ export function ConsultationClient() {
                     value={questions}
                     onChange={(e) => setQuestions(e.target.value)}
                     className={styles.input}
-                    placeholder="Specific questions about our analysis or your funnel"
+                    placeholder="Specific commercial goals, revenue context, or NDA questions ahead of our briefing"
                   />
                 </div>
 

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 import { getAllFunnelSlugs } from '@/content/funnels';
 import { getAllArticles } from '@/content/articles';
 import { getAllCaseStudies } from '@/content/caseStudies';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = seoConfig.siteUrl;
+  const siteUrl = resolveSiteOrigin();
   const now = new Date();
 
   const createLanguageAlternates = (route: string) => {

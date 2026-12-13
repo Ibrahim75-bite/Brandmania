@@ -36,7 +36,7 @@ describe('SEO, GEO, International Hreflang & AI Optimization Tests', () => {
       expect(og?.locale).toBe('en_US');
       expect(og?.images).toEqual([
         {
-          url: '/brand/textures/brandmania-cover-clean.jpg',
+          url: `${siteUrl}/brand/graphics/og-image.png`,
           width: 1200,
           height: 630,
           alt: 'BRANDMANIA — Branded for the best',
@@ -46,8 +46,9 @@ describe('SEO, GEO, International Hreflang & AI Optimization Tests', () => {
       const tw = metadata.twitter as Record<string, unknown>;
       expect(tw?.card).toBe('summary_large_image');
       expect(tw?.images).toEqual([
-        '/brand/textures/brandmania-cover-clean.jpg',
+        `${siteUrl}/brand/graphics/og-image.png`,
       ]);
+      expect(siteUrl).not.toContain('localhost');
     });
 
     it('outputs production robots directives including Googlebot max settings', () => {

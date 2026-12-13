@@ -33,7 +33,8 @@ describe('Schema.org JSON-LD Structured Data Engine Tests', () => {
     expect(orgNode?.name).toBe('BRANDMANIA');
     expect(orgNode?.slogan).toBe('Branded for the best');
     expect(orgNode?.description).toContain('$700,000+ annual revenue');
-    expect(orgNode?.logo).toBe(`${siteUrl}/brand/textures/brandmania-cover-clean.jpg`);
+    expect(orgNode?.logo).toBe(`${siteUrl}/brand/logo/brandmania-logo-white.png`);
+    expect(orgNode?.image).toBe(`${siteUrl}/brand/graphics/og-image.png`);
 
     expect(types).toContain('LocalBusiness');
     expect(types).toContain('ProfessionalService');

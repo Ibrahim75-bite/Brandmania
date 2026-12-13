@@ -35,11 +35,9 @@ export default function TermsPage() {
         borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
       }}
     >
-      {}
       <CornerArcs position="top-right" size={260} opacity={0.06} color="#FFFFFF" />
       <CornerArcs position="bottom-left" size={200} opacity={0.04} color="#FFFFFF" />
 
-      {}
       <div
         style={{
           position: 'absolute',
@@ -57,7 +55,6 @@ export default function TermsPage() {
       </div>
 
       <Container size="lg">
-        {}
         <div
           style={{
             borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
@@ -133,7 +130,6 @@ export default function TermsPage() {
           </div>
         </div>
 
-        {}
         <div
           style={{
             display: 'grid',
@@ -141,7 +137,6 @@ export default function TermsPage() {
             gap: 'var(--space-12)',
           }}
         >
-          {}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-10)' }}>
             {terms.sections.map((sec) => (
               <article
@@ -222,7 +217,6 @@ export default function TermsPage() {
               </article>
             ))}
 
-            {}
             <div
               style={{
                 marginTop: 'var(--space-12)',
@@ -312,7 +306,6 @@ export default function TermsPage() {
               </div>
             </div>
 
-            {}
             <div
               style={{
                 marginTop: 'var(--space-12)',
@@ -414,7 +407,6 @@ export default function TermsPage() {
             </div>
           </div>
 
-          {}
           <aside aria-label="Commercial Advisory Notice and Cross Links">
             <div
               style={{
@@ -425,7 +417,6 @@ export default function TermsPage() {
                 top: '6rem',
               }}
             >
-              {}
               <div
                 style={{
                   border: '1px solid rgba(255, 255, 255, 0.12)',
@@ -488,7 +479,6 @@ export default function TermsPage() {
                 </div>
               </div>
 
-              {}
               <div
                 style={{
                   border: '1px solid rgba(255, 255, 255, 0.12)',
@@ -581,7 +571,6 @@ export default function TermsPage() {
                 </Link>
               </div>
 
-              {}
               <CorporateEntityCard />
             </div>
           </aside>

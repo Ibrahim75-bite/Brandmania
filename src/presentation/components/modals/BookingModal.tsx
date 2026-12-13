@@ -148,7 +148,6 @@ export function BookingModal({
         </div>
 
         <div className={styles.content}>
-          {}
           <div
             style={{
               display: 'flex',

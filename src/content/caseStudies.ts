@@ -10,11 +10,11 @@ export interface CaseStudyComparisonRow {
   commercialImpact: string;
 }
 
-export interface CaseStudyMetric {
+export interface CaseStudyDiagnosticLever {
   label: string;
-  before: string;
-  after: string;
-  change: string;
+  baselineBottleneck: string;
+  targetMechanism: string;
+  engagementTrack: string;
 }
 
 export interface CaseStudy {
@@ -25,9 +25,10 @@ export interface CaseStudy {
   subtitle: string;
   flagship: string;
   clientSector: string;
-  confidentialityStatus: 'CONFIDENTIAL' | 'ANONYMIZED' | 'NAMED';
-  location: string;
-  timeframe: string;
+  confidentialityStatus: 'ILLUSTRATIVE';
+  scenarioDisclosure: string;
+  engagementTrack: string;
+  qualificationFloor: string;
   executiveSummary: string;
   challenge: string;
   strategicIntervention: string;
@@ -37,7 +38,7 @@ export interface CaseStudy {
   imageHeight: number;
   deliverables: CaseStudyDeliverable[];
   executionTable: CaseStudyComparisonRow[];
-  metrics: CaseStudyMetric[];
+  diagnosticLevers: CaseStudyDiagnosticLever[];
   publishedAt: string;
   updatedAt: string;
 }
@@ -50,76 +51,90 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'Brand Mission & Ethos System',
     subtitle: 'Aligning Internal Conviction with Category Prestige',
     flagship: 'Flagship I • Brand Direction',
-    clientSector: 'High-End Strategic Enterprise & Luxury Goods',
-    confidentialityStatus: 'CONFIDENTIAL',
-    location: 'Geneva / London',
-    timeframe: '90 Days',
+    clientSector: 'Illustrative Scenario • High-Ticket Advisory & Luxury Goods',
+    confidentialityStatus: 'ILLUSTRATIVE',
+    scenarioDisclosure:
+      'Illustrative non-client architectural model. Demonstrates BRANDMANIA methodology only; active client engagements remain strictly confidential under mutual NDA.',
+    engagementTrack: 'Track I • Full Strategic & Performance Engagement',
+    qualificationFloor: '$700,000+ Annual Revenue',
     executiveSummary:
-      'A comprehensive visual and philosophical realignment for high-ticket advisory and luxury goods, transforming disjointed marketing copy into a commanding, defensible brand manifesto that commands pricing power and repels commodity comparison across global markets.',
+      'An illustrative Brand Direction reference model showing how an established enterprise can transform fragmented marketing copy into a cohesive brand manifesto designed to protect pricing power and resist commodity comparison.',
     challenge:
-      'The enterprise was executing at a world-class technical tier, yet its external market posture resembled a generic transactional provider. Disconnected brand messaging and visual inconsistency were eroding perceived authority, forcing sales teams into margin-compressing negotiations.',
+      'In this illustrative scenario, an established business delivers at a high technical tier while its external brand posture reads like a transactional vendor. Disconnected messaging and visual inconsistency weaken perceived authority and push commercial conversations toward price concessions.',
     strategicIntervention:
-      'BRANDMANIA engineered a monolithic brand architecture: establishing the obsidian-and-lilac visual canon, authoring a defensible corporate worldview, and codifying internal conviction into an authoritative market manifesto that immediately re-established category sovereignty.',
-    imageSrc: '/brand/graphics/brandmania-poster.jpg',
-    imageAlt: 'BRANDMANIA Primary Brand Poster & Monolith System Artboard',
-    imageWidth: 1200,
-    imageHeight: 1800,
+      'Under Track I (Full Strategic & Performance Engagement) or Track II (Strategic Consultancy) governed by mutual NDA, BRANDMANIA establishes a disciplined visual canon, codifies executive narrative standards, and aligns positioning with high-ticket buyer expectations.',
+    imageSrc: '/brand/graphics/artboard-1-our.jpg',
+    imageAlt: 'BRANDMANIA Brand Mission and Ethos Master Artboard',
+    imageWidth: 1080,
+    imageHeight: 1080,
     deliverables: [
       {
-        label: 'Physical Monolith Poster & Brand Canon',
-        description: 'Large-format tactile brand monograph establishing visual weight and immutable typographic rules.',
+        label: 'Brand Canon & Visual System',
+        description:
+          'Foundational visual standards establishing architectural hairline geometry and immutable typographic hierarchy.',
       },
       {
         label: 'Executive Worldview & Tone Guide',
-        description: 'Lexicon, cadence, and rhetoric standards engineered for senior C-suite decision-makers.',
+        description:
+          'Lexicon, cadence, and rhetoric standards calibrated for senior decision-makers and affluent buyers.',
       },
       {
-        label: 'Corporate Trust Architecture',
-        description: 'Bilateral governance markers, seal placements, and institutional credibility design.',
+        label: 'Commercial Trust Architecture',
+        description:
+          'Institutional credibility markers, governance framing, and bilateral NDA intake standards.',
       },
     ],
     executionTable: [
       {
         dimension: 'Brand Narrative',
-        standardAgencyApproach: 'Surface-level copywriting, generic buzzwords, and vague emotional appeals',
-        brandmaniaArchitecture: 'Rigorous philosophical worldview establishing category sovereignty and immutable authority',
-        commercialImpact: 'Elevates perceived status, rendering competitive comparisons irrelevant',
+        standardAgencyApproach:
+          'Surface-level copywriting, generic buzzwords, and vague emotional appeals',
+        brandmaniaArchitecture:
+          'Cohesive commercial worldview establishing clear category positioning and executive authority',
+        commercialImpact:
+          'Elevates perceived stature so pricing is evaluated on value rather than commodity comparison',
       },
       {
         dimension: 'Visual Identity',
-        standardAgencyApproach: 'Trend-chasing gradients, generic stock vectors, and decorative rounded corners',
-        brandmaniaArchitecture: '0px architectural hairline geometry, golden-ratio emblem seals, and high-contrast editorial typography',
-        commercialImpact: 'Instant visual arrest and undeniable institutional stature across all enterprise touchpoints',
+        standardAgencyApproach:
+          'Trend-chasing templates, generic stock graphics, and inconsistent visual systems',
+        brandmaniaArchitecture:
+          '0px architectural hairline geometry, disciplined emblem seals, and high-contrast editorial typography',
+        commercialImpact:
+          'Immediate visual distinction and consistent institutional presentation across all touchpoints',
       },
       {
         dimension: 'Pricing Power',
-        standardAgencyApproach: 'Promotional discounting, volume concessions, and commodity price-matching',
-        brandmaniaArchitecture: 'Categorical rarity positioning anchoring fee structures to strategic business value',
-        commercialImpact: 'Protects gross margins and eliminates downward price pressure during procurement',
+        standardAgencyApproach:
+          'Promotional discounting, reactive concessions, and competitor price-matching',
+        brandmaniaArchitecture:
+          'Category rarity positioning anchoring commercial structure to strategic business value',
+        commercialImpact:
+          'Protects gross margin discipline and reduces downward price pressure during procurement',
       },
     ],
-    metrics: [
+    diagnosticLevers: [
       {
-        label: 'Inbound Inelasticity',
-        before: '18%',
-        after: '72%',
-        change: '+54%',
+        label: 'Perceptual Positioning',
+        baselineBottleneck: 'Commodity vendor posture',
+        targetMechanism: 'Category authority framing',
+        engagementTrack: 'Track I / Track II',
       },
       {
-        label: 'Average Deal Size',
-        before: '$65,000',
-        after: '$180,000',
-        change: '+176.9%',
+        label: 'Pricing Integrity',
+        baselineBottleneck: 'Discount-led negotiation',
+        targetMechanism: 'Value-anchored commercial terms',
+        engagementTrack: 'Track I',
       },
       {
-        label: 'Sales Cycle Velocity',
-        before: '120 Days',
-        after: '42 Days',
-        change: '-65.0%',
+        label: 'Executive Alignment',
+        baselineBottleneck: 'Fragmented messaging',
+        targetMechanism: 'Unified Brand Direction canon',
+        engagementTrack: 'Track I / Track II',
       },
     ],
     publishedAt: '2026-02-15',
-    updatedAt: '2026-03-01',
+    updatedAt: '2026-12-08',
   },
   {
     id: 'cs-02',
@@ -128,154 +143,182 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'Full-Spectrum Brand & Commercial Architecture',
     subtitle: 'Positioning, USP, and Trust Systems',
     flagship: 'Flagship I • Brand Direction',
-    clientSector: 'B2B Strategic Advisory & Professional Services',
-    confidentialityStatus: 'ANONYMIZED',
-    location: 'London / New York',
-    timeframe: '120 Days',
+    clientSector: 'Illustrative Scenario • B2B Advisory & Specialized Services',
+    confidentialityStatus: 'ILLUSTRATIVE',
+    scenarioDisclosure:
+      'Illustrative non-client architectural model. Demonstrates BRANDMANIA methodology only; active client engagements remain strictly confidential under mutual NDA.',
+    engagementTrack: 'Track II • Strategic Consultancy',
+    qualificationFloor: '$700,000+ Annual Revenue',
     executiveSummary:
-      'A complete commercial positioning blueprint mapping executive capability into distinct, high-margin service modules. Eliminates commoditized pitch decks by formalizing proprietary methodologies, clear commercial boundaries, and unequivocal trust architecture.',
+      'An illustrative commercial positioning blueprint demonstrating how complex enterprise capabilities can be organized into clear strategic tracks with explicit scope boundaries, transparent governance, and stronger buyer confidence.',
     challenge:
-      'Enterprise client offered elite cross-functional capabilities but packaged them as generic hourly consulting services. Prospective clients frequently requested commoditized rate cards, triggering prolonged sales cycles and eroding profitability.',
+      'In this illustrative scenario, an established firm possesses deep cross-functional capability yet packages its work as unbundled hourly deliverables. Buyers default to comparing rate cards rather than strategic outcomes, slowing executive decisions.',
     strategicIntervention:
-      'Restructured the advisory offering into 3 distinct, proprietary flagship disciplines. Re-engineered client proposals from time-and-materials quotes into fixed-investment strategic interventions governed by mutual non-disclosure and measurable commercial return.',
+      'Through Brand Direction and Margin Recovery diagnostics under mutual NDA, BRANDMANIA restructures fragmented services into clearly scoped strategic tracks—separating full rebuild execution (Track I) from executive diagnostic consultancy (Track II).',
     imageSrc: '/brand/graphics/artboard-2-services-branding.jpg',
-    imageAlt: 'Brand Direction & Corporate Identity Engineering Artboard',
+    imageAlt: 'Brand Direction and Commercial Architecture Reference Artboard',
     imageWidth: 1400,
     imageHeight: 900,
     deliverables: [
       {
-        label: 'Service Packaging & Tiering Blueprint',
-        description: 'Modular commercial framework transforming vague capabilities into discrete strategic engagements.',
+        label: 'Offer & Track Architecture Blueprint',
+        description:
+          'Structured commercial framing separating Track I full transformation from Track II strategic consultancy.',
       },
       {
-        label: 'Proprietary Methodology Architecture',
-        description: 'Patented visual diagrams and diagnostic workflows demonstrating unique intellectual property.',
+        label: 'Diagnostic Methodology Documentation',
+        description:
+          'Clear visual systems and evaluation frameworks articulating proprietary commercial discipline.',
       },
       {
-        label: 'B2B Procurement Defense Kit',
-        description: 'Institutional pitch decks, mutual NDA protocols, and bilateral governance documentation.',
+        label: 'B2B Governance & Proposal Kit',
+        description:
+          'Executive briefing decks, mutual NDA onboarding protocols, and non-binding qualification workflows.',
       },
     ],
     executionTable: [
       {
         dimension: 'Offering Structure',
-        standardAgencyApproach: 'Unbundled hourly rate cards, bespoke statements of work, and scope creep',
-        brandmaniaArchitecture: 'Codified flagship disciplines with fixed institutional scope and explicit boundaries',
-        commercialImpact: 'Eliminates billing friction and establishes clear operational delivery milestones',
+        standardAgencyApproach:
+          'Unbundled hourly rate cards, vague statements of work, and recurring scope drift',
+        brandmaniaArchitecture:
+          'Codified flagship disciplines with defined institutional scope and explicit boundaries',
+        commercialImpact:
+          'Reduces procurement ambiguity and aligns expectations before execution begins',
       },
       {
         dimension: 'Value Articulation',
-        standardAgencyApproach: 'Listing tactical deliverables, hours expended, and software toolsets used',
-        brandmaniaArchitecture: 'Framing commercial return, strategic leverage, and long-term risk mitigation',
-        commercialImpact: 'Positions advisory as an executive investment rather than an operational expense',
+        standardAgencyApproach:
+          'Listing tactical deliverables, hours expended, and software toolsets used',
+        brandmaniaArchitecture:
+          'Framing commercial durability, margin protection, and strategic risk mitigation',
+        commercialImpact:
+          'Positions strategic advisory as a disciplined investment rather than a commodity expense',
       },
       {
-        dimension: 'Sales Enablement',
-        standardAgencyApproach: 'Standard slide decks with endless feature bullet points and stock photography',
-        brandmaniaArchitecture: 'Tactile diagnostic artboards and commercial proof dossiers with verified case studies',
-        commercialImpact: 'Dramatically accelerates committee buy-in and bypasses junior procurement gatekeepers',
+        dimension: 'Executive Enablement',
+        standardAgencyApproach:
+          'Generic slide decks filled with feature bullets and unverified marketing claims',
+        brandmaniaArchitecture:
+          'Structured diagnostic artboards and confidential briefing materials governed by NDA',
+        commercialImpact:
+          'Supports informed C-suite evaluation without sensationalized promises',
       },
     ],
-    metrics: [
+    diagnosticLevers: [
       {
-        label: 'Blended Gross Margin',
-        before: '32.4%',
-        after: '68.2%',
-        change: '+35.8%',
+        label: 'Commercial Packaging',
+        baselineBottleneck: 'Hourly rate-card comparison',
+        targetMechanism: 'Two-track engagement clarity',
+        engagementTrack: 'Track II',
       },
       {
-        label: 'Proposal Win Rate',
-        before: '22%',
-        after: '58%',
-        change: '+36.0%',
+        label: 'Margin Governance',
+        baselineBottleneck: 'Scope drift & silent leakage',
+        targetMechanism: '6-stage Margin Recovery audit',
+        engagementTrack: 'Track I / Track II',
       },
       {
-        label: 'Client Retention (12 Mo)',
-        before: '45%',
-        after: '88%',
-        change: '+43.0%',
+        label: 'Decision Friction',
+        baselineBottleneck: 'Ambiguous buyer journey',
+        targetMechanism: 'Confidential executive briefing',
+        engagementTrack: 'Track II',
       },
     ],
     publishedAt: '2026-02-20',
-    updatedAt: '2026-03-05',
+    updatedAt: '2026-12-08',
   },
   {
     id: 'cs-03',
     slug: 'social-and-conversion-campaign-system',
     catalogNumber: 'ART-04',
-    title: 'High-Contrast Campaign & Social Architecture',
-    subtitle: 'Visual Stop-Power Engineered for Margin',
+    title: 'High-Contrast Campaign & Consumer Scope System',
+    subtitle: 'Visual Stop-Power Engineered for Margin Discipline',
     flagship: 'Flagship III • Consumer Scope',
-    clientSector: 'Haute Designer Fashion & Luxury Retail',
-    confidentialityStatus: 'CONFIDENTIAL',
-    location: 'Paris / Milan',
-    timeframe: '75 Days',
+    clientSector: 'Illustrative Scenario • Luxury Retail & High-Ticket Commerce',
+    confidentialityStatus: 'ILLUSTRATIVE',
+    scenarioDisclosure:
+      'Illustrative non-client architectural model. Demonstrates BRANDMANIA methodology only; active client engagements remain strictly confidential under mutual NDA.',
+    engagementTrack: 'Track I • Full Strategic & Performance Engagement',
+    qualificationFloor: '$700,000+ Annual Revenue',
     executiveSummary:
-      'A performance content and cognitive stop-power system engineered to arrest attention in saturated feeds without compromising luxury prestige. Replaces ephemeral social hype with disciplined visual pacing, neuro-marketing hierarchy, and conversion-engineered narrative tension.',
+      'An illustrative Consumer Scope campaign architecture showing how high-ticket brands can arrest attention in saturated channels through disciplined visual contrast, behavioral economics, and full-price conversion framing rather than discount urgency.',
     challenge:
-      'Rising paid acquisition costs were compressing net operating margins. Previous performance marketing campaigns relied on aggressive promotional discounts and sensationalist tactics that alienated high-net-worth clientele and degraded brand equity.',
+      'In this illustrative scenario, rising acquisition costs squeeze operating margin while promotional campaigns rely on seasonal markdowns and urgent gimmicks that erode brand equity among discerning buyers.',
     strategicIntervention:
-      'Constructed an editorial-grade campaign engine combining cinematic visual contrast with cognitive decision architecture. Replaced discount-driven messaging with desire-inducing narrative tension, achieving category-leading ROAS without ever discounting product prices.',
+      'Applying Consumer Scope behavioral dimensions alongside Margin Recovery checks, BRANDMANIA replaces discount-heavy creatives with editorial visual pacing, clearer value contrast, and friction-reduced purchase pathways prior to scaling paid media.',
     imageSrc: '/brand/graphics/artboard-3-services-social.jpg',
-    imageAlt: 'Performance Content & Neuro-Marketing Architecture Artboard',
+    imageAlt: 'Performance Content and Consumer Scope Architecture Artboard',
     imageWidth: 1400,
     imageHeight: 900,
     deliverables: [
       {
         label: 'High-Contrast Content Grid Canon',
-        description: 'Multi-ratio visual framework optimized for instant thumb-stop across mobile feed environments.',
+        description:
+          'Multi-ratio visual framework designed for immediate editorial clarity across mobile and desktop feeds.',
       },
       {
-        label: 'Neuro-Marketing Copywriting Matrix',
-        description: 'Direct-response narrative templates calibrated strictly for affluent consumer psychographics.',
+        label: 'Consumer Scope Messaging Matrix',
+        description:
+          'Behavioral economics narrative architecture calibrated for high-ticket buyer psychology.',
       },
       {
-        label: 'Conversion Funnel Pacing Framework',
-        description: 'Structured visual journey transitioning cold attention into full-price checkout action.',
+        label: 'Conversion Journey Pacing Framework',
+        description:
+          'Structured touchpoint sequence guiding qualified attention toward full-price commitment.',
       },
     ],
     executionTable: [
       {
         dimension: 'Creative Direction',
-        standardAgencyApproach: 'Frenetic short-form trends, flashing graphics, and algorithmic meme imitation',
-        brandmaniaArchitecture: 'Cinematic visual tension, disciplined negative space, and architectural typography',
-        commercialImpact: 'Commands immediate respect and separates brand from low-cost competitors',
+        standardAgencyApproach:
+          'Short-lived social trends, noisy overlays, and algorithmic gimmick imitation',
+        brandmaniaArchitecture:
+          'Editorial visual contrast, disciplined negative space, and architectural typography',
+        commercialImpact:
+          'Signals institutional restraint and separates the brand from discount competitors',
       },
       {
         dimension: 'Conversion Mechanics',
-        standardAgencyApproach: 'Aggressive countdown timers, exit-intent popups, and coupon code giveaways',
-        brandmaniaArchitecture: 'Psychological scarcity, status affirmation, and seamless frictionless checkout paths',
-        commercialImpact: 'Attracts affluent buyers who purchase at full price without waiting for seasonal sales',
+        standardAgencyApproach:
+          'Countdown timers, exit-intent popups, and recurring coupon promotions',
+        brandmaniaArchitecture:
+          'Perceived value contrast, risk insulation, and clear decision architecture',
+        commercialImpact:
+          'Supports full-price buying behavior without training customers to wait for markdowns',
       },
       {
-        dimension: 'Media Efficiency',
-        standardAgencyApproach: 'Broad untargeted ad spend relying on massive top-of-funnel waste to find buyers',
-        brandmaniaArchitecture: 'Surgically targeted creative assets qualifying high-intent buyers through copy filters',
-        commercialImpact: 'Reduces blended acquisition cost while increasing average order value and repeat rate',
+        dimension: 'Media Discipline',
+        standardAgencyApproach:
+          'Scaling ad spend into leaky funnels with broad, unqualified targeting',
+        brandmaniaArchitecture:
+          'Auditing commercial leakage first and qualifying buyer intent through messaging precision',
+        commercialImpact:
+          'Protects capital efficiency before expanding paid distribution volume',
       },
     ],
-    metrics: [
+    diagnosticLevers: [
       {
-        label: 'Full-Price Sell-Through',
-        before: '41%',
-        after: '78%',
-        change: '+37.0%',
+        label: 'Discount Dependency',
+        baselineBottleneck: 'Markdown-driven campaigns',
+        targetMechanism: 'Full-price value contrast',
+        engagementTrack: 'Track I',
       },
       {
-        label: 'Blended CAC',
-        before: '$1,120',
-        after: '$780',
-        change: '-30.4%',
+        label: 'Acquisition Efficiency',
+        baselineBottleneck: 'Leaky pre-checkout journey',
+        targetMechanism: 'Margin Recovery pre-scale audit',
+        engagementTrack: 'Track I / Track II',
       },
       {
-        label: 'Average Order Value',
-        before: '$4,200',
-        after: '$6,850',
-        change: '+63.1%',
+        label: 'Buyer Confidence',
+        baselineBottleneck: 'Unresolved checkout hesitation',
+        targetMechanism: '7-dimension Consumer Scope',
+        engagementTrack: 'Track I',
       },
     ],
     publishedAt: '2026-03-01',
-    updatedAt: '2026-03-12',
+    updatedAt: '2026-12-08',
   },
   {
     id: 'cs-04',
@@ -284,76 +327,90 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'The BrandEye Cultural Seal',
     subtitle: 'Geometric Identity & Tactile Print Monograph',
     flagship: 'Flagship I • Brand Direction',
-    clientSector: 'Fine Jewelry, Horlogerie & Heritage Brands',
-    confidentialityStatus: 'ANONYMIZED',
-    location: 'Zurich / Dubai',
-    timeframe: '60 Days',
+    clientSector: 'Illustrative Scenario • Fine Jewelry & Heritage Houses',
+    confidentialityStatus: 'ILLUSTRATIVE',
+    scenarioDisclosure:
+      'Illustrative non-client architectural model. Demonstrates BRANDMANIA methodology only; active client engagements remain strictly confidential under mutual NDA.',
+    engagementTrack: 'Track I • Full Strategic & Performance Engagement',
+    qualificationFloor: '$700,000+ Annual Revenue',
     executiveSummary:
-      'The definitive heraldic mark and physical publication monograph engineered with golden-ratio circular geometry. Designed to serve as an immutable cultural seal, communicating uncompromising focus, perceptual authority, and architectural permanence across both digital and tactile mediums.',
+      'BRANDMANIA’s own parametric BrandEye identity monograph, illustrating how golden-ratio circular geometry and restrained physical-digital materiality establish recognizable visual permanence across touchpoints.',
     challenge:
-      'The institution possessed decades of heritage craftsmanship but lacked an authoritative graphic emblem capable of functioning seamlessly as a digital app icon, high-jewelry hallmark, luxury packaging embossment, and corporate hallmark.',
+      'In this illustrative identity scenario, heritage or luxury enterprises frequently rely on fragmented graphic marks that fail to scale cleanly across digital interfaces, packaging embossment, and executive documentation.',
     strategicIntervention:
-      'Engineered the BrandEye vector emblem based on precise mathematical ratios: three concentric concentric boundaries, hairline calibration, and dynamic optical balance. Synthesized the visual identity into a museum-grade linen-bound physical monograph for private investor distribution.',
+      'Constructed the BrandEye vector seal using concentric geometric proportions, hairline calibration, and optical balance—demonstrating the visual rigor applied during Brand Direction mandates.',
     imageSrc: '/brand/graphics/artboard-4-brand-eye.jpg',
-    imageAlt: 'The Brand Eye Category Rarity & Perception Emblem Artboard',
+    imageAlt: 'The Brand Eye Category Rarity and Perception Emblem Artboard',
     imageWidth: 1200,
     imageHeight: 1200,
     deliverables: [
       {
         label: 'Parametric BrandEye Vector Seal',
-        description: 'Mathematically calibrated heraldic emblem engineered for infinite scale and zero distortion.',
+        description:
+          'Mathematically calibrated emblem engineered for crisp legibility across micro and architectural scales.',
       },
       {
         label: 'Tactile Monograph Specification',
-        description: 'Physical print production guidelines detailing foil stamping, debossing, and paper weights.',
+        description:
+          'Print production guidelines detailing foil stamping, debossing, and archival paper stocks.',
       },
       {
         label: 'Digital Architectural Iconography Suite',
-        description: 'Comprehensive system of responsive symbols, glyphs, and micro-interactions.',
+        description:
+          'Cohesive visual tokens and hairline geometry across web and editorial surfaces.',
       },
     ],
     executionTable: [
       {
         dimension: 'Emblem Geometry',
-        standardAgencyApproach: 'Hand-traced vector paths with irregular curves and inconsistent stroke weights',
-        brandmaniaArchitecture: 'Mathematically calibrated golden-ratio geometry with hairline stroke precision',
-        commercialImpact: 'Flawless reproduction across micro-screens, jewelry engraving, and architectural signage',
+        standardAgencyApproach:
+          'Trend-driven decorative icons with inconsistent proportions and stroke weights',
+        brandmaniaArchitecture:
+          'Calibrated geometric construction with disciplined hairline precision',
+        commercialImpact:
+          'Consistent reproduction across digital screens, packaging, and executive collateral',
       },
       {
         dimension: 'Tactile Production',
-        standardAgencyApproach: 'Standard CMYK commercial printing on lightweight coated paper stocks',
-        brandmaniaArchitecture: 'Obsidian dyed linen boards, ultraviolet foil debossing, and archival cotton stocks',
-        commercialImpact: 'Creates an immediate visceral perception of extraordinary value upon physical contact',
+        standardAgencyApproach:
+          'Standard commodity printing on generic coated stocks',
+        brandmaniaArchitecture:
+          'Archival paper stocks, controlled foil debossing, and disciplined color contrast',
+        commercialImpact:
+          'Reinforces perceived craftsmanship at every physical customer touchpoint',
       },
       {
-        dimension: 'Cultural Longevity',
-        standardAgencyApproach: 'Trendy visual styles that require frequent rebranding and consumer re-education',
-        brandmaniaArchitecture: 'Timeless architectural archetypes designed to endure without modification for decades',
-        commercialImpact: 'Protects long-term brand equity and accumulates prestige over multiple generations',
+        dimension: 'Brand Longevity',
+        standardAgencyApproach:
+          'Frequent visual trend resets that dilute recognition and require constant re-education',
+        brandmaniaArchitecture:
+          'Restrained architectural identity engineered to endure across product cycles',
+        commercialImpact:
+          'Compounds long-term brand recognition and protects equity over time',
       },
     ],
-    metrics: [
+    diagnosticLevers: [
       {
-        label: 'Brand Recognition Index',
-        before: '14%',
-        after: '68%',
-        change: '+54.0%',
+        label: 'Visual Recognition',
+        baselineBottleneck: 'Generic or fragmented marks',
+        targetMechanism: 'Parametric identity canon',
+        engagementTrack: 'Track I',
       },
       {
-        label: 'Prestige Perception Score',
-        before: '42 / 100',
-        after: '94 / 100',
-        change: '+52 pts',
+        label: 'Touchpoint Consistency',
+        baselineBottleneck: 'Disconnected digital & print',
+        targetMechanism: 'Unified Brand Direction system',
+        engagementTrack: 'Track I',
       },
       {
-        label: 'Repeat Customer LTV',
-        before: '$1,850',
-        after: '$3,420',
-        change: '+84.8%',
+        label: 'Perceived Craftsmanship',
+        baselineBottleneck: 'Commoditized presentation',
+        targetMechanism: 'Consumer Scope status cues',
+        engagementTrack: 'Track I / Track II',
       },
     ],
     publishedAt: '2026-03-10',
-    updatedAt: '2026-03-22',
+    updatedAt: '2026-12-08',
   },
 ];
 
@@ -364,4 +421,3 @@ export function getAllCaseStudies(): CaseStudy[] {
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return CASE_STUDIES.find((cs) => cs.slug === slug);
 }
-

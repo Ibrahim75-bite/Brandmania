@@ -15,7 +15,7 @@ export function ConsultationHero() {
         <div className={styles.founderPortraitFrame}>
           <Image
             src="/brand/founder/ibrahim-portrait-bw.jpg"
-            alt="Ibrahim Badreldin, Brand Growth Strategist"
+            alt="Ibrahim Badreldin, Principal Strategic Architect at BRANDMANIA"
             width={72}
             height={72}
             className={styles.founderPortrait}

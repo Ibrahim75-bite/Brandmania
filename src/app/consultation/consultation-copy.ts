@@ -1,86 +1,82 @@
 export const CONSULTATION_COPY = {
-  eyebrow: '★★★★★ Proven across the UK, US & UAE • $700K+/yr brands',
-  headline: 'In 30 minutes, see the 2–3 hidden leaks costing you sales—without spending a dollar more on ads',
+  eyebrow: 'Proven Track Record Across the UK, US & UAE • $700,000+ Annual Revenue • Mutual NDA',
+  headline:
+    'In 30 minutes, pinpoint where margin, positioning, and buyer perception quietly leak—before buying more traffic',
   subheadline:
-    'I already reviewed your business and recorded a short video on where buyers hesitate. On this free 1-on-1 call, we will walk through those findings and show you how to use the custom checklist I sent to your inbox.',
+    'A private 1-on-1 executive briefing for established businesses ($700,000+ annual revenue) across the UK, US, and UAE evaluating Track I (Full Strategic & Performance Engagement) or Track II (Strategic Consultancy) under mutual NDA.',
   founderName: 'Ibrahim Badreldin',
-  founderRole: 'Brand Growth Strategist • Online Sales, Marketing & Advertising',
-  founderGeography: 'UK · US · UAE',
+  founderRole: 'Principal Strategic Architect • BRANDMANIA',
   founderTrackRecord:
-    '7 Years Leading Online Sales, Marketing & Advertising — James Allen Jewellery & Silvia Tcherassi',
-  heroCta: 'Discover what is holding you back →',
+    'Proven Track Record Across the UK, US & UAE • Brand Direction • Margin Recovery • Consumer Scope',
+  heroCta: 'Reserve Confidential Briefing →',
   heroMicrocopy: [
-    '✓ Free 30-Min 1-on-1 Working Session',
+    '✓ Private 30-Min 1-on-1 Briefing',
     '✓ Google Meet or Zoom (US ET)',
-    '✓ Strictly Unrecorded',
-    '✓ Zero Sales Pitch',
+    '✓ Mutual NDA Available',
+    '✓ Zero Obligation',
   ],
-  stickyCta: 'Discover what is holding you back →',
-  stickyPrompt: 'Ready to unpack the 2–3 findings from your business review?',
-  agendaEyebrow: 'Working Agenda',
-  agendaHeading: 'What happens on our 30-minute call',
+  stickyCta: 'Reserve Confidential Briefing →',
+  stickyPrompt: 'Ready to schedule your confidential 30-minute executive briefing?',
+  agendaEyebrow: 'Briefing Protocol',
+  agendaHeading: 'What happens on our 30-minute briefing',
   agendaPillars: [
     {
       num: '01',
-      tag: 'Your 2–3 Video Findings',
-      title: 'Unpacking Your Business Teardown',
-      desc: 'We walk directly through the 2–3 positioning, ad performance, or conversion issues I flagged in your personalized video and what they mean for your revenue.',
+      tag: 'Flagship I • Brand Direction',
+      title: 'Positioning & Pricing Power Review',
+      desc: 'We examine how your brand currently communicates rarity, authority, and trust—identifying where perception forces price comparison or discount pressure.',
     },
     {
       num: '02',
-      tag: 'Unspoken Stress Points',
-      title: 'Naming Hidden Industry Bottlenecks',
-      desc: 'We isolate the day-to-day friction points you feel—like rising ad costs, buyer hesitation, or discount pressure—and pinpoint their actual root cause.',
+      tag: 'Flagship II • Margin Recovery',
+      title: '6-Stage Commercial Leakage Scope',
+      desc: 'We map structural friction across Planning, Marketing, Sales, Fulfillment, Customer Service, and Post-Purchase Relationships before you deploy additional ad spend.',
     },
     {
       num: '03',
-      tag: 'Your Custom Checklist',
-      title: 'Applying Your Email Action Material',
-      desc: 'I show you step-by-step how to implement the custom templates and checklists named in my email so your team gets immediate value from this meeting.',
+      tag: 'Flagship III • Consumer Scope',
+      title: 'Two-Track Engagement Fit',
+      desc: 'We evaluate buyer decision architecture across 7 behavioral dimensions and determine whether Track I (Full Strategic & Performance Engagement) or Track II (Strategic Consultancy) fits your objectives under mutual NDA.',
     },
   ],
   qualificationNote:
-    'Built for established online and high-ticket brands doing $700,000+ in annual sales looking to increase profit—not businesses struggling to survive.',
-  proofEyebrow: 'Verified Track Record',
-  proofHeading: 'Tested across market-leading retail, luxury fashion, and high-ticket services',
+    'Built for established businesses and high-ticket international brands ($700,000+ annual revenue) across the UK, US, and UAE seeking durable pricing power and protected margin—governed under mutual NDA.',
+  proofEyebrow: 'Engagement Architecture • UK · US · UAE',
+  proofHeading: 'Proven track record across the UK, US, and UAE under mutual NDA',
   caseDossiers: [
     {
-      brand: 'James Allen Jewellery',
-      role: 'Brand Growth Strategist • Online Sales, Marketing & Advertising',
-      scope: 'Scope: Online Retail • Luxury Consumer Goods • Full-Funnel Growth',
-      metrics: [
-        { label: 'Average Order Value', value: '+$2,400' },
-        { label: 'Monthly Off-Season Sales', value: '$780,000+' },
-      ],
+      brand: 'Track I • Full Strategic & Performance Engagement',
+      role: 'End-to-End Commercial & Brand Transformation',
+      scope: 'Scope: Brand Direction • Margin Recovery • Consumer Scope • Mutual NDA',
+      metrics: [] as { label: string; value: string }[],
       summary:
-        'Helped lead the online jewellery market with a +$2,400 average order value and over $780,000 in monthly off-season sales by fixing how buyers perceived trust and value before checkout.',
+        'Comprehensive rebuild and performance engagement for established $700,000+ annual revenue enterprises aligning brand perception, 6-stage margin governance, and customer decision architecture.',
     },
     {
-      brand: 'Silvia Tcherassi',
-      role: 'Brand Positioning & Commercial Growth Strategy',
-      scope: 'Scope: Luxury Positioning • Full-Price Conversion Flow',
-      metrics: [],
+      brand: 'Track II • Strategic Consultancy',
+      role: 'Executive Advisory & Diagnostic Clarity',
+      scope: 'Scope: Perceptual Audit • Margin Leakage Diagnosis • Strategic Roadmap',
+      metrics: [] as { label: string; value: string }[],
       summary:
-        'Clarified luxury brand positioning and online buying flow so high-ticket shoppers bought at full price without waiting for markdowns.',
+        'Focused senior advisory for qualifying brands across the UK, US, and UAE seeking commercial and perceptual clarity prior to a full rebuild or when Track I engagement capacity is full.',
     },
     {
-      brand: 'High-Ticket Service & E-Commerce Brands',
-      role: 'Commercial & Brand Positioning Advisor',
-      scope: 'Scope: D2C Stores ($700K+/yr) • Affluent-Market Service Businesses',
-      metrics: [],
+      brand: 'Confidentiality & Verified Evidence Standard',
+      role: 'Bilateral NDA Governance • Zero Unverified Claims',
+      scope: 'Scope: $700,000+ Annual Revenue Floor • Mutual NDA • Non-Binding Intake',
+      metrics: [] as { label: string; value: string }[],
       summary:
-        'Built clear market positioning and lead systems for established D2C stores and high-ticket service companies targeting affluent demographics.',
+        'We publish only verified, owner-approved client case studies and proven figures. Confidential client deliverables and unit economics are reviewed privately under mutual NDA during your executive briefing.',
     },
   ],
-  bookingHeading: 'Select a 30-Minute Time Slot',
+  bookingHeading: 'Select a 30-Minute Briefing Slot',
   bookingMeta:
-    'Default Timezone: US Eastern Time (ET) • Conferencing: Google Meet or Zoom • Strictly Unrecorded',
+    'Default Timezone: US Eastern Time (ET) • Conferencing: Google Meet or Zoom • Mutual NDA Available',
   customFallbackHeading:
-    "Can't find a time that fits your schedule? Request a custom slot",
+    "Can't find a time that fits your schedule? Request a custom briefing slot",
   customFallbackNote:
-    'Submitting this form requests a manual calendar invitation for one of your preferred times—it is not an instant automated booking.',
-  customFallbackCta:
-    'Discover what is holding you back – Request Custom Time →',
+    'Submitting this form requests a manual calendar invitation for one of your preferred times—it is not an instant automated booking and creates zero binding obligation.',
+  customFallbackCta: 'Request Custom Briefing Time →',
 };
 
 export const CALENDLY_URL =

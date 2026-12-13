@@ -46,7 +46,6 @@ const FLAGSHIPS = [
 export default function AboutPage() {
   return (
     <div>
-      {}
       <Section
         spacing="lg"
         style={{
@@ -97,7 +96,6 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {}
       <Section spacing="xl">
         <Container>
           <div
@@ -150,7 +148,6 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {}
             <Card
               variant="elevated"
               style={{
@@ -199,7 +196,6 @@ export default function AboutPage() {
             </Card>
           </div>
 
-          {}
           <div
             style={{
               borderTop: '1px solid var(--color-border-subtle)',

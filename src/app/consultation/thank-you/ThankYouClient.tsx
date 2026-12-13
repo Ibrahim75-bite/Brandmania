@@ -60,9 +60,9 @@ export function ThankYouClient() {
               <div className={styles.stepItem}>
                 <span className={styles.stepNum}>3</span>
                 <div className={styles.stepText}>
-                  <span className={styles.stepTitle}>Review Materials Ahead of Call</span>
+                  <span className={styles.stepTitle}>Confidential Briefing Preparation</span>
                   <span className={styles.stepDesc}>
-                    Keep your custom review video and inbox checklist handy so we can dive straight into your findings.
+                    If you require a bilateral Mutual NDA prior to discussing internal unit economics, reply to your invitation email and we will execute it ahead of the call.
                   </span>
                 </div>
               </div>
@@ -74,7 +74,7 @@ export function ThankYouClient() {
                 <div className={styles.stepText}>
                   <span className={styles.stepTitle}>Check Your Inbox</span>
                   <span className={styles.stepDesc}>
-                    Open the Cal.com confirmation email containing your direct Google Meet or Zoom link.
+                    Open your Calendly confirmation email containing your direct Google Meet or Zoom link.
                   </span>
                 </div>
               </div>
@@ -82,9 +82,9 @@ export function ThankYouClient() {
               <div className={styles.stepItem}>
                 <span className={styles.stepNum}>2</span>
                 <div className={styles.stepText}>
-                  <span className={styles.stepTitle}>Have Your Teardown Video Ready</span>
+                  <span className={styles.stepTitle}>Prepare Your Priority Bottlenecks</span>
                   <span className={styles.stepDesc}>
-                    We will walk directly through the 2–3 conversion leaks flagged in your personalized video review.
+                    Bring your core questions on Brand Direction, 6-stage Margin Recovery, or Consumer Scope. Mutual NDA execution is available prior to sharing internal figures.
                   </span>
                 </div>
               </div>

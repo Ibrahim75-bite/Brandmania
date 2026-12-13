@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin, resolveSiteUrl } from '@/infrastructure/config/site-origin';
 
 export interface CustomMetadataOptions {
   title?: string;
@@ -11,9 +12,9 @@ export interface CustomMetadataOptions {
 }
 
 export function constructMetadata(options: CustomMetadataOptions = {}): Metadata {
-  const siteUrl = seoConfig.siteUrl;
+  const siteUrl = resolveSiteOrigin();
   const path = options.canonicalPath || '';
-  const canonicalUrl = `${siteUrl}${path}`;
+  const canonicalUrl = resolveSiteUrl(path);
 
   const languageAlternates: Record<string, string> = {
     'x-default': canonicalUrl,
@@ -41,7 +42,10 @@ export function constructMetadata(options: CustomMetadataOptions = {}): Metadata
       };
 
   const description = options.description || defaultDescriptionText;
-  const ogImageUrl = options.ogImage || seoConfig.coverImagePath;
+  const rawOgImage = options.ogImage || seoConfig.coverImagePath;
+  const ogImageUrl = /^https?:\/\//i.test(rawOgImage)
+    ? rawOgImage
+    : resolveSiteUrl(rawOgImage);
 
   const otherMeta: Record<string, string> = {};
   if (seoConfig.geo) {

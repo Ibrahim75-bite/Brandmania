@@ -202,9 +202,9 @@ export function QualificationForm() {
       case 'BRAND_PERCEPTION':
         return ['BRAND_DIRECTION', 'PERFORMANCE_CONTENT'];
       case 'CONSUMER_ATTACHMENT':
-        return ['NEUROMARKETING', 'BRAND_DIRECTION'];
+        return ['CONSUMER_SCOPE', 'BRAND_DIRECTION'];
       default:
-        return ['MARGIN_RECOVERY', 'BRAND_DIRECTION', 'NEUROMARKETING'];
+        return ['MARGIN_RECOVERY', 'BRAND_DIRECTION', 'CONSUMER_SCOPE'];
     }
   };
 
@@ -420,7 +420,6 @@ export function QualificationForm() {
   return (
     <>
       <div className={styles.formArchitectural}>
-        {}
         <div className={styles.goalGradientContainer} aria-hidden="true">
           <div className={styles.goalGradientHeader}>
             <span className="tabular-nums">STEP 0{visualStep} OF 03 &bull; {completionPercent}% COMPLETE</span>
@@ -434,7 +433,6 @@ export function QualificationForm() {
           </div>
         </div>
 
-        {}
         <div className={styles.stepIndicator} role="navigation" aria-label="Consultation form steps">
           <div className={`${styles.stepPill} ${visualStep === 1 ? styles.activeStepPill : ''}`}>
             <span className={`${styles.stepNumber} tabular-nums`}>01</span>
@@ -457,7 +455,6 @@ export function QualificationForm() {
         )}
 
         <form onSubmit={handleSubmit} noValidate>
-          {}
           <div
             style={{
               position: 'absolute',
@@ -484,10 +481,8 @@ export function QualificationForm() {
             />
           </div>
 
-          {}
           {visualStep === 1 && (
             <div className={styles.stepContainer}>
-              {}
               <div className={styles.fieldGroup}>
                 <label className={styles.fieldLabel}>Select Preferred Engagement Track</label>
                 <div className={styles.trackSelector} role="radiogroup" aria-label="Engagement Track">
@@ -593,7 +588,6 @@ export function QualificationForm() {
             </div>
           )}
 
-          {}
           {visualStep === 2 && (
             <div className={styles.stepContainer}>
               <div className={styles.fieldGroup}>
@@ -634,7 +628,6 @@ export function QualificationForm() {
             </div>
           )}
 
-          {}
           {visualStep === 3 && (
             <div className={styles.stepContainer}>
               <div className={styles.grid2}>
@@ -689,7 +682,6 @@ export function QualificationForm() {
                 />
               </div>
 
-              {}
               <div style={{ marginTop: '0.25rem' }}>
                 <button
                   type="button"
@@ -738,7 +730,6 @@ export function QualificationForm() {
                 Confidentiality Notice: All submitted details are handled under strict executive confidentiality.
               </div>
 
-              {}
               <label
                 htmlFor="consent-checkbox"
                 className={`${styles.consentWrapper} ${errors.consent ? styles.consentError : ''}`}
@@ -828,7 +819,6 @@ export function QualificationForm() {
         </form>
       </div>
 
-      {}
       <UndoToast
         isVisible={isToastVisible}
         message={toastMessage}

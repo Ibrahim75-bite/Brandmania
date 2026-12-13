@@ -17,7 +17,7 @@ export const BRAND_DIRECTION_FUNNEL: FunnelConfig = {
     subheadline:
       'We help brands establish optimal market perception, executive trust, tone of voice, narrative clarity, and category dominance.',
     primaryCta: 'Explore Brand Direction',
-    secondaryCta: 'View Case Studies',
+    secondaryCta: 'Explore Selected Work',
     supportingText: 'Consult an Expert for Free — Redefine Your Market Authority',
   },
 };

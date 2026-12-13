@@ -112,7 +112,6 @@ export const CapabilitiesSection: React.FC = () => {
   return (
     <section id="capabilities" className={styles.section}>
       <Container size="full">
-        {}
         <div className={styles.headerBlock}>
           <div className={styles.marker}>
             Supporting Capabilities
@@ -122,7 +121,6 @@ export const CapabilitiesSection: React.FC = () => {
           </h2>
         </div>
 
-        {}
         <div className={styles.clustersGrid}>
           {clusters.map((cluster) => (
             <div key={cluster.roman} className={styles.clusterCol}>

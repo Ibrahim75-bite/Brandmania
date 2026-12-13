@@ -127,7 +127,6 @@ export function CookiePreferenceManager() {
           </h3>
         </div>
 
-        {}
         <div
           style={{
             display: 'inline-flex',
@@ -204,7 +203,6 @@ export function CookiePreferenceManager() {
           : 'No explicit choice has been recorded yet. The platform defaults to Essential Only protection until affirmative consent is provided.'}
       </p>
 
-      {}
       <div
         style={{
           display: 'flex',

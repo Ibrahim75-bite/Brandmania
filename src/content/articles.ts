@@ -65,10 +65,10 @@ export const ARTICLES: Article[] = [
       role: 'Managing Principal & Commercial Architect',
     },
     tldrAnswer:
-      'Brand perception directly dictates contribution margin by insulating enterprise pricing from commodity comparison. When an organization establishes verified perceptual authority, customer willingness-to-pay decouples from underlying delivery costs, lowering blended acquisition expenses and sustaining gross margins above 65% without resorting to promotional discounting.',
+      'Brand perception directly dictates contribution margin by insulating enterprise pricing from commodity comparison. When an organization establishes unmistakable perceptual authority, customer willingness-to-pay decouples from underlying delivery costs, lowering blended acquisition friction and protecting healthy gross margins without resorting to promotional discounting.',
     keyTakeaways: [
       'Commodity offerings compete on feature matrices and price; sovereign brands compete on perceived certainty and institutional stature.',
-      'A 10% elevation in perceived authority yields an estimated 30–50% reduction in sales cycle resistance for high-ticket contracts.',
+      'Stronger perceptual authority reduces sales cycle resistance and committee friction for high-ticket engagements.',
       'Discounting to accelerate quarterly cash flow signals margin fragility and permanently damages lifetime customer value (LTV).',
       'Unified visual identity, disciplined typography, and executive rhetoric serve as non-verbal economic moats.',
     ],
@@ -113,7 +113,7 @@ export const ARTICLES: Article[] = [
           dimension: 'Pricing Dynamic',
           legacyAdSpendModel: 'Cost-plus hourly or feature-based quotes with heavy procurement discounting',
           brandmaniaSovereignModel: 'Fixed strategic value pricing anchored to enterprise business return',
-          strategicAdvantage: 'Protects gross contribution margins above 65%',
+          strategicAdvantage: 'Protects gross contribution margins from discount erosion',
         },
         {
           dimension: 'Inbound Inelasticity',
@@ -129,8 +129,8 @@ export const ARTICLES: Article[] = [
         },
         {
           dimension: 'Sales Cycle Velocity',
-          legacyAdSpendModel: '90–180 days with multiple committee approvals and scope renegotiations',
-          brandmaniaSovereignModel: '21–45 days with C-level executive buy-in based on institutional trust',
+          legacyAdSpendModel: 'Prolonged multi-stage procurement loops with repeated scope renegotiations',
+          brandmaniaSovereignModel: 'Streamlined executive alignment anchored by institutional trust',
           strategicAdvantage: 'Accelerates capital velocity and working capital turnover',
         },
       ],
@@ -139,7 +139,7 @@ export const ARTICLES: Article[] = [
       {
         question: 'How quickly does an upgrade in brand perception affect contribution margin?',
         answer:
-          'While complete market re-education takes 6 to 12 months, immediate margin gains typically manifest within 60 to 90 days as newly formulated proposals, fixed-investment tiering, and non-negotiable scopes replace commoditized hourly rate cards.',
+          'While durable market repositioning compounds over time, early margin discipline begins as soon as revised Brand Direction, fixed-investment scopes, and clearer value framing replace commoditized hourly rate cards.',
       },
       {
         question: 'Why does paid media waste accelerate when brand direction is neglected?',
@@ -167,10 +167,10 @@ export const ARTICLES: Article[] = [
       role: 'Managing Principal & Commercial Architect',
     },
     tldrAnswer:
-      'The 6-Stage Margin Recovery Audit is a forensic diagnostic methodology that identifies and repairs hidden capital leakage across Planning, Marketing, Sales, Fulfillment, Customer Service, and Post-Purchase stages. By eliminating systemic waste before scaling media spend, enterprises reliably recapture 12% to 28% of gross operating margin without increasing overhead.',
+      'The 6-Stage Margin Recovery Audit is a forensic diagnostic methodology that identifies and repairs hidden capital leakage across Planning, Marketing, Sales, Fulfillment, Customer Service, and Post-Purchase stages. By eliminating systemic waste before scaling media spend, enterprises protect operating margin without adding unnecessary overhead.',
     keyTakeaways: [
       'Topline revenue expansion frequently obscures severe structural leakage across fulfillment handoffs and support queues.',
-      'Stage 1 (Planning) and Stage 2 (Marketing) leakage consumes up to 35% of allocated growth capital before a prospect ever engages sales.',
+      'Stage 1 (Planning) and Stage 2 (Marketing) leakage can consume a substantial share of allocated growth capital before a prospect ever engages sales.',
       'Post-purchase friction and buyer remorse are the single largest contributors to hidden customer lifetime value dissolution.',
       'Fixing the commercial engine before scaling advertising spend transforms marketing from a capital drain into a predictable profit center.',
     ],
@@ -230,14 +230,14 @@ export const ARTICLES: Article[] = [
         {
           dimension: 'Margin Retention',
           legacyAdSpendModel: 'Net margin compresses as rising CAC and rework costs dilute gross receipts',
-          brandmaniaSovereignModel: 'Recaptures 12% to 28% in gross operating margin across the 6 value stages',
-          strategicAdvantage: 'Direct bottom-line profit injection without additional overhead',
+          brandmaniaSovereignModel: 'Targets and repairs structural operating margin leakage across the 6 value stages',
+          strategicAdvantage: 'Direct bottom-line margin protection without additional overhead',
         },
         {
           dimension: 'Customer LTV',
           legacyAdSpendModel: 'Single transaction focus with high churn and neglected post-purchase loops',
           brandmaniaSovereignModel: 'Engineered post-purchase rituals that drive recurring orders and advocacy',
-          strategicAdvantage: 'Compounds customer lifetime value by 40% to 85%',
+          strategicAdvantage: 'Compounds repeat retention and lifetime customer value',
         },
       ],
     },
@@ -352,7 +352,7 @@ export const ARTICLES: Article[] = [
       {
         question: 'How do you measure improvements in Consumer Scope objectively?',
         answer:
-          'We track conversion velocity, average contract value (ACV), proposal close rates at full price, repeat transaction frequency, and Net Promoter / prestige perception metrics across target cohorts.',
+          'We track conversion velocity, average contract value (ACV), proposal close rates at full price, repeat transaction frequency, and buyer perception indicators across target cohorts.',
       },
       {
         question: 'Does Consumer Scope apply to B2B enterprise software and professional services?',

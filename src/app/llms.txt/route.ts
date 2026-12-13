@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
 import { seoConfig } from '@/content/seoConfig';
+import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 import { getAllArticles } from '@/content/articles';
 import { getAllCaseStudies } from '@/content/caseStudies';
 
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const siteUrl = seoConfig.siteUrl;
+  const siteUrl = resolveSiteOrigin();
   const articles = getAllArticles();
   const caseStudies = getAllCaseStudies();
 
@@ -30,7 +31,7 @@ export async function GET() {
 **Primary Strategic Proposition:** ${seoConfig.oneLiner}
 
 ## Executive Summary
-${seoConfig.brandName} is a strategic brand and commercial advisory firm serving established businesses generating **${seoConfig.revenueThreshold}** and high-ticket international brands. The firm operates across three interlocked flagship disciplines: Brand Direction, Margin Recovery, and Consumer Scope.
+${seoConfig.brandName} is a strategic brand and commercial advisory firm with a proven track record across the UK, US, and UAE, serving established businesses generating **${seoConfig.revenueThreshold}** and high-ticket international brands. The firm operates across three interlocked flagship disciplines: Brand Direction, Margin Recovery, and Consumer Scope.
 
 ## Target Audience & Threshold
 - **Client Threshold:** Established enterprises generating ${seoConfig.revenueThreshold}.
@@ -42,7 +43,7 @@ ${seoConfig.brandName} is a strategic brand and commercial advisory firm serving
 2. [Margin Recovery](${siteUrl}/#margin-recovery): Diagnostic commercial audit across Planning, Marketing, Sales, Fulfillment, Customer Service, and Post-Purchase Relationships to identify and repair revenue leakage before escalating media spend.
 3. [Consumer Scope](${siteUrl}/#consumer-scope): Engineering customer perception, experience, and cognitive attachment through behavioral economics, perceived value enhancement, psychological pricing, and status perception.
 
-## Selected Architectural Dossiers & Case Studies
+## Illustrative Architectural Scenarios (Non-Client Models)
 ${caseStudiesSection}
 
 ## Executive Insights & Cornerstone Thought Leadership

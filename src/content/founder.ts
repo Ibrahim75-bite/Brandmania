@@ -31,7 +31,7 @@ export const FOUNDER: FounderConfig = {
     },
     {
       year: 'Proprietary',
-      milestone: 'Architected proprietary Consumer Scope neuro-marketing and commercial value-chain frameworks',
+      milestone: 'Architected proprietary Consumer Scope behavioral economics and commercial value-chain frameworks',
     },
   ],
   credentials: [

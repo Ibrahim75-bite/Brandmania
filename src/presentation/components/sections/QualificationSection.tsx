@@ -25,7 +25,6 @@ export const QualificationSection: React.FC = () => {
     <section id="qualification" className={styles.section}>
       <Container size="full">
         <div className={styles.grid}>
-          {}
           <div className={styles.leftCol}>
             <div>
               <div className={styles.marker}>
@@ -35,11 +34,29 @@ export const QualificationSection: React.FC = () => {
                 Request a Strategic Consultation
               </h2>
               <p className={styles.subhead}>
-                A selective Strategic Consultation Dossier for established enterprises generating $700,000+ in annual revenue. We review commercial and perceptual context before the meeting.
+                A selective Strategic Consultation Dossier for established enterprises generating $700,000+ in annual revenue across the UK, US, and UAE. We review commercial and perceptual context under mutual NDA before the meeting.
               </p>
+              <Link
+                href="/consultation"
+                className="hit-slop"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  marginTop: '1rem',
+                  fontSize: '12px',
+                  fontFamily: 'var(--font-mono), monospace',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: '#C882FF',
+                  textDecoration: 'none',
+                }}
+              >
+                <span>Or Reserve a Confidential 30-Min NDA Briefing</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
 
-            {}
             <div className={styles.protocolsList}>
               <div className={styles.protocolItem}>
                 <ShieldCheck size={20} weight="duotone" className={styles.protocolIcon} />
@@ -52,7 +69,6 @@ export const QualificationSection: React.FC = () => {
               </div>
             </div>
 
-            {}
             <div className={styles.ndaBox}>
               <LockKey size={20} weight="duotone" color="#FFFFFF" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
@@ -63,7 +79,6 @@ export const QualificationSection: React.FC = () => {
               </div>
             </div>
 
-            {}
             <div id="faq" className={styles.faqContainer}>
               <div className={styles.faqHeading}>
                 VERIFIED DIRECTIVES &bull; FAQ
@@ -100,7 +115,6 @@ export const QualificationSection: React.FC = () => {
             </div>
           </div>
 
-          {}
           <div className={styles.rightCol}>
             <QualificationFormLoader />
           </div>
