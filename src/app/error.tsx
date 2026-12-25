@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import * as Sentry from '@sentry/nextjs';
 import { Container } from '@/presentation/components/layout/Container';
 import { Alert } from '@/presentation/components/primitives/Alert';
 import { Button } from '@/presentation/components/primitives/Button';
@@ -13,6 +14,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
+    Sentry.captureException(error);
     if (process.env.NODE_ENV !== 'production') console.error('App-level runtime error:', error);
   }, [error]);
 

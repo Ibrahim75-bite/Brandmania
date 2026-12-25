@@ -1,4 +1,14 @@
+import * as Sentry from '@sentry/nextjs';
+
 export async function register(): Promise<void> {
+  if (process.env.NEXT_RUNTIME === 'nodejs') {
+    await import('./sentry.server.config');
+  }
+
+  if (process.env.NEXT_RUNTIME === 'edge') {
+    await import('./sentry.edge.config');
+  }
+
   if (process.env.NEXT_RUNTIME === 'nodejs' && process.env.NEXT_PHASE !== 'phase-production-build') {
     try {
       const { assertProductionSecret } = await import('./infrastructure/config/env');
@@ -13,8 +23,11 @@ export async function register(): Promise<void> {
         container.logger.info('Configured persistence probe completed');
       }
     } catch (error) {
+      Sentry.captureException(error);
       console.error(error instanceof Error ? error.message : 'FATAL: Production configuration validation failed.');
       process.exit(1);
     }
   }
 }
+
+export const onRequestError = Sentry.captureRequestError;

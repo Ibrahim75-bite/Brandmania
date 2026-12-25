@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 
@@ -39,7 +40,8 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
       "img-src 'self' data: blob:",
-      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com",
+      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://o4512660981481472.ingest.us.sentry.io",
+      "worker-src 'self' blob:",
       "frame-src 'self' https://calendly.com https://*.calendly.com",
       "object-src 'none'",
       "frame-ancestors 'none'",
@@ -130,4 +132,10 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  org: 'ibrahim-badreldin',
+  project: 'brandmania',
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+});

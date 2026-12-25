@@ -44,7 +44,9 @@ describe('security header contract', () => {
       "'self'",
       'https://www.google-analytics.com',
       'https://region1.google-analytics.com',
+      'https://o4512660981481472.ingest.us.sentry.io',
     ]);
+    expect(directives['worker-src']).toEqual(["'self'", 'blob:']);
     expect(directives['frame-src']).toEqual([
       "'self'",
       'https://calendly.com',
