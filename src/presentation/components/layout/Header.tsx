@@ -11,8 +11,13 @@ import { MAIN_NAV_LINKS } from '@/content/navigation';
 import { BRAND } from '@/content/brand';
 import headerStyles from './Header.module.css';
 
+const EmptyDynamic = () => null;
+
 const CommandMenu = dynamic(
-  () => import('../navigation/CommandMenu').then((mod) => mod.CommandMenu),
+  () =>
+    import('../navigation/CommandMenu')
+      .then((mod) => mod.CommandMenu)
+      .catch(() => EmptyDynamic),
   {
     loading: () => null,
     ssr: false,
@@ -20,7 +25,10 @@ const CommandMenu = dynamic(
 );
 
 const SwipeableSheet = dynamic(
-  () => import('../primitives/SwipeableSheet').then((mod) => mod.SwipeableSheet),
+  () =>
+    import('../primitives/SwipeableSheet')
+      .then((mod) => mod.SwipeableSheet)
+      .catch(() => EmptyDynamic),
   {
     loading: () => null,
     ssr: false,
