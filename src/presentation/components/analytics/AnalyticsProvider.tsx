@@ -51,11 +51,18 @@ export function AnalyticsProvider({
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
+              var endpoint = window.location.origin + '/_analytics';
               gtag('js', new Date());
+              gtag('set', {
+                server_container_url: endpoint,
+                transport_url: endpoint,
+                first_party_collection: true
+              });
               gtag('config', '${gaId}', {
                 page_path: window.location.pathname,
                 anonymize_ip: true,
-                transport_url: window.location.origin + '/_analytics',
+                server_container_url: endpoint,
+                transport_url: endpoint,
                 first_party_collection: true
               });
             `}
