@@ -299,10 +299,10 @@ export const LEGAL_CONTENT = {
         privacyControls: 'Built-in privacy by architecture; 100% compliant with German Regional Court font rulings.',
       },
       {
-        name: 'Google Analytics 4 (googletagmanager.com/gtag/js)',
+        name: 'Google Tag Manager & Google Analytics 4 (first-party /_analytics proxy)',
         category: 'Consent-Gated Analytics',
         provider: 'Google LLC (Consent-Gated)',
-        source: 'Optional external script injected dynamically only upon explicit user consent',
+        source: 'Optional first-party proxied container (/_analytics/gtm.js) injected dynamically only upon explicit user consent',
         dataHandling: 'Collects aggregate, de-identified telemetry with IP anonymization (anonymize_ip: true), zero cross-site advertising signals, and zero ad personalization.',
         privacyControls: 'Strictly opt-in. Unmounted from DOM and blocked completely if consent is DENIED or PENDING.',
       },

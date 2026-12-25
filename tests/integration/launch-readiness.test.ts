@@ -165,7 +165,8 @@ describe('Launch-Readiness 20-Point Verification Suite', () => {
       expect(fs.readFileSync(consentPath, 'utf-8')).toContain('brandmania_cookie_consent');
 
       const providerContent = fs.readFileSync(providerPath, 'utf-8');
-      expect(providerContent).toContain('NEXT_PUBLIC_GA_MEASUREMENT_ID');
+      expect(providerContent).toContain('NEXT_PUBLIC_GTM_ID');
+      expect(providerContent).not.toContain('NEXT_PUBLIC_GA_MEASUREMENT_ID');
       expect(providerContent).toContain('brandmania_consent_changed');
     });
 

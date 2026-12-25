@@ -18,7 +18,7 @@ export function AnalyticsProvider({
   children: React.ReactNode;
   nonce?: string;
 }) {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
   const [hasConsent, setHasConsent] = useState(false);
   const [scriptReady, setScriptReady] = useState(false);
   const initializedRef = useRef(false);
@@ -48,7 +48,7 @@ export function AnalyticsProvider({
   }, []);
 
   useEffect(() => {
-    if (!hasConsent || !gaId) {
+    if (!hasConsent || !gtmId) {
       return;
     }
 
@@ -61,23 +61,24 @@ export function AnalyticsProvider({
         dataLayer.push(arguments);
       };
       window.gtag = gtag;
-      gtag('set', { transport_url: endpoint });
-      gtag('js', new Date());
-      gtag('config', gaId, {
-        page_path: window.location.pathname,
-        anonymize_ip: true,
+      gtag('set', {
         transport_url: endpoint,
+        anonymize_ip: true,
+      });
+      dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js',
       });
     }
 
     setScriptReady(true);
-  }, [hasConsent, gaId]);
+  }, [hasConsent, gtmId]);
 
   return (
     <>
-      {hasConsent && gaId && scriptReady && (
+      {hasConsent && gtmId && scriptReady && (
         <Script
-          src={`/_analytics/gtag/js?id=${gaId}`}
+          src={`/_analytics/gtm.js?id=${gtmId}`}
           strategy="afterInteractive"
           nonce={nonce}
         />

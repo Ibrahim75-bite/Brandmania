@@ -73,6 +73,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: '/_analytics/gtm.js',
+        destination: 'https://www.googletagmanager.com/gtm.js',
+      },
+      {
         source: '/_analytics/gtag/js',
         destination: 'https://www.googletagmanager.com/gtag/js',
       },

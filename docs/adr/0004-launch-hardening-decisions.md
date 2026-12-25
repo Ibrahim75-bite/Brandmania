@@ -16,7 +16,7 @@ The production-launch audit identified tracked private artifacts, a placeholder 
 | D2 | Single Node.js Docker standalone server behind Caddy | In-memory queue, rate limiting, and idempotency require a single application instance. | Default |
 | D3 | Resend HTTP adapter using fetch | Avoid a provider SDK and enforce email suppression at dispatch. | Default |
 | D4 | Production origin is https://brandmania.co; www.brandmania.co redirects to the apex | Owner supplied the production domain for metadata, allowed hosts, runtime origins, and deployment. | Decided |
-| D5 | Analytics requires an owner-supplied measurement ID | Owner supplied GA4 measurement ID `G-2FB0GENJEG` (consent-gated via `AnalyticsProvider`); configured in Vercel production. | Decided |
+| D5 | Analytics requires an owner-supplied container/measurement ID | Owner supplied GTM container `GTM-TH7GCXRD` (hosting GA4 `G-2FB0GENJEG`, consent-gated via `AnalyticsProvider` and routed first-party via `/_analytics`); configured in Vercel production via `NEXT_PUBLIC_GTM_ID`. | Decided |
 | D6 | Consultation dossiers default to unnamed composites | Client claims require written attestation and consent under ADR-0003. | Default; awaiting H4 |
 | D7 | Legal identity requires owner-supplied registered name, address, jurisdiction, and contact | Engineering cannot attest legal facts. | Awaiting H4; launch blocker |
 | D8 | Sentry and external uptime monitoring | Sentry project `ibrahim-badreldin/brandmania` (`@sentry/nextjs`) wired with errors, tracing, logs, replay, source maps, and two active Sentry Uptime Monitors (`11390013` on `/api/ready` and `11390021` on `/`, 5-minute interval, 10s timeout, alert after 3 consecutive failures). | Decided |
