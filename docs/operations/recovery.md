@@ -1,8 +1,8 @@
 # Disaster Recovery, Backup & Restore Drill Procedures
 
-## 1. Automated Weekly Encrypted Backups
+## 1. Automated Weekly Encrypted Backups & Restore Verification
 - **Schedule:** Every Sunday at `03:00 UTC` via `.github/workflows/backup.yml` (plus on-demand `workflow_dispatch`).
-- **Mechanism:** `pg_dump "$BACKUP_DATABASE_URL" --format=custom --no-owner | gzip -9` encrypted symmetrically with `gpg --cipher-algo AES256` using `BACKUP_PASSPHRASE` and uploaded as an encrypted GitHub Actions artifact retained for 30 days.
+- **Mechanism:** Uses `postgresql-client-17` (matching Supabase PostgreSQL 17.12) to run `pg_dump "$BACKUP_DATABASE_URL" --schema=public --format=custom --no-owner --no-privileges | gzip -9`, encrypts symmetrically with `gpg --cipher-algo AES256` using `BACKUP_PASSPHRASE`, runs an automated restore drill into an isolated `postgres:17` service container verifying 6/6 table row-count parity and RLS enforcement, and uploads the encrypted `.dump.gz.gpg` artifact (retained 30 days).
 - **Required GitHub Repository Secrets:**
   - `BACKUP_DATABASE_URL` — Supabase Session Pooler connection string (`postgresql://postgres.<ref>:<password>@aws-0-us-west-1.pooler.supabase.com:5432/postgres`).
   - `BACKUP_PASSPHRASE` — High-entropy passphrase stored in the owner's password manager outside GitHub.

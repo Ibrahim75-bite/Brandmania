@@ -60,7 +60,6 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   experimental: {
     viewTransition: true,
-    optimizeCss: true,
     scrollRestoration: true,
     optimizePackageImports: ['@phosphor-icons/react', 'motion', 'zod', 'lenis'],
   },

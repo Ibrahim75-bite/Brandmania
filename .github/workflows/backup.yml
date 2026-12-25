@@ -10,13 +10,38 @@ permissions:
 
 jobs:
   backup:
-    name: Dump and Encrypt PostgreSQL Backup
+    name: Dump, Encrypt & Verify Restore (PostgreSQL 17)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: restore_verify_local
+          POSTGRES_DB: restore_verify
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Dump and Encrypt Database
+      - name: Install PostgreSQL 17 Client & GnuPG
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y curl ca-certificates gnupg postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+          pg_dump --version
+
+      - name: Dump and Encrypt Public Schema
         shell: bash
         env:
           BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
@@ -27,15 +52,68 @@ jobs:
             echo "Missing BACKUP_DATABASE_URL or BACKUP_PASSPHRASE secret."
             exit 1
           fi
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client gnupg
           mkdir -p backups
           RAW="backups/brandmania-$(date -u +%F).dump.gz"
           OUT="${RAW}.gpg"
-          pg_dump "$BACKUP_DATABASE_URL" --format=custom --no-owner | gzip -9 > "$RAW"
+          pg_dump "$BACKUP_DATABASE_URL" --schema=public --format=custom --no-owner --no-privileges | gzip -9 > "$RAW"
           printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase-fd 0 -o "$OUT" "$RAW"
           rm -f "$RAW"
           ls -lh "$OUT"
+          echo "BACKUP_FILE=$OUT" >> "$GITHUB_ENV"
+
+      - name: Verify Decryption & Automated Restore Drill
+        shell: bash
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          RESTORE_DATABASE_URL: postgresql://postgres:restore_verify_local@127.0.0.1:5432/restore_verify
+        run: |
+          set -euo pipefail
+          TMP_DUMP="/tmp/brandmania-restore-check.dump"
+          trap 'rm -f "$TMP_DUMP" /tmp/prod_counts.txt /tmp/restored_counts.txt /tmp/restored_rls.txt' EXIT
+
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --decrypt --passphrase-fd 0 "$BACKUP_FILE" | gunzip > "$TMP_DUMP"
+
+          psql "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END \$\$;"
+          pg_restore --dbname="$RESTORE_DATABASE_URL" --clean --if-exists --no-owner --no-privileges --exit-on-error "$TMP_DUMP"
+
+          PARITY_SQL="
+            SELECT 'audit_logs' AS tbl, COUNT(*) AS rows FROM public.audit_logs
+            UNION ALL SELECT 'booking_events', COUNT(*) FROM public.booking_events
+            UNION ALL SELECT 'dead_letter_jobs', COUNT(*) FROM public.dead_letter_jobs
+            UNION ALL SELECT 'email_suppressions', COUNT(*) FROM public.email_suppressions
+            UNION ALL SELECT 'idempotency_records', COUNT(*) FROM public.idempotency_records
+            UNION ALL SELECT 'inquiries', COUNT(*) FROM public.inquiries
+            ORDER BY tbl;
+          "
+
+          psql "$BACKUP_DATABASE_URL" -AtF '|' -c "$PARITY_SQL" > /tmp/prod_counts.txt
+          psql "$RESTORE_DATABASE_URL" -AtF '|' -c "$PARITY_SQL" > /tmp/restored_counts.txt
+
+          echo "=== Production Row Counts ==="
+          cat /tmp/prod_counts.txt
+          echo "=== Restored Row Counts ==="
+          cat /tmp/restored_counts.txt
+          diff -u /tmp/prod_counts.txt /tmp/restored_counts.txt
+
+          RLS_SQL="
+            SELECT relname, relrowsecurity
+            FROM pg_class
+            JOIN pg_namespace ON pg_namespace.oid = pg_class.relnamespace
+            WHERE nspname = 'public'
+              AND relname IN ('audit_logs','booking_events','dead_letter_jobs','email_suppressions','idempotency_records','inquiries')
+            ORDER BY relname;
+          "
+          psql "$RESTORE_DATABASE_URL" -AtF '|' -c "$RLS_SQL" > /tmp/restored_rls.txt
+          echo "=== Restored RLS Status ==="
+          cat /tmp/restored_rls.txt
+
+          ENABLED_COUNT=$(grep -c '|t$' /tmp/restored_rls.txt || true)
+          if [ "$ENABLED_COUNT" -ne 6 ]; then
+            echo "Expected 6 RLS-enabled public tables after restore, got $ENABLED_COUNT"
+            exit 1
+          fi
+          echo "Restore drill verified: 6/6 tables restored with exact row-count parity and RLS enabled."
 
       - name: Upload Encrypted Backup Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
