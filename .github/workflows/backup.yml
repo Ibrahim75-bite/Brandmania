@@ -48,15 +48,17 @@ jobs:
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
           set -euo pipefail
-          if [ -z "${BACKUP_DATABASE_URL:-}" ] || [ -z "${BACKUP_PASSPHRASE:-}" ]; then
+          CLEAN_DB_URL="$(printf '%s' "${BACKUP_DATABASE_URL:-}" | tr -d '\r\n' | sed -e 's/^[[:space:]"]*//' -e 's/[[:space:]"]*$//')"
+          CLEAN_PASSPHRASE="$(printf '%s' "${BACKUP_PASSPHRASE:-}" | tr -d '\r\n')"
+          if [ -z "$CLEAN_DB_URL" ] || [ -z "$CLEAN_PASSPHRASE" ]; then
             echo "Missing BACKUP_DATABASE_URL or BACKUP_PASSPHRASE secret."
             exit 1
           fi
           mkdir -p backups
           RAW="backups/brandmania-$(date -u +%F).dump.gz"
           OUT="${RAW}.gpg"
-          pg_dump "$BACKUP_DATABASE_URL" --schema=public --format=custom --no-owner --no-privileges | gzip -9 > "$RAW"
-          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase-fd 0 -o "$OUT" "$RAW"
+          pg_dump "$CLEAN_DB_URL" --schema=public --format=custom --no-owner --no-privileges | gzip -9 > "$RAW"
+          printf '%s' "$CLEAN_PASSPHRASE" | gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase-fd 0 -o "$OUT" "$RAW"
           rm -f "$RAW"
           ls -lh "$OUT"
           echo "BACKUP_FILE=$OUT" >> "$GITHUB_ENV"
@@ -69,10 +71,12 @@ jobs:
           RESTORE_DATABASE_URL: postgresql://postgres:restore_verify_local@127.0.0.1:5432/restore_verify
         run: |
           set -euo pipefail
+          CLEAN_DB_URL="$(printf '%s' "${BACKUP_DATABASE_URL:-}" | tr -d '\r\n' | sed -e 's/^[[:space:]"]*//' -e 's/[[:space:]"]*$//')"
+          CLEAN_PASSPHRASE="$(printf '%s' "${BACKUP_PASSPHRASE:-}" | tr -d '\r\n')"
           TMP_DUMP="/tmp/brandmania-restore-check.dump"
           trap 'rm -f "$TMP_DUMP" /tmp/prod_counts.txt /tmp/restored_counts.txt /tmp/restored_rls.txt' EXIT
 
-          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --decrypt --passphrase-fd 0 "$BACKUP_FILE" | gunzip > "$TMP_DUMP"
+          printf '%s' "$CLEAN_PASSPHRASE" | gpg --batch --yes --decrypt --passphrase-fd 0 "$BACKUP_FILE" | gunzip > "$TMP_DUMP"
 
           psql "$RESTORE_DATABASE_URL" -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'service_role') THEN CREATE ROLE service_role NOLOGIN; END IF; END \$\$;"
           pg_restore --dbname="$RESTORE_DATABASE_URL" --clean --if-exists --no-owner --no-privileges --exit-on-error "$TMP_DUMP"
@@ -87,7 +91,7 @@ jobs:
             ORDER BY tbl;
           "
 
-          psql "$BACKUP_DATABASE_URL" -AtF '|' -c "$PARITY_SQL" > /tmp/prod_counts.txt
+          psql "$CLEAN_DB_URL" -AtF '|' -c "$PARITY_SQL" > /tmp/prod_counts.txt
           psql "$RESTORE_DATABASE_URL" -AtF '|' -c "$PARITY_SQL" > /tmp/restored_counts.txt
 
           echo "=== Production Row Counts ==="
