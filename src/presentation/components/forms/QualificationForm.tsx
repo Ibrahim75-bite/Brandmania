@@ -471,13 +471,17 @@ export function QualificationForm() {
             }}
             aria-hidden="true"
           >
-            <label htmlFor="company_fax_number">Company Fax Number (Leave Blank)</label>
+            <label htmlFor="bm_hp_field">Leave blank</label>
             <input
-              id="company_fax_number"
-              name="company_fax_number"
+              id="bm_hp_field"
+              name="bm_hp_field"
               type="text"
               tabIndex={-1}
-              autoComplete="off"
+              autoComplete="new-password"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-bwignore="true"
+              data-form-type="other"
               value={companyFaxNumber}
               onChange={(e) => setCompanyFaxNumber(e.target.value)}
             />
@@ -511,7 +515,7 @@ export function QualificationForm() {
                 <Input
                   ref={companyNameRef}
                   id="company-name"
-                  label="Company / Brand Name *"
+                  label="Company / Brand Name"
                   placeholder="e.g. Vance Luxury Group"
                   autoComplete="organization"
                   value={companyName}
@@ -636,7 +640,7 @@ export function QualificationForm() {
                 <Input
                   ref={clientNameRef}
                   id="client-name"
-                  label="Executive Full Name *"
+                  label="Executive Full Name"
                   placeholder="e.g. Alexander Vance"
                   autoComplete="name"
                   value={clientName}
@@ -661,7 +665,7 @@ export function QualificationForm() {
                 <Input
                   ref={emailRef}
                   id="client-email"
-                  label="Direct Corporate Email *"
+                  label="Direct Corporate Email"
                   placeholder="e.g. a.vance@vancegroup.com"
                   type="email"
                   autoComplete="email"

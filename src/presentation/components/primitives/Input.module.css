@@ -48,6 +48,16 @@
   cursor: not-allowed;
 }
 
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-primary, #FAF7FF);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg-surface, #160429) inset;
+  box-shadow: 0 0 0 1000px var(--color-bg-surface, #160429) inset;
+  caret-color: var(--color-text-primary, #FAF7FF);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 .hasError {
   border-color: var(--color-status-error) !important;
 }
