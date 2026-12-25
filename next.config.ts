@@ -26,7 +26,7 @@ const securityHeaders = [
   },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+    value: 'camera=(), microphone=(), geolocation=()',
   },
   {
     key: 'Cross-Origin-Resource-Policy',
@@ -69,6 +69,18 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60,
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/_analytics/gtag/js',
+        destination: 'https://www.googletagmanager.com/gtag/js',
+      },
+      {
+        source: '/_analytics/g/collect',
+        destination: 'https://www.google-analytics.com/g/collect',
+      },
+    ];
   },
   async headers() {
     return [

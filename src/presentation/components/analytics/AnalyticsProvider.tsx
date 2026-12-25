@@ -43,7 +43,7 @@ export function AnalyticsProvider({
       {hasConsent && gaId && (
         <>
           <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            src={`/_analytics/gtag/js?id=${gaId}`}
             strategy="afterInteractive"
             nonce={nonce}
           />
@@ -54,7 +54,9 @@ export function AnalyticsProvider({
               gtag('js', new Date());
               gtag('config', '${gaId}', {
                 page_path: window.location.pathname,
-                anonymize_ip: true
+                anonymize_ip: true,
+                transport_url: window.location.origin + '/_analytics',
+                first_party_collection: true
               });
             `}
           </Script>
