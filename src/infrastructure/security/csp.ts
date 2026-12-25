@@ -32,7 +32,7 @@ export function buildContentSecurityPolicy({
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
     "img-src 'self' data: blob:",
-    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://o4512660981481472.ingest.us.sentry.io",
+    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.google.com https://o4512660981481472.ingest.us.sentry.io",
     "worker-src 'self' blob:",
     "frame-src 'self' https://calendly.com https://*.calendly.com",
     "object-src 'none'",
