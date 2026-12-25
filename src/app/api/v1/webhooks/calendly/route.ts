@@ -5,6 +5,7 @@ import { container } from '@/infrastructure/container';
 import { verifyWebhookSignature } from '@/infrastructure/security/webhook-verifier';
 import { readBoundedBytes, PayloadTooLargeError, payloadTooLargeResponse } from '@/infrastructure/http/request-guards';
 import { extractRequestContext } from '@/infrastructure/http/request-context';
+import { scheduleBackgroundTask } from '@/infrastructure/http/background-tasks';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +39,10 @@ export async function POST(req: NextRequest) {
       invitee_name: payload.name ?? null, scheduled_start: payload.scheduled_event?.start_time ?? null, payload: raw });
     const saved = await container.bookingStore.find(eventId);
     if (!saved) throw new Error('Booking persistence did not return a record');
-    if (saved.notification_status === 'PENDING') await container.jobQueue.enqueue('SEND_BOOKING_NOTIFICATION', { eventId }, `booking_${eventId}`);
+    if (saved.notification_status === 'PENDING') {
+      await container.jobQueue.enqueue('SEND_BOOKING_NOTIFICATION', { eventId }, `booking_${eventId}`);
+      scheduleBackgroundTask(() => container.jobQueue.drain());
+    }
     return NextResponse.json({ success: true, eventId, deduplicated: !inserted });
   } catch {
     container.logger.error('Calendly event persistence or notification enqueue failed', undefined, { eventId });

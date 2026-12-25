@@ -9,6 +9,7 @@ import { hashEmail } from '@/infrastructure/email/suppression-store';
 import { generatePrivacyToken, verifyPrivacyToken } from '@/infrastructure/privacy/privacy-token';
 import { enforceResponseFloor, uniformConfirmationResponse } from '@/infrastructure/security/vibeShield';
 import { readBoundedJson, PayloadTooLargeError, payloadTooLargeResponse } from '@/infrastructure/http/request-guards';
+import { scheduleBackgroundTask } from '@/infrastructure/http/background-tasks';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,7 @@ export async function POST(req: NextRequest) {
     const issuance = crypto.createHash('sha256').update(verificationToken).digest('hex');
     try {
       await container.jobQueue.enqueue('SEND_PRIVACY_VERIFICATION', { email, requestType, token: verificationToken }, `privacy_verify_${hashEmail(email)}_${requestType}_${issuance}`);
+      scheduleBackgroundTask(() => container.jobQueue.drain());
     } catch { container.logger.error('Privacy verification enqueue failed', undefined, { requestId: ctx.requestId }); }
     return confirmation();
   }
@@ -53,6 +55,7 @@ export async function POST(req: NextRequest) {
       recordsPurged += await container.bookingStore.eraseByEmail(email);
     } else if (requestType === 'EXPORT_DATA') {
       await container.jobQueue.enqueue('SEND_DATA_EXPORT', { email }, `privacy_export_${crypto.createHash('sha256').update(token).digest('hex')}`);
+      scheduleBackgroundTask(() => container.jobQueue.drain());
     } else {
       await suppressEmail(email);
     }

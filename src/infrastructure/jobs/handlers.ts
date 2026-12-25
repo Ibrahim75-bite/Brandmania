@@ -11,31 +11,51 @@ export interface NotificationDeps {
   bookings: BookingStore;
   ownerEmail: string;
   appUrl: string;
+  bookingUrl?: string;
   logger: ILogger;
   exportInquiries?: (email: string) => Promise<unknown[]>;
 }
 
 export function registerNotificationHandlers(queue: IJobQueue, deps: NotificationDeps): void {
+  const bookingUrl = deps.bookingUrl || 'https://calendly.com/brandmania-consultation/30min';
+
   for (const name of ['SEND_INQUIRY_NOTIFICATION', 'SEND_INQUIRY_CONFIRMATION']) {
     queue.registerHandler<{ inquiryId: string }>(name, async job => {
-      const signal = AbortSignal.timeout(4500);
+      const signal = AbortSignal.timeout(10000);
       const inquiry = await deps.repository.findById(job.data.inquiryId);
       if (!inquiry) return;
       const owner = name === 'SEND_INQUIRY_NOTIFICATION';
+      const responseHours = inquiry.companyTier.isHighTicket() ? 12 : 24;
       const bodyText = owner ? [
         'A new Strategic Qualification Inquiry has been received.', `Reference Dossier ID: ${inquiry.id}`,
         `Executive: ${inquiry.clientName}`, `Company: ${inquiry.companyName}`, `Email: ${inquiry.email.value}`,
         `Revenue tier: ${inquiry.companyTier.value}`, `Advisory budget: ${inquiry.budgetRange.value}`,
         `Disciplines: ${inquiry.services.map(s => s.code).join(', ')}`, `Message:\n${inquiry.message}`, `Received: ${inquiry.createdAt.toISOString()}`,
-      ].join('\n\n') : `Dear ${inquiry.clientName},\n\nYour Strategic Qualification Inquiry has been received. Reference Dossier ID: ${inquiry.id}. Expect a response within ${inquiry.companyTier.isHighTicket() ? 12 : 24} hours.\n\nBRANDMANIA`;
-      const result = await deps.emailSender.send({ to: owner ? deps.ownerEmail : inquiry.email.value, subject: owner ? `New Strategic Qualification Inquiry — ${inquiry.id}` : `We received your inquiry — ${inquiry.id}`, bodyText, category: owner ? 'transactional' : 'commercial', idempotencyKey: `${owner ? 'owner' : 'confirmation'}_${inquiry.id}`, signal });
+      ].join('\n\n') : [
+        `Dear ${inquiry.clientName},`,
+        `Thank you for contacting BRANDMANIA. Your Strategic Qualification Inquiry for ${inquiry.companyName} has been received and logged under our mutual NDA confidentiality protocol.`,
+        `Reference Dossier ID: ${inquiry.id}`,
+        `Expected Executive Response: Within ${responseHours} hours.`,
+        `If you prefer to reserve your private 30-minute executive briefing directly, you may schedule immediately here:\n${bookingUrl}`,
+        'You may also reply directly to this email if you wish to share additional context ahead of our review.',
+        'BRANDMANIA\nStrategic Brand & Commercial Advisory',
+      ].join('\n\n');
+      const result = await deps.emailSender.send({
+        to: owner ? deps.ownerEmail : inquiry.email.value,
+        replyTo: owner ? inquiry.email.value : deps.ownerEmail,
+        subject: owner ? `New Strategic Qualification Inquiry — ${inquiry.id}` : `We received your inquiry — ${inquiry.id}`,
+        bodyText,
+        category: owner ? 'transactional' : 'commercial',
+        idempotencyKey: `${owner ? 'owner' : 'confirmation'}_${inquiry.id}`,
+        signal,
+      });
       if (!result.success) throw new Error('Inquiry email dispatch failed');
-      deps.logger.info('Inquiry email dispatch completed', { inquiryId: inquiry.id, messageId: result.messageId });
+      deps.logger.info('Inquiry email dispatch completed', { inquiryId: inquiry.id, jobName: name, messageId: result.messageId });
     });
   }
 
   queue.registerHandler<{ email: string; requestType: PrivacyRequestType; token: string }>('SEND_PRIVACY_VERIFICATION', async job => {
-    const signal = AbortSignal.timeout(4500);
+    const signal = AbortSignal.timeout(10000);
     const { email, requestType, token } = job.data;
     const url = `${deps.appUrl}/privacy/verify?${new URLSearchParams({ email, type: requestType, token })}`;
     const result = await deps.emailSender.send({ to: email, subject: 'Confirm your BRANDMANIA privacy request',
@@ -45,7 +65,7 @@ export function registerNotificationHandlers(queue: IJobQueue, deps: Notificatio
   });
 
   queue.registerHandler<{ email: string }>('SEND_DATA_EXPORT', async job => {
-    const signal = AbortSignal.timeout(4500);
+    const signal = AbortSignal.timeout(10000);
     if (!deps.exportInquiries) throw new Error('Inquiry export is not configured');
     const [inquiries, bookings] = await Promise.all([deps.exportInquiries(job.data.email), deps.bookings.findByEmail(job.data.email)]);
     const result = await deps.emailSender.send({ to: job.data.email, subject: 'Your BRANDMANIA data export',
@@ -54,7 +74,7 @@ export function registerNotificationHandlers(queue: IJobQueue, deps: Notificatio
   });
 
   queue.registerHandler<{ eventId: string }>('SEND_BOOKING_NOTIFICATION', async job => {
-    const signal = AbortSignal.timeout(4500);
+    const signal = AbortSignal.timeout(10000);
     const booking = await deps.bookings.find(job.data.eventId);
     if (!booking || booking.notification_status !== 'PENDING') return;
     const result = await deps.emailSender.send({ to: deps.ownerEmail,

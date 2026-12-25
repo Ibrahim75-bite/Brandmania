@@ -50,7 +50,11 @@ export class Container {
       env.RATE_LIMIT_WINDOW_MS
     );
     this.cache = new MemoryCacheStore(env.CACHE_DEFAULT_TTL_MS);
-    this.jobQueue = new InMemoryJobQueue();
+    this.jobQueue = new InMemoryJobQueue({
+      onJobError: ({ jobName, jobId, errorMessage, attempt, deadLettered }) => {
+        this.logger.error('Background job attempt failed', undefined, { jobName, jobId, errorMessage, attempt, deadLettered });
+      },
+    });
     this.inquiryRepository = env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
       ? new SupabaseInquiryRepository(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY) : new InMemoryInquiryRepository();
     this.bookingStore = env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
@@ -66,7 +70,9 @@ export class Container {
 
     registerNotificationHandlers(this.jobQueue, { repository: this.inquiryRepository, bookings: this.bookingStore, emailSender: this.emailSender,
       exportInquiries: createInquiryExporter(this.inquiryRepository, env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY),
-      ownerEmail: env.OWNER_NOTIFICATION_EMAIL ?? 'owner@localhost', appUrl: env.APP_URL, logger: this.logger });
+      ownerEmail: env.OWNER_NOTIFICATION_EMAIL ?? 'owner@localhost', appUrl: env.APP_URL,
+      bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || 'https://calendly.com/brandmania-consultation/30min',
+      logger: this.logger });
 
     this.submitInquiryUseCase = new SubmitInquiryUseCase(
       this.inquiryRepository,

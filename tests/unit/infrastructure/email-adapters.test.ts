@@ -23,13 +23,14 @@ describe('real email dispatch', () => {
   it('posts with stable provider idempotency, escaped HTML and one-click headers', async () => {
     const fetch = vi.fn(async () => Response.json({ id: 're_123' }));
     vi.stubGlobal('fetch', fetch);
-    expect(await adapter().send(message)).toEqual({ success: true, messageId: 're_123' });
+    expect(await adapter().send({ ...message, replyTo: 'contact@brandmania.co' })).toEqual({ success: true, messageId: 're_123' });
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://api.resend.com/emails');
     expect(init.headers).toMatchObject({ Authorization: 'Bearer test-key', 'Idempotency-Key': 'confirmation_inq_1' });
     const body = JSON.parse(String(init.body));
     expect(body.to).toEqual(['person@example.com']);
     expect(body.from).toBe('BRANDMANIA <notifications@brandmania.co>');
+    expect(body.reply_to).toBe('contact@brandmania.co');
     expect(body.headers['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
     expect(body.html).not.toContain('<img');
     expect(init.signal).toBeInstanceOf(AbortSignal);

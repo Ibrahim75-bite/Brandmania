@@ -7,6 +7,7 @@ export interface JobQueueConfig {
   initialDelayMs: number;
   backoffFactor: number;
   jobTimeoutMs: number;
+  onJobError?: (details: { jobName: string; jobId: string; errorMessage: string; attempt: number; deadLettered: boolean }) => void;
 }
 
 export class InMemoryJobQueue implements IJobQueue {
@@ -24,7 +25,8 @@ export class InMemoryJobQueue implements IJobQueue {
       maxAttempts: config.maxAttempts ?? 3,
       initialDelayMs: config.initialDelayMs ?? 150,
       backoffFactor: config.backoffFactor ?? 2,
-      jobTimeoutMs: config.jobTimeoutMs ?? 5000,
+      jobTimeoutMs: config.jobTimeoutMs ?? 12000,
+      onJobError: config.onJobError,
     };
   }
 
@@ -93,15 +95,17 @@ export class InMemoryJobQueue implements IJobQueue {
   private processingPromise: Promise<void> | null = null;
 
   public async drain(): Promise<void> {
-    if (this.processingPromise) {
-      return this.processingPromise;
-    }
-
-    this.processingPromise = this.processQueue();
-    try {
-      await this.processingPromise;
-    } finally {
-      this.processingPromise = null;
+    while (this.processingPromise || this.pendingJobs.length > 0) {
+      if (this.processingPromise) {
+        await this.processingPromise;
+        continue;
+      }
+      this.processingPromise = this.processQueue();
+      try {
+        await this.processingPromise;
+      } finally {
+        this.processingPromise = null;
+      }
     }
   }
 
@@ -126,8 +130,16 @@ export class InMemoryJobQueue implements IJobQueue {
           success = true;
         } catch (err) {
           lastErrorMsg = err instanceof Error ? err.message : String(err);
+          const willDeadLetter = job.attempts >= this.config.maxAttempts;
+          this.config.onJobError?.({
+            jobName: job.name,
+            jobId: job.id,
+            errorMessage: lastErrorMsg,
+            attempt: job.attempts,
+            deadLettered: willDeadLetter,
+          });
 
-          if (job.attempts < this.config.maxAttempts) {
+          if (!willDeadLetter) {
             const delay = this.calculateBackoffDelay(job.attempts - 1);
             await this.sleep(delay);
           }

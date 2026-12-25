@@ -23,8 +23,8 @@ export function createResendEmailAdapter(config: ResendConfig): IEmailSender {
       try {
         response = await fetch('https://api.resend.com/emails', {
           method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.apiKey}`, 'Idempotency-Key': message.idempotencyKey },
-          body: JSON.stringify({ from: `BRANDMANIA <${config.fromAddress}>`, to: [message.to], subject: message.subject, text: prepared.text, html: prepared.html, headers: prepared.headers }),
-          signal: AbortSignal.any([AbortSignal.timeout(Math.min(config.timeoutMs ?? 2500, 2500)), ...(message.signal ? [message.signal] : [])]),
+          body: JSON.stringify({ from: `BRANDMANIA <${config.fromAddress}>`, to: [message.to], ...(message.replyTo ? { reply_to: message.replyTo } : {}), subject: message.subject, text: prepared.text, html: prepared.html, headers: prepared.headers }),
+          signal: AbortSignal.any([AbortSignal.timeout(Math.min(config.timeoutMs ?? 5000, 10000)), ...(message.signal ? [message.signal] : [])]),
         });
       } catch { throw new Error('Resend request failed or timed out'); }
       if (!response.ok) throw new Error(`Resend send failed with status ${response.status}`);

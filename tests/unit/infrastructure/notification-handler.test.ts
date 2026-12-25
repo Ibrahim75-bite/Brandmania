@@ -28,6 +28,10 @@ describe('submission producer to independent email dispatch', () => {
     expect(confirmations[0].idempotencyKey).toBe(confirmations[1].idempotencyKey);
     expect(confirmations[0].idempotencyKey).not.toBe(sent[0].idempotencyKey);
     expect(confirmations[0].bodyText).toContain(output.inquiryId);
+    expect(confirmations[0].bodyText).toContain('Example Enterprise');
+    expect(confirmations[0].bodyText).toContain('https://calendly.com/brandmania-consultation/30min');
+    expect(confirmations[0].replyTo).toBe('owner@brandmania.co');
+    expect(sent.find(m => m.to === 'owner@brandmania.co')?.replyTo).toBe('person@example.com');
     expect(confirmations[0].category).toBe('commercial');
     expect(queue.getDeadLetterJobs()).toHaveLength(0);
   });

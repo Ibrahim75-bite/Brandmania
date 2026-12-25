@@ -1,5 +1,6 @@
 export interface EmailMessage {
   to: string;
+  replyTo?: string;
   subject: string;
   bodyText: string;
   bodyHtml?: string;

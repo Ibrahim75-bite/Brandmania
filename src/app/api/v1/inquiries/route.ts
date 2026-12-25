@@ -6,6 +6,7 @@ import { apiSuccess } from '@/infrastructure/http/api-response';
 import { handleHttpError } from '@/infrastructure/http/error-handler';
 import { withTimeout } from '@/infrastructure/http/timeout';
 import { readBoundedJson, PayloadTooLargeError, payloadTooLargeResponse } from '@/infrastructure/http/request-guards';
+import { scheduleBackgroundTask } from '@/infrastructure/http/background-tasks';
 
 export const dynamic = 'force-dynamic';
 
@@ -92,6 +93,8 @@ export async function POST(req: NextRequest) {
         }
       );
     }
+
+    scheduleBackgroundTask(() => container.jobQueue.drain());
 
     const response = apiSuccess(intakeResult.data, ctx.requestId, 201);
     for (const [key, value] of Object.entries(intakeResult.headers)) {
