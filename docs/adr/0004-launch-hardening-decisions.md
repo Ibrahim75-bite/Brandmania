@@ -19,7 +19,7 @@ The production-launch audit identified tracked private artifacts, a placeholder 
 | D5 | Analytics requires an owner-supplied measurement ID | Owner supplied GA4 measurement ID `G-2FB0GENJEG` (consent-gated via `AnalyticsProvider`); configured in Vercel production. | Decided |
 | D6 | Consultation dossiers default to unnamed composites | Client claims require written attestation and consent under ADR-0003. | Default; awaiting H4 |
 | D7 | Legal identity requires owner-supplied registered name, address, jurisdiction, and contact | Engineering cannot attest legal facts. | Awaiting H4; launch blocker |
-| D8 | Sentry and external uptime monitoring | Sentry project `ibrahim-badreldin/brandmania` (`@sentry/nextjs`) wired with errors, tracing, logs, replay, and source maps; external uptime monitor still awaiting H5. | Partial (Sentry live; uptime awaiting H5) |
+| D8 | Sentry and external uptime monitoring | Sentry project `ibrahim-badreldin/brandmania` (`@sentry/nextjs`) wired with errors, tracing, logs, replay, source maps, and two active Sentry Uptime Monitors (`11390013` on `/api/ready` and `11390021` on `/`, 5-minute interval, 10s timeout, alert after 3 consecutive failures). | Decided |
 | D9 | Turnstile deferred until keys and measured need exist | Retain the existing intake defenses without fabricating integration credentials. | Deferred |
 | D10 | Remove the unused payment webhook | No payment feature exists; reviewed route-handler inventory prevents accidental additions. | Decided and implemented (L2 / Phase 1, Task 1.7) |
 | D11 | Readiness reports subsystem status only | Prevent disclosure without adding a new management credential. | Decided and implemented (L2 / Phase 1, Task 1.6) |
