@@ -6,15 +6,24 @@ export class RestClient {
   }
 
   async request(resource: string, init: RequestInit = {}): Promise<Response> {
-    let response: Response;
-    try {
-      response = await fetch(`${this.url.replace(/\/$/, '')}/rest/v1/${resource}`, {
-        ...init, headers: { ...this.headers, ...init.headers }, signal: init.signal ?? AbortSignal.timeout(10000), cache: 'no-store',
-      });
-    } catch {
-      throw new Error('Supabase request failed');
+    const method = (init.method ?? 'GET').toUpperCase();
+    const retryable = method === 'GET' || method === 'HEAD';
+    const attempts = retryable ? 2 : 1;
+    let response: Response | undefined;
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      try {
+        response = await fetch(`${this.url.replace(/\/$/, '')}/rest/v1/${resource}`, {
+          ...init, headers: { ...this.headers, ...init.headers }, signal: init.signal ?? AbortSignal.timeout(10000), cache: 'no-store',
+        });
+        break;
+      } catch {
+        if (attempt === attempts) {
+          throw new Error('Supabase request failed');
+        }
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      }
     }
-    if (!response.ok) throw new Error(`Supabase request failed with status ${response.status}`);
+    if (!response || !response.ok) throw new Error(`Supabase request failed with status ${response?.status ?? 0}`);
     return response;
   }
 

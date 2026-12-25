@@ -17,10 +17,19 @@ export async function register(): Promise<void> {
       assertAdapterConfiguration();
       if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
         const { container } = await import('./infrastructure/container');
-        await container.inquiryRepository.count();
-        const { replayPendingBookings } = await import('./infrastructure/jobs/handlers');
-        await replayPendingBookings(container.jobQueue, container.bookingStore);
-        container.logger.info('Configured persistence probe completed');
+        try {
+          await container.inquiryRepository.count();
+          const { replayPendingBookings } = await import('./infrastructure/jobs/handlers');
+          await replayPendingBookings(container.jobQueue, container.bookingStore);
+          container.logger.info('Configured persistence probe completed');
+        } catch (probeError) {
+          if (process.env.VERCEL) {
+            Sentry.captureException(probeError);
+            container.logger.warn('Transient persistence probe failure on serverless cold start');
+          } else {
+            throw probeError;
+          }
+        }
       }
     } catch (error) {
       Sentry.captureException(error);
