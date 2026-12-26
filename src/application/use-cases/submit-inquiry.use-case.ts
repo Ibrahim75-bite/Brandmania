@@ -104,45 +104,26 @@ export class SubmitInquiryUseCase {
 
     const { idempotencyKey } = context;
     if (idempotencyKey && this.idempotency) {
-      const cached = this.idempotency.get(idempotencyKey);
-      if (cached) {
-        if (cached.status === 'RESOLVED' && cached.response) {
-          return {
-            status: 'IDEMPOTENT_REPLAY',
-            statusCode: cached.response.statusCode,
-            body: cached.response.body,
-            headers: {
-              'X-Idempotent-Replay': 'true',
-              'X-Request-Id': context.requestId,
-              ...rateLimitHeaders,
-            },
-          };
-        }
-
-        if (cached.status === 'IN_FLIGHT') {
-          return {
-            status: 'CONCURRENT_IN_FLIGHT',
-            statusCode: 409,
-            error: {
-              code: 'CONCURRENT_REQUEST_IN_FLIGHT',
-              message: 'A submission with this idempotency key is currently processing. Please wait.',
-            },
-            headers: {
-              'X-Request-Id': context.requestId,
-              ...rateLimitHeaders,
-            },
-          };
-        }
+      const claim = await this.idempotency.claimAsync(idempotencyKey);
+      if (claim.state === 'RESOLVED') {
+        return {
+          status: 'IDEMPOTENT_REPLAY',
+          statusCode: claim.statusCode,
+          body: claim.body,
+          headers: {
+            'X-Idempotent-Replay': 'true',
+            'X-Request-Id': context.requestId,
+            ...rateLimitHeaders,
+          },
+        };
       }
-
-      const marked = this.idempotency.markInFlight(idempotencyKey);
-      if (!marked) {
+      if (claim.state === 'IN_FLIGHT') {
         return {
           status: 'CONCURRENT_IN_FLIGHT',
           statusCode: 409,
           error: {
             code: 'CONCURRENT_REQUEST_IN_FLIGHT',
-            message: 'A submission with this idempotency key is currently in-flight.',
+            message: 'A submission with this idempotency key is currently processing. Please wait.',
           },
           headers: {
             'X-Request-Id': context.requestId,
@@ -157,7 +138,7 @@ export class SubmitInquiryUseCase {
       validatedInput = submitInquirySchema.parse(payload);
     } catch (err) {
       if (idempotencyKey && this.idempotency) {
-        this.idempotency.release(idempotencyKey);
+        await this.idempotency.releaseAsync(idempotencyKey);
       }
       throw err;
     }
@@ -171,7 +152,7 @@ export class SubmitInquiryUseCase {
         fax: validatedInput.company_fax_number,
       });
       if (idempotencyKey && this.idempotency) {
-        this.idempotency.release(idempotencyKey);
+        await this.idempotency.releaseAsync(idempotencyKey);
       }
       return {
         status: 'SPAM_REJECTED',
@@ -184,12 +165,13 @@ export class SubmitInquiryUseCase {
       };
     }
 
+    let verifiedTokenHash: string | undefined;
     if (context.formInitToken) {
       const verified = await verifyFormToken(context.formInitToken);
       if (!verified.valid) {
-        this.logger.warn('Rejected: invalid form token', { ip: context.clientIp });
+        this.logger.warn('Rejected: invalid or expired form token', { ip: context.clientIp });
         if (idempotencyKey && this.idempotency) {
-          this.idempotency.release(idempotencyKey);
+          await this.idempotency.releaseAsync(idempotencyKey);
         }
         return {
           status: 'SPAM_REJECTED',
@@ -207,7 +189,7 @@ export class SubmitInquiryUseCase {
           elapsedMs: verified.elapsedMs,
         });
         if (idempotencyKey && this.idempotency) {
-          this.idempotency.release(idempotencyKey);
+          await this.idempotency.releaseAsync(idempotencyKey);
         }
         return {
           status: 'TIME_LOCK_VIOLATION',
@@ -219,6 +201,26 @@ export class SubmitInquiryUseCase {
           headers: rateLimitHeaders,
         };
       }
+      if (
+        verified.tokenHash &&
+        this.idempotency &&
+        (await this.idempotency.isTokenConsumedAsync(verified.tokenHash))
+      ) {
+        this.logger.warn('Rejected: replayed form token', { ip: context.clientIp });
+        if (idempotencyKey && this.idempotency) {
+          await this.idempotency.releaseAsync(idempotencyKey);
+        }
+        return {
+          status: 'SPAM_REJECTED',
+          statusCode: 400,
+          error: {
+            code: 'INVALID_FORM_TOKEN',
+            message: 'Your session token has already been used. Please reload the page and submit again.',
+          },
+          headers: rateLimitHeaders,
+        };
+      }
+      verifiedTokenHash = verified.tokenHash;
     }
 
     const sanitizedClientName = sanitizeText(validatedInput.clientName);
@@ -261,8 +263,12 @@ export class SubmitInquiryUseCase {
         },
       };
 
+      if (verifiedTokenHash && this.idempotency) {
+        await this.idempotency.consumeTokenAsync(verifiedTokenHash, 3600);
+      }
+
       if (idempotencyKey && this.idempotency) {
-        this.idempotency.resolve(idempotencyKey, 201, successEnvelope);
+        await this.idempotency.resolveAsync(idempotencyKey, 201, successEnvelope);
       }
 
       return {
@@ -273,7 +279,7 @@ export class SubmitInquiryUseCase {
       };
     } catch (err) {
       if (idempotencyKey && this.idempotency) {
-        this.idempotency.release(idempotencyKey);
+        await this.idempotency.releaseAsync(idempotencyKey);
       }
       throw err;
     }

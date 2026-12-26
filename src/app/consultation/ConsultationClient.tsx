@@ -289,6 +289,8 @@ export function ConsultationClient() {
               src={CALENDLY_URL}
               title="Schedule a 30-minute strategy call"
               className={styles.calendlyFrame}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+              referrerPolicy="strict-origin-when-cross-origin"
               frameBorder={0}
             />
           )}

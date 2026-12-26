@@ -26,7 +26,11 @@ const securityHeaders = [
   },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=()',
+    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  },
+  {
+    key: 'Cross-Origin-Opener-Policy',
+    value: 'same-origin',
   },
   {
     key: 'Cross-Origin-Resource-Policy',
@@ -138,6 +142,7 @@ const nextConfig: NextConfig = {
       {
         source: '/privacy/verify',
         headers: [
+          ...securityHeaders.filter((h) => h.key !== 'Referrer-Policy'),
           { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
           { key: 'Referrer-Policy', value: 'no-referrer' },
           { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },

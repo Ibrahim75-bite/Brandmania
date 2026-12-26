@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
+import { serializeSafeJsonLd } from '@/infrastructure/seo/safe-json-ld';
 import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 import { FAQS, FAQ_CATEGORIES } from '@/content/faqs';
 import { FaqClient } from './FaqClient';
@@ -58,11 +59,11 @@ export default function FaqPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(breadcrumbSchema) }}
       />
       <FaqClient faqs={FAQS} categories={FAQ_CATEGORIES} />
     </>

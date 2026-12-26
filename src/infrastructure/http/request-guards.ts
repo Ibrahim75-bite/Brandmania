@@ -43,3 +43,16 @@ export async function readBoundedJson(request: Request): Promise<unknown> {
 export function payloadTooLargeResponse(requestId: string) {
   return apiError({ code: 'PAYLOAD_TOO_LARGE', message: 'Request body exceeds the 64 KB limit.' }, requestId, 413);
 }
+
+export function isJsonContentType(request: Request): boolean {
+  const header = (request.headers.get('content-type') || '').trim();
+  return /^application\/(?:[a-z0-9.+-]+\+)?json\b/i.test(header);
+}
+
+export function unsupportedMediaTypeResponse(requestId: string) {
+  return apiError(
+    { code: 'UNSUPPORTED_MEDIA_TYPE', message: 'Content-Type must be application/json.' },
+    requestId,
+    415
+  );
+}

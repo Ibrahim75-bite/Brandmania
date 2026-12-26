@@ -7,6 +7,7 @@ import { BrandEye } from '@/presentation/components/primitives/BrandEye';
 import { getAllArticles } from '@/content/articles';
 import { InsightsClient } from './InsightsClient';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
+import { serializeSafeJsonLd } from '@/infrastructure/seo/safe-json-ld';
 import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
 export const metadata: Metadata = constructMetadata({
@@ -61,11 +62,11 @@ export default function InsightsIndexPage() {
     <div style={{ backgroundColor: '#0D0118', minHeight: '100vh', color: '#FAF7FF' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(collectionSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(breadcrumbSchema) }}
       />
 
       <Section

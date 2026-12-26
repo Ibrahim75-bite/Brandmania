@@ -10,6 +10,7 @@ import { Button } from '@/presentation/components/primitives/Button';
 import { BrandEye } from '@/presentation/components/primitives/BrandEye';
 import { getAllCaseStudies, getCaseStudyBySlug } from '@/content/caseStudies';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
+import { serializeSafeJsonLd } from '@/infrastructure/seo/safe-json-ld';
 import { seoConfig } from '@/content/seoConfig';
 import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
@@ -103,11 +104,11 @@ export default async function WorkDossierPage({ params }: WorkSlugProps) {
     <div style={{ backgroundColor: '#0D0118', minHeight: '100vh', color: '#FAF7FF' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(creativeWorkSchema) }}
       />
 
       <Section

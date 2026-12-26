@@ -4,6 +4,7 @@ import {
   type SchemaGraphOptions,
   type JsonLdGraph,
 } from '@/infrastructure/seo/schemaGraph';
+import { serializeSafeJsonLd } from '@/infrastructure/seo/safe-json-ld';
 
 export interface StructuredDataProps extends SchemaGraphOptions {
   customGraph?: JsonLdGraph;
@@ -16,8 +17,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({
   ...options
 }) => {
   const graph = customGraph || generateSchemaGraph(options);
-
-  const jsonLdString = JSON.stringify(graph).replace(/</g, '\\u003c');
+  const jsonLdString = serializeSafeJsonLd(graph);
 
   return (
     <script

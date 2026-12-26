@@ -1,3 +1,4 @@
+import 'server-only';
 import crypto from 'crypto';
 import { env } from '../config/env';
 import { hashEmail } from '../email/suppression-store';

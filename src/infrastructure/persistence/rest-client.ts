@@ -1,3 +1,5 @@
+import 'server-only';
+
 export class RestClient {
   private readonly headers: Record<string, string>;
 

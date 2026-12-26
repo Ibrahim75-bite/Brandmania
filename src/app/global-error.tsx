@@ -13,11 +13,20 @@ export default function GlobalError({
   useEffect(() => {
     Sentry.captureException(error);
   }, [error]);
+
+  const safeMessage =
+    process.env.NODE_ENV === 'production'
+      ? 'A system error interrupted rendering. Please restart the page.'
+      : error.message || 'Fatal system error';
+
   return (
     <html lang="en">
       <body style={{ backgroundColor: '#08090a', color: '#f8fafc', padding: '2rem', fontFamily: 'sans-serif' }}>
         <h2>System Crash Recovery</h2>
-        <p style={{ color: '#ef4444', margin: '1rem 0' }}>{error.message || 'Fatal system error'}</p>
+        <p style={{ color: '#ef4444', margin: '1rem 0' }}>
+          {safeMessage}
+          {error.digest ? ` (Ref: ${error.digest})` : ''}
+        </p>
         <button
           onClick={() => reset()}
           style={{

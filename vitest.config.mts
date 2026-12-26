@@ -21,6 +21,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
       '@tests': path.resolve(import.meta.dirname, './tests'),
+      'server-only': path.resolve(import.meta.dirname, './tests/mocks/server-only.ts'),
     },
   },
 });

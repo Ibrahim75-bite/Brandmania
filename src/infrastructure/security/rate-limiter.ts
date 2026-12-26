@@ -1,4 +1,5 @@
 import { IRateLimiter, RateLimitResult } from '../../application/ports/rate-limiter.port';
+import { RestClient } from '../persistence/rest-client';
 
 interface RateLimitBucket {
   tokens: number;
@@ -105,5 +106,84 @@ export class MemoryRateLimiter implements IRateLimiter {
 
   public clearAll(): void {
     this.buckets.clear();
+  }
+}
+
+interface RpcRateLimitPayload {
+  allowed?: unknown;
+  limit?: unknown;
+  remaining?: unknown;
+  resetTimeMs?: unknown;
+  retryAfterSeconds?: unknown;
+}
+
+export class SupabaseRateLimiter implements IRateLimiter {
+  private readonly rest: RestClient;
+  private readonly fallback: MemoryRateLimiter;
+
+  constructor(
+    url: string,
+    key: string,
+    private readonly defaultMaxRequests = 60,
+    private readonly defaultWindowMs = 60000
+  ) {
+    this.rest = new RestClient(url, key);
+    this.fallback = new MemoryRateLimiter(defaultMaxRequests, defaultWindowMs);
+  }
+
+  public async checkLimit(
+    key: string,
+    maxRequests = this.defaultMaxRequests,
+    windowMs = this.defaultWindowMs
+  ): Promise<RateLimitResult> {
+    const safeKey = key.slice(0, 256);
+    try {
+      const response = await this.rest.request('rpc/check_rate_limit', {
+        method: 'POST',
+        body: JSON.stringify({
+          p_key: safeKey,
+          p_max_requests: maxRequests,
+          p_window_ms: windowMs,
+        }),
+        signal: AbortSignal.timeout(3500),
+      });
+      const data = (await response.json()) as RpcRateLimitPayload;
+      if (
+        data &&
+        typeof data === 'object' &&
+        typeof data.allowed === 'boolean' &&
+        typeof data.limit === 'number' &&
+        typeof data.remaining === 'number' &&
+        typeof data.resetTimeMs === 'number' &&
+        typeof data.retryAfterSeconds === 'number'
+      ) {
+        return {
+          allowed: data.allowed,
+          limit: data.limit,
+          remaining: data.remaining,
+          resetTimeMs: data.resetTimeMs,
+          retryAfterSeconds: data.retryAfterSeconds,
+        };
+      }
+    } catch {
+      return this.fallback.checkLimit(safeKey, maxRequests, windowMs);
+    }
+    return this.fallback.checkLimit(safeKey, maxRequests, windowMs);
+  }
+
+  public async reset(key: string): Promise<void> {
+    await this.fallback.reset(key);
+    try {
+      await this.rest.request(`rate_limit_buckets?key=eq.${encodeURIComponent(key.slice(0, 256))}`, {
+        method: 'DELETE',
+        signal: AbortSignal.timeout(3500),
+      });
+    } catch {
+      return;
+    }
+  }
+
+  public clearAll(): void {
+    this.fallback.clearAll();
   }
 }

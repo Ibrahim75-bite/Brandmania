@@ -1,6 +1,7 @@
+import 'server-only';
 import { env, assertAdapterConfiguration, assertProductionSecret } from './config/env';
 import { StructuredLogger } from './logging/logger';
-import { MemoryRateLimiter } from './security/rate-limiter';
+import { MemoryRateLimiter, SupabaseRateLimiter } from './security/rate-limiter';
 import { MemoryCacheStore } from './cache/memory-cache';
 import { InMemoryJobQueue } from './jobs/memory-job-queue';
 import { InMemoryInquiryRepository } from './persistence/in-memory-inquiry.repository';
@@ -27,7 +28,7 @@ export class Container {
 
   public readonly clock: SystemClock;
   public readonly logger: StructuredLogger;
-  public readonly rateLimiter: MemoryRateLimiter;
+  public readonly rateLimiter: MemoryRateLimiter | SupabaseRateLimiter;
   public readonly cache: MemoryCacheStore;
   public readonly jobQueue: InMemoryJobQueue;
   public readonly inquiryRepository: IInquiryRepository;
@@ -45,10 +46,18 @@ export class Container {
     assertProductionSecret();
     this.clock = new SystemClock();
     this.logger = new StructuredLogger(env.LOG_LEVEL as any, 'brandmania-platform');
-    this.rateLimiter = new MemoryRateLimiter(
-      env.RATE_LIMIT_MAX_REQUESTS,
-      env.RATE_LIMIT_WINDOW_MS
-    );
+    this.rateLimiter =
+      env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
+        ? new SupabaseRateLimiter(
+            env.SUPABASE_URL,
+            env.SUPABASE_SERVICE_ROLE_KEY,
+            env.RATE_LIMIT_MAX_REQUESTS,
+            env.RATE_LIMIT_WINDOW_MS
+          )
+        : new MemoryRateLimiter(
+            env.RATE_LIMIT_MAX_REQUESTS,
+            env.RATE_LIMIT_WINDOW_MS
+          );
     this.cache = new MemoryCacheStore(env.CACHE_DEFAULT_TTL_MS);
     this.jobQueue = new InMemoryJobQueue({
       onJobError: ({ jobName, jobId, errorMessage, attempt, deadLettered }) => {
@@ -66,7 +75,14 @@ export class Container {
       ? createResendEmailAdapter({ apiKey: env.RESEND_API_KEY, fromAddress: env.EMAIL_FROM_ADDRESS, suppression }) : createLogEmailAdapter(suppression);
     this.telemetryMonitor = telemetryMonitor;
     this.mutex = keyedMutex;
-    this.idempotency = idempotencyStore;
+    this.idempotency =
+      env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
+        ? new IdempotencyStore(
+            24 * 60 * 60 * 1000,
+            env.SUPABASE_URL,
+            env.SUPABASE_SERVICE_ROLE_KEY
+          )
+        : idempotencyStore;
 
     registerNotificationHandlers(this.jobQueue, { repository: this.inquiryRepository, bookings: this.bookingStore, emailSender: this.emailSender,
       exportInquiries: createInquiryExporter(this.inquiryRepository, env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY),

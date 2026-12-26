@@ -88,6 +88,7 @@ jobs:
             UNION ALL SELECT 'email_suppressions', COUNT(*) FROM public.email_suppressions
             UNION ALL SELECT 'idempotency_records', COUNT(*) FROM public.idempotency_records
             UNION ALL SELECT 'inquiries', COUNT(*) FROM public.inquiries
+            UNION ALL SELECT 'rate_limit_buckets', COUNT(*) FROM public.rate_limit_buckets
             ORDER BY tbl;
           "
 
@@ -105,7 +106,7 @@ jobs:
             FROM pg_class
             JOIN pg_namespace ON pg_namespace.oid = pg_class.relnamespace
             WHERE nspname = 'public'
-              AND relname IN ('audit_logs','booking_events','dead_letter_jobs','email_suppressions','idempotency_records','inquiries')
+              AND relname IN ('audit_logs','booking_events','dead_letter_jobs','email_suppressions','idempotency_records','inquiries','rate_limit_buckets')
             ORDER BY relname;
           "
           psql "$RESTORE_DATABASE_URL" -AtF '|' -c "$RLS_SQL" > /tmp/restored_rls.txt
@@ -113,11 +114,11 @@ jobs:
           cat /tmp/restored_rls.txt
 
           ENABLED_COUNT=$(grep -c '|t$' /tmp/restored_rls.txt || true)
-          if [ "$ENABLED_COUNT" -ne 6 ]; then
-            echo "Expected 6 RLS-enabled public tables after restore, got $ENABLED_COUNT"
+          if [ "$ENABLED_COUNT" -ne 7 ]; then
+            echo "Expected 7 RLS-enabled public tables after restore, got $ENABLED_COUNT"
             exit 1
           fi
-          echo "Restore drill verified: 6/6 tables restored with exact row-count parity and RLS enabled."
+          echo "Restore drill verified: 7/7 tables restored with exact row-count parity and RLS enabled."
 
       - name: Upload Encrypted Backup Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

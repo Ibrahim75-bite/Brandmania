@@ -1,3 +1,4 @@
+import 'server-only';
 import type { IEmailSender } from '../../application/ports/email.port';
 import type { EmailSuppressionPort } from '../../application/ports/email-suppression.port';
 import { buildExecutiveEmail, escapeEmailHtml } from './email-templates';

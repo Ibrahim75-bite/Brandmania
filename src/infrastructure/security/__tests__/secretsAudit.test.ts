@@ -113,4 +113,30 @@ describe('Security & Secrets Audit Test Suite', () => {
       }
     }
   }, 15000);
+
+  it('ensures no "use client" components import server-only infrastructure modules', () => {
+    const forbiddenImports = [
+      'infrastructure/config/env',
+      'infrastructure/container',
+      'infrastructure/persistence/',
+      'infrastructure/email/',
+      'infrastructure/privacy/',
+      'infrastructure/security/form-token',
+      'infrastructure/security/webhook-verifier',
+    ];
+    const violations: { file: string; target: string }[] = [];
+
+    for (const filePath of cachedSrcFiles) {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const isClient = content.includes("'use client'") || content.includes('"use client"');
+      if (!isClient) continue;
+      for (const target of forbiddenImports) {
+        if (content.includes(target)) {
+          violations.push({ file: path.relative(rootDir, filePath), target });
+        }
+      }
+    }
+
+    expect(violations).toHaveLength(0);
+  }, 15000);
 });

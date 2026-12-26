@@ -9,6 +9,7 @@ import { Button } from '@/presentation/components/primitives/Button';
 import { BrandEye } from '@/presentation/components/primitives/BrandEye';
 import { getAllArticles, getArticleBySlug } from '@/content/articles';
 import { constructMetadata } from '@/infrastructure/seo/metadata';
+import { serializeSafeJsonLd } from '@/infrastructure/seo/safe-json-ld';
 import { seoConfig } from '@/content/seoConfig';
 import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 
@@ -122,15 +123,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     <article style={{ backgroundColor: '#0D0118', minHeight: '100vh', color: '#FAF7FF' }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(articleSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(faqSchema) }}
       />
 
       <Section

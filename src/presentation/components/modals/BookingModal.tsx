@@ -109,7 +109,18 @@ export function BookingModal({
 
   if (!isOpen) return null;
 
-  const effectiveBookingUrl = bookingUrl || MODAL_BOOKING_URL;
+  const rawBookingUrl = bookingUrl || MODAL_BOOKING_URL;
+  let effectiveBookingUrl: string | undefined;
+  if (rawBookingUrl) {
+    try {
+      const parsed = new URL(rawBookingUrl);
+      if (parsed.protocol === 'https:') {
+        effectiveBookingUrl = parsed.toString();
+      }
+    } catch {
+      effectiveBookingUrl = undefined;
+    }
+  }
   const hasExternalBooking = Boolean(effectiveBookingUrl);
 
   return (

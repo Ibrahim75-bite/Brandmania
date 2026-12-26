@@ -5,17 +5,33 @@ import { extractRequestContext } from '@/infrastructure/http/request-context';
 import { apiSuccess } from '@/infrastructure/http/api-response';
 import { handleHttpError } from '@/infrastructure/http/error-handler';
 import { withTimeout } from '@/infrastructure/http/timeout';
-import { readBoundedJson, PayloadTooLargeError, payloadTooLargeResponse } from '@/infrastructure/http/request-guards';
+import {
+  readBoundedJson,
+  PayloadTooLargeError,
+  payloadTooLargeResponse,
+  isJsonContentType,
+  unsupportedMediaTypeResponse,
+} from '@/infrastructure/http/request-guards';
 import { scheduleBackgroundTask } from '@/infrastructure/http/background-tasks';
+import { generateFormToken } from '@/infrastructure/security/form-token';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   const ctx = extractRequestContext(req);
+  if (!isJsonContentType(req)) {
+    return unsupportedMediaTypeResponse(ctx.requestId);
+  }
   const idempotencyKey = req.headers.get('Idempotency-Key') || req.headers.get('idempotency-key');
   if (!idempotencyKey) {
     return new Response(
       JSON.stringify({ success: false, error: { code: 'MISSING_IDEMPOTENCY_KEY', message: 'Idempotency-Key header is required.' } }),
+      { status: 400, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+  if (!/^[A-Za-z0-9._:-]{1,128}$/.test(idempotencyKey)) {
+    return new Response(
+      JSON.stringify({ success: false, error: { code: 'INVALID_IDEMPOTENCY_KEY', message: 'Idempotency-Key must be 1 to 128 ASCII identifier characters.' } }),
       { status: 400, headers: { 'Content-Type': 'application/json' } }
     );
   }
@@ -100,6 +116,14 @@ export async function POST(req: NextRequest) {
     for (const [key, value] of Object.entries(intakeResult.headers)) {
       response.headers.set(key, value);
     }
+    const nextFormToken = await generateFormToken();
+    response.cookies.set('bm_form_init', nextFormToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 3600,
+    });
     return response;
   } catch (err) {
     return handleHttpError(err, ctx.requestId);

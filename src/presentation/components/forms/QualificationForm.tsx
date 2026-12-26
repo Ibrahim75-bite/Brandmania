@@ -133,6 +133,10 @@ export function QualificationForm() {
       const saved = sessionStorage.getItem('brandmania_consultation_draft');
       if (saved) {
         const parsed = JSON.parse(saved);
+        if (typeof parsed.savedAt === 'number' && Date.now() - parsed.savedAt > 30 * 60 * 1000) {
+          sessionStorage.removeItem('brandmania_consultation_draft');
+          return;
+        }
         if (parsed.companyName) setCompanyName(parsed.companyName);
         if (parsed.website) setWebsite(parsed.website);
         if (parsed.country) setCountry(parsed.country);
@@ -153,7 +157,7 @@ export function QualificationForm() {
 
     const timer = setTimeout(() => {
       try {
-        const draft = captureSnapshot();
+        const draft = { ...captureSnapshot(), savedAt: Date.now() };
         sessionStorage.setItem('brandmania_consultation_draft', JSON.stringify(draft));
       } catch {}
     }, 400);

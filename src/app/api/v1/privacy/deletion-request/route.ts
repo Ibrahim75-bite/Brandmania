@@ -8,7 +8,13 @@ import { suppressEmail } from '@/infrastructure/email/email-templates';
 import { hashEmail } from '@/infrastructure/email/suppression-store';
 import { generatePrivacyToken, verifyPrivacyToken } from '@/infrastructure/privacy/privacy-token';
 import { enforceResponseFloor, uniformConfirmationResponse } from '@/infrastructure/security/vibeShield';
-import { readBoundedJson, PayloadTooLargeError, payloadTooLargeResponse } from '@/infrastructure/http/request-guards';
+import {
+  readBoundedJson,
+  PayloadTooLargeError,
+  payloadTooLargeResponse,
+  isJsonContentType,
+  unsupportedMediaTypeResponse,
+} from '@/infrastructure/http/request-guards';
 import { scheduleBackgroundTask } from '@/infrastructure/http/background-tasks';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +30,9 @@ const failure = () => NextResponse.json({ success: false, message: 'Your privacy
 
 export async function POST(req: NextRequest) {
   const ctx = extractRequestContext(req);
+  if (!isJsonContentType(req)) {
+    return unsupportedMediaTypeResponse(ctx.requestId);
+  }
   await enforceResponseFloor();
   const limit = await container.rateLimiter.checkLimit(`del_req:${ctx.clientIp}`, 10, 60000);
   if (!limit.allowed) return NextResponse.json(uniformConfirmationResponse('Please wait 60 seconds before submitting another privacy request.'), { headers: { ...headers, 'Retry-After': String(limit.retryAfterSeconds) } });
@@ -45,6 +54,10 @@ export async function POST(req: NextRequest) {
     return confirmation();
   }
   if (!verifyPrivacyToken(email, requestType, token)) return confirmation();
+  const tokenDigest = crypto.createHash('sha256').update(token).digest('hex');
+  if (!(await container.idempotency.consumeTokenAsync(`ptok_${tokenDigest.slice(0, 48)}`, 86400))) {
+    return confirmation();
+  }
   let recordsPurged = 0;
   try {
     if (requestType === 'DELETE_ALL_DATA') {

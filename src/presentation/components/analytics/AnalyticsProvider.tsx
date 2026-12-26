@@ -51,6 +51,9 @@ export function AnalyticsProvider({
     if (!hasConsent || !gtmId) {
       return;
     }
+    if (window.location.pathname.startsWith('/privacy/verify')) {
+      return;
+    }
 
     if (!initializedRef.current) {
       initializedRef.current = true;

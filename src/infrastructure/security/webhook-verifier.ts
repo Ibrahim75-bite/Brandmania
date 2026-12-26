@@ -1,4 +1,5 @@
 
+import 'server-only';
 import crypto from 'crypto';
 
 export interface VerifyWebhookOptions {
