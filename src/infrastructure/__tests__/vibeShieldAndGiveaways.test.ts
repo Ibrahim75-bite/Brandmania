@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
+import { buildContentSecurityPolicy } from '@/infrastructure/security/csp';
 
 const rootDir = path.resolve(__dirname, '../../..');
 const srcDir = path.join(rootDir, 'src');
@@ -126,10 +127,12 @@ describe('PART 1: Anti-Vibecode Website Giveaways (20 Standards)', () => {
   });
 
   describe('Group B: Structured Data, llms.txt, robots.txt, Favicon, Sitemap (#8, #12-#15)', () => {
-    it('#8: layout.tsx injects <StructuredData /> with JSON-LD @graph', () => {
+    it('#8: layout.tsx injects <StructuredData /> with JSON-LD @graph without dynamic header reads', () => {
       const layoutContent = readFile('src/app/layout.tsx');
       expect(layoutContent).toContain('StructuredData');
-      expect(layoutContent).toContain('<StructuredData nonce={nonce} />');
+      expect(layoutContent).toContain('<StructuredData />');
+      expect(layoutContent).not.toContain("from 'next/headers'");
+      expect(layoutContent).not.toContain('nonce');
     });
 
     it('#12: /llms.txt route exists and returns machine-readable content', () => {
@@ -219,8 +222,9 @@ describe('PART 1: Anti-Vibecode Website Giveaways (20 Standards)', () => {
       const content = readFile('next.config.ts');
       expect(content).toContain('optimizePackageImports');
       expect(content).toContain('@phosphor-icons/react');
-      expect(content).toContain('motion');
       expect(content).toContain('zod');
+      expect(content).toContain('lenis');
+      expect(content).not.toContain("'motion'");
     });
   });
 });
@@ -314,11 +318,16 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
 
     it('#7: next.config.ts CSP does not allow polyfill.io or untrusted CDNs', () => {
       const content = readFile('next.config.ts');
+      expect(content).toContain('buildContentSecurityPolicy');
       expect(content).not.toContain('polyfill.io');
       expect(content).not.toContain('cdn.polyfill.io');
       expect(content).not.toContain('bootcss.com');
       expect(content).not.toContain('staticfile.org');
-      expect(content).toContain("script-src 'self'");
+      const csp = buildContentSecurityPolicy({ isDevelopment: false });
+      expect(csp).toContain("script-src 'self'");
+      expect(csp).not.toContain('polyfill.io');
+      expect(csp).not.toContain('bootcss.com');
+      expect(csp).not.toContain('staticfile.org');
     });
 
     it('#7: No source file references polyfill.io, bootcss.com, or staticfile.org', () => {
@@ -415,9 +424,9 @@ describe('PART 2: Niche Vibe-Coder Security Defenses (20 Standards)', () => {
 
     it('#18: next.config.ts sets X-Frame-Options DENY and CSP frame-ancestors none', () => {
       const content = readFile('next.config.ts');
-      expect(content).toContain("X-Frame-Options");
+      expect(content).toContain('X-Frame-Options');
       expect(content).toContain('DENY');
-      expect(content).toContain("frame-ancestors 'none'");
+      expect(buildContentSecurityPolicy({ isDevelopment: false })).toContain("frame-ancestors 'none'");
     });
 
 

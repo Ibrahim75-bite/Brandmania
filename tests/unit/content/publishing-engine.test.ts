@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { getAllArticles, getArticleBySlug, getArticlesByCategory, ARTICLES } from '@/content/articles';
 import { getAllCaseStudies, getCaseStudyBySlug, CASE_STUDIES } from '@/content/caseStudies';
@@ -110,7 +112,10 @@ describe('Publishing Engine & Campaign Route Integration Suite', () => {
         expect(study.executiveSummary.length).toBeGreaterThan(50);
         expect(study.challenge.length).toBeGreaterThan(50);
         expect(study.strategicIntervention.length).toBeGreaterThan(50);
-        expect(study.imageSrc.startsWith('/brand/graphics/')).toBe(true);
+        expect(study.imageSrc).toMatch(/^\/(brand|images)\//);
+        expect(
+          fs.existsSync(path.join(process.cwd(), 'public', study.imageSrc.replace(/^\//, '')))
+        ).toBe(true);
 
         expect(study.deliverables.length).toBeGreaterThanOrEqual(3);
         expect(study.executionTable.length).toBeGreaterThanOrEqual(3);

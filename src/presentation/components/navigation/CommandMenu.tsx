@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { usePresence, MOTION_EASE } from '@/presentation/hooks/usePresence';
 import { MagnifyingGlass, ArrowElbowDownLeft, Target, Compass } from '@phosphor-icons/react/dist/ssr';
 
@@ -152,7 +153,13 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
     if (isOpen) {
       setSearch('');
       setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const timer = setTimeout(() => inputRef.current?.focus(), 50);
+      return () => {
+        clearTimeout(timer);
+        document.body.style.overflow = previousOverflow;
+      };
     }
   }, [isOpen]);
 
@@ -181,22 +188,25 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
     [filteredCommands, selectedIndex, onClose]
   );
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Quick-Jump Command Menu"
+      data-testid="command-menu-dialog"
       style={{
         position: 'fixed',
         inset: 0,
+        height: '100dvh',
         zIndex: 10001,
         display: 'flex',
         alignItems: 'flex-start',
         justifyContent: 'center',
         paddingTop: 'clamp(3rem, 12vh, 8rem)',
         paddingInline: '1rem',
+        overscrollBehavior: 'contain',
       }}
     >
       <div
@@ -331,7 +341,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
                       <span style={{ fontSize: '10px', color: 'rgba(255, 255, 255, 0.4)' }}>
                         Jump
                       </span>
-                      <ArrowElbowDownLeft size={13} color="rgba(255, 255, 255, 0.6)" />
+                      <ArrowElbowDownLeft size={16} color="rgba(255, 255, 255, 0.6)" />
                     </div>
                   )}
                 </div>
@@ -359,6 +369,7 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
           <span className="font-mono">BRANDMANIA INDEX PALETTE</span>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

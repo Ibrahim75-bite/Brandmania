@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Container } from '@/presentation/components/layout/Container';
 import { BrandEye } from '@/presentation/components/primitives/BrandEye';
 import { ArchitecturalGlyph } from '@/presentation/components/primitives/ArchitecturalGlyph';
+import { BRAND } from '@/content/brand';
 import type { FaqItem, FaqCategory } from '@/content/faqs';
 import styles from './Faq.module.css';
 
@@ -49,7 +50,7 @@ export function FaqClient({ faqs, categories }: FaqClientProps) {
         <section className={styles.aeoBlock} aria-label="Executive Direct Answer Summary">
           <div className={styles.aeoHeader}>
             <span className={styles.aeoLabel}>AEO Directive Summary &bull; Machine-Readable Facts</span>
-            <span className={styles.aeoRef}>REF: BM-FAQ-2026 // v4.2</span>
+            <span className={styles.aeoRef}>{`REF: BM-FAQ-${BRAND.copyrightYear} // v4.2`}</span>
           </div>
 
           <div className={styles.aeoSummary}>

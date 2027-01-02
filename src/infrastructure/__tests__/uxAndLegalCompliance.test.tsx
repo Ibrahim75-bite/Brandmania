@@ -299,7 +299,7 @@ describe('UX Laws & Legal Compliance Verification Suite', () => {
       expect(biz.operatingEntity).toContain('BRANDMANIA');
       expect(biz.corePractices).toContain('Brand Direction, Margin Recovery & Consumer Scope');
       expect(biz.qualificationScope).toContain('$700,000+');
-      expect(biz.protocolRef).toBe('BM-CORP-2026');
+      expect(biz.protocolRef).toBe('BM-CORP-2027');
 
       const cardPath = path.join(rootDir, 'src/presentation/components/compliance/CorporateEntityCard.tsx');
       expect(fs.existsSync(cardPath)).toBe(true);

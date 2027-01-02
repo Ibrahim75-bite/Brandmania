@@ -49,6 +49,11 @@ export function QualificationForm() {
   const formMountedAt = useRef(Date.now());
   useEffect(() => {
     formMountedAt.current = Date.now();
+    fetch('/api/v1/form-token', {
+      method: 'GET',
+      credentials: 'same-origin',
+      cache: 'no-store',
+    }).catch(() => {});
   }, []);
 
   const [companyFaxNumber, setCompanyFaxNumber] = useState('');

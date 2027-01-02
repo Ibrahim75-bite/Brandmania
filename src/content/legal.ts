@@ -1,3 +1,5 @@
+import { BRAND } from './brand';
+
 export interface LegalSection {
   index: string;
   heading: string;
@@ -51,8 +53,8 @@ export const LEGAL_CONTENT = {
     title: 'Privacy Policy & Global Data Protection Notice',
     subtitle:
       'Dual-compliance governance under EU/UK GDPR and U.S. State Privacy Laws (CCPA/CPRA), covering website visitors, executive qualification inquiries, and B2B advisory clients.',
-    lastUpdated: 'November 2026',
-    protocolRef: 'BM-PRIV-2026 // v4.0 (GDPR & US CCPA)',
+    lastUpdated: `January ${BRAND.copyrightYear}`,
+    protocolRef: `BM-PRIV-${BRAND.copyrightYear} // v4.0 (GDPR & US CCPA)`,
     sections: [
       {
         index: '01',
@@ -136,8 +138,8 @@ export const LEGAL_CONTENT = {
     title: 'Terms of Engagement & Commercial Governance (Terms of Use)',
     subtitle:
       'Governing website access, intellectual property ownership, AI training restrictions, non-binding diagnostic inquiries, and our B2B Master Services Agreement (MSA) framework.',
-    lastUpdated: 'November 2026',
-    protocolRef: 'BM-TERMS-2026 // v4.0 (B2B & SITE)',
+    lastUpdated: `January ${BRAND.copyrightYear}`,
+    protocolRef: `BM-TERMS-${BRAND.copyrightYear} // v4.0 (B2B & SITE)`,
     sections: [
       {
         index: '01',
@@ -223,8 +225,8 @@ export const LEGAL_CONTENT = {
     title: 'Cookie Notice & Browser Storage Disclosure',
     subtitle:
       'Transparent disclosure of first-party browser storage (localStorage & sessionStorage), anti-abuse security headers, and strictly consent-gated analytics.',
-    lastUpdated: 'November 2026',
-    protocolRef: 'BM-COOKIES-2026 // v4.0 (ePrivacy & GDPR)',
+    lastUpdated: `January ${BRAND.copyrightYear}`,
+    protocolRef: `BM-COOKIES-${BRAND.copyrightYear} // v4.0 (ePrivacy & GDPR)`,
     intro:
       'BRANDMANIA uses a minimal, privacy-first storage architecture. We distinguish between (1) Essential Security & Session Storage required for form reliability, anti-spam protection, and remembering your privacy preferences, and (2) Optional Analytics Cookies (Google Analytics 4), which are completely disabled by default and only initialize if you explicitly click "Accept Analytics." We do not use third-party advertising pixels or cross-site tracking cookies.',
     storageTable: [
@@ -448,7 +450,7 @@ export const LEGAL_CONTENT = {
     operatingEntity: 'BRANDMANIA — Strategic Brand & Commercial Advisory',
     corePractices: 'Brand Direction, Margin Recovery & Consumer Scope',
     qualificationScope: 'B2B Commercial Enterprises ($700,000+ Annual Revenue) & High-Ticket International Brands',
-    dpoLiaison: 'Accessible via /contact and /privacy#data-deletion (Protocol Ref: BM-CORP-2026)',
-    protocolRef: 'BM-CORP-2026',
+    dpoLiaison: `Accessible via /contact and /privacy#data-deletion (Protocol Ref: BM-CORP-${BRAND.copyrightYear})`,
+    protocolRef: `BM-CORP-${BRAND.copyrightYear}`,
   } as BusinessDetails,
 };

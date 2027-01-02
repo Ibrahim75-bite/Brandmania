@@ -177,6 +177,20 @@
   --container-max-width: 1480px;
   --container-narrow-width: 860px;
   --container-padding: var(--space-6);
+
+  --gutter-x: clamp(1rem, 4vw, 3rem);
+  --section-py: clamp(3rem, 6vw, 6rem);
+
+  --font-size-display-hero: clamp(2.25rem, 6vw, 4.75rem);
+  --font-size-display-section: clamp(1.75rem, 4vw, 3.25rem);
+  --font-size-display-sub: clamp(1.25rem, 2.5vw, 1.85rem);
+  --font-size-body: clamp(0.95rem, 1.1vw, 1.0625rem);
+  --font-size-mono-min: clamp(11px, 1vw, 12px);
+
+  --breakpoint-mobile-max: 639px;
+  --breakpoint-tablet-min: 640px;
+  --breakpoint-desktop-min: 1024px;
+  --breakpoint-header-nav-min: 1100px;
 }
 
 button:active:not(:disabled),

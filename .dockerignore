@@ -9,3 +9,9 @@ coverage
 tests
 docs
 *.md
+
+Logo
+prompts.chat
+references
+tests/lighthouse
+tests/screenshots

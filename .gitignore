@@ -32,9 +32,12 @@ yarn-error.log*
 next-env.d.ts
 
 # external prompt library and references
+/Logo/
 /prompts.chat
 /references
 /bigspring-light-nextjs
+/tests/lighthouse/
+/tests/screenshots/
 
 # design screenshot captures
 docs/designs/*/screenshots/

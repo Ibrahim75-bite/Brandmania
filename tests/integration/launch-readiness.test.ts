@@ -182,8 +182,11 @@ describe('Launch-Readiness 20-Point Verification Suite', () => {
   });
 
   describe('Group 4: Metadata, Social Preview, Favicon & Alt Text', () => {
-    it('Item #7 & #8: opengraph-image.tsx, icon.tsx, and apple-icon.tsx exist', () => {
-      expect(fs.existsSync(path.join(rootDir, 'src/app/opengraph-image.tsx'))).toBe(true);
+    it('Item #7 & #8: lean static OG image, icon.tsx, and apple-icon.tsx exist', () => {
+      const ogImagePath = path.join(rootDir, 'public/brand/graphics/og-image.png');
+      expect(fs.existsSync(path.join(rootDir, 'src/app/opengraph-image.tsx'))).toBe(false);
+      expect(fs.existsSync(ogImagePath)).toBe(true);
+      expect(fs.statSync(ogImagePath).size).toBeLessThan(100 * 1024);
       expect(fs.existsSync(path.join(rootDir, 'src/app/icon.tsx'))).toBe(true);
       expect(fs.existsSync(path.join(rootDir, 'src/app/apple-icon.tsx'))).toBe(true);
     });

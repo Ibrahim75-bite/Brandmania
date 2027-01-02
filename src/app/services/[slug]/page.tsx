@@ -201,7 +201,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               <p style={{ color: '#C4B8D8', maxWidth: '600px', margin: '0 auto 2rem auto', lineHeight: 1.6 }}>
                 Our partners review inquiries under bilateral non-disclosure for brands meeting our $700,000+ annual revenue qualification floor.
               </p>
-              <Link href="/#qualification" style={{ textDecoration: 'none' }}>
+              <Link href="/#qualification" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
                 <Button variant="primary" size="lg">
                   Request Strategic Consultation &rarr;
                 </Button>

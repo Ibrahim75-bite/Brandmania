@@ -1,77 +1,90 @@
 import React from 'react';
-import Image from 'next/image';
 import { Container } from '@/presentation/components/layout/Container';
-import { BLUR_PLACEHOLDERS } from '@/content/blurPlaceholders';
 import { ArtifactShowcase } from './ArtifactShowcase';
+import {
+  EditorialCoverCard,
+  type EditorialMotifKind,
+} from './EditorialCoverCard';
 import styles from './ArtifactGallery.module.css';
 
 interface Artifact {
   id: string;
   title: string;
   description: string;
-  imageSrc: string;
-  width: number;
-  height: number;
   format: string;
-  blurDataURL?: string;
-  altText: string;
+  classification: string;
+  plateHeadline: string;
+  plateSubline: string;
+  disciplineRef: string;
+  specCode: string;
+  motif: EditorialMotifKind;
 }
 
 const ARTIFACTS: Artifact[] = [
   {
     id: '01',
     title: 'Brand Mission & Ethos Creative',
-    description: 'The campaign assertion that articulates BRANDMANIA’s ethos of craftsmanship, pricing power, and market leadership.',
-    imageSrc: '/brand/graphics/artboard-1-our.jpg',
-    width: 1080,
-    height: 1080,
+    description:
+      'The campaign assertion that articulates BRANDMANIA’s ethos of craftsmanship, pricing power, and market leadership.',
     format: 'Campaign Master Visual',
-    blurDataURL: BLUR_PLACEHOLDERS.artboard1,
-    altText: 'BRANDMANIA Brand Mission & Ethos Creative Master Artboard',
+    classification: 'CAMPAIGN MASTER VISUAL',
+    plateHeadline: 'Craftsmanship, Pricing Power & Category Authority',
+    plateSubline: 'Typographic hierarchy and optical ratio canon',
+    disciplineRef: 'BRAND DIRECTION',
+    specCode: 'SYS · 01',
+    motif: 'typographic-specimen',
   },
   {
     id: '02',
     title: 'Services & Branding Architecture',
-    description: 'A complete view of the Brand Direction system: positioning, frameworks, and visual standards.',
-    imageSrc: '/brand/graphics/artboard-2-services-branding.jpg',
-    width: 1080,
-    height: 1080,
+    description:
+      'A complete view of the Brand Direction system: positioning, frameworks, and visual standards.',
     format: 'Identity Deliverable Artboard',
-    blurDataURL: BLUR_PLACEHOLDERS.artboard2,
-    altText: 'BRANDMANIA Services & Branding Architecture Deliverable Artboard',
+    classification: 'IDENTITY DELIVERABLE ARTBOARD',
+    plateHeadline: 'Integrated Three-Flagship Brand Blueprint',
+    plateSubline: 'Modular 0px hairline grid connecting brand and margin',
+    disciplineRef: 'COMMERCIAL ARCHITECTURE',
+    specCode: 'SYS · 02',
+    motif: 'grid-proportion',
   },
   {
     id: '03',
     title: 'Social & Feed Campaign System',
-    description: 'A high-density campaign system designed to create instant category authority and retention across digital feeds.',
-    imageSrc: '/brand/graphics/artboard-3-services-social.jpg',
-    width: 1080,
-    height: 1080,
+    description:
+      'A high-density campaign system designed to create instant category authority and retention across digital feeds.',
     format: 'Social Media Artboard',
-    blurDataURL: BLUR_PLACEHOLDERS.artboard3,
-    altText: 'BRANDMANIA Social & Feed Campaign System Deliverable Artboard',
+    classification: 'SOCIAL FEED SYSTEM',
+    plateHeadline: 'Multi-Format Editorial Campaign Plates',
+    plateSubline: 'Coherent typographic anchors across 1:1, 4:5, and 16:10 frames',
+    disciplineRef: 'CAMPAIGN SYSTEMS',
+    specCode: 'SYS · 03',
+    motif: 'editorial-layout',
   },
   {
     id: '04',
     title: 'The Brand Eye Cultural Seal',
-    description: 'The Brand Eye as a symbol of focus, symmetry, uncompromising standard, and cultural longevity.',
-    imageSrc: '/brand/graphics/artboard-4-brand-eye.jpg',
-    width: 1080,
-    height: 1080,
+    description:
+      'The Brand Eye as a symbol of focus, symmetry, uncompromising standard, and cultural longevity.',
     format: 'Symbolic Iconography',
-    blurDataURL: BLUR_PLACEHOLDERS.artboard4,
-    altText: 'BRANDMANIA The Brand Eye Cultural Seal Artboard',
+    classification: 'CULTURAL SEAL & MARK',
+    plateHeadline: 'Optical Geometry & Symmetry Construction',
+    plateSubline: 'Concentric clearspace rings and bilateral proportion axis',
+    disciplineRef: 'VISUAL IDENTITY',
+    specCode: 'SYS · 04',
+    motif: 'optical-seal',
   },
   {
     id: '05',
-    title: 'Omni-Channel Agency Banner',
-    description: 'Landscape campaign artwork articulating strategic discipline and market authority across channels.',
-    imageSrc: '/brand/graphics/brandmania-ad-agency-banner.jpg',
-    width: 1920,
-    height: 1080,
-    format: 'Landscape Master Banner',
-    blurDataURL: BLUR_PLACEHOLDERS.agencyBanner,
-    altText: 'BRANDMANIA Omni-Channel Agency Banner Master Deliverable',
+    title: 'Omni-Channel Agency Architecture',
+    description:
+      'Landscape strategic monograph articulating commercial discipline and uncontested positioning across channels.',
+    format: 'Landscape Master Plate',
+    classification: 'OMNI-CHANNEL MASTER PLATE',
+    plateHeadline: 'Perceived Rarity vs. Commercial Discipline',
+    plateSubline: 'Positioning matrix separating category authority from commodity noise',
+    disciplineRef: 'OMNI-CHANNEL AUTHORITY',
+    specCode: 'SYS · 05',
+    motif: 'positioning-matrix',
   },
 ];
 
@@ -81,23 +94,26 @@ const PlateItem: React.FC<{ artifact: Artifact; total: number }> = ({ artifact, 
       id={`artwork-${artifact.id}`}
       className={styles.plateStage}
       aria-label={`${artifact.id} — ${artifact.title}`}
+      data-testid={`artifact-plate-${artifact.id}`}
     >
       <div className={styles.plateFrame}>
-        <div className={styles.imageBox}>
-          <Image
-            src={artifact.imageSrc}
-            alt={artifact.altText}
-            width={artifact.width}
-            height={artifact.height}
-            placeholder="blur"
-            blurDataURL={artifact.blurDataURL}
-            className={styles.plateImage}
-            sizes="(max-width: 1200px) 100vw, 1200px"
+        <div className={styles.coverStageWrap}>
+          <EditorialCoverCard
+            id={artifact.id}
+            total={total}
+            classification={artifact.classification}
+            plateHeadline={artifact.plateHeadline}
+            plateSubline={artifact.plateSubline}
+            disciplineRef={artifact.disciplineRef}
+            specCode={artifact.specCode}
+            motif={artifact.motif}
           />
         </div>
 
         <figcaption className={styles.plateCaption}>
-          <span className={styles.plateNum}>{artifact.id} / 0{total}</span>
+          <span className={styles.plateNum}>
+            {artifact.id} / 0{total}
+          </span>
           <div className={styles.plateInfo}>
             <h3 className={styles.plateTitle}>{artifact.title}</h3>
             <p className={styles.plateDesc}>{artifact.description}</p>
@@ -114,13 +130,15 @@ export const ArtifactGallery: React.FC = () => {
 
   return (
     <section id="work" className={styles.section}>
-      <div id="artifacts" style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }} aria-hidden="true" />
+      <div
+        id="artifacts"
+        style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}
+        aria-hidden="true"
+      />
 
       <Container size="full">
         <div>
-          <div className={styles.marker}>
-            Selected Artifacts
-          </div>
+          <div className={styles.marker}>Selected Artifacts</div>
           <header className={styles.introBlock}>
             <div>
               <h2 className={styles.introTitle}>
@@ -129,7 +147,9 @@ export const ArtifactGallery: React.FC = () => {
             </div>
             <div>
               <p className={styles.introDesc}>
-                Every deliverable produced by Brandmania exists as a verified, high-craft brand asset designed to command immediate executive respect and unassailable pricing power.
+                Every deliverable produced by Brandmania exists as a verified, high-craft brand
+                asset designed to command immediate executive respect and unassailable pricing
+                power.
               </p>
             </div>
           </header>

@@ -5,6 +5,7 @@ export interface BrandEyeProps {
   glow?: boolean;
   className?: string;
   idSuffix?: string;
+  color?: string;
 }
 
 const SIZE_MAP = {
@@ -36,6 +37,7 @@ export function BrandEye({
   size = 'md',
   glow = true,
   className = '',
+  color = '#FFFFFF',
 }: BrandEyeProps) {
   const px = SIZE_MAP[size] || 36;
 
@@ -47,7 +49,7 @@ export function BrandEye({
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        color: '#FFFFFF',
+        color,
         width: px,
         height: px,
         minWidth: px,

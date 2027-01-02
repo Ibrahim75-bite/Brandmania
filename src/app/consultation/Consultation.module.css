@@ -2,21 +2,130 @@
   min-height: 100vh;
   background-color: #0D0118;
   color: #FAF7FF;
-  padding-top: 1rem;
   padding-bottom: clamp(4rem, 8vw, 6rem);
   position: relative;
 }
 
-.container {
-  width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+.heroSection {
+  background-color: #0D0118;
+  color: #FAF7FF;
+  padding: clamp(2rem, 4vw, 3.75rem) 0 clamp(2.5rem, 5vw, 4rem);
+  text-align: left;
 }
 
-.heroSection {
-  padding: clamp(1rem, 2.5vw, 2.5rem) 0;
-  text-align: left;
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.heroLeft {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.heroSpecCard {
+  min-width: 0;
+  background-color: #150426;
+  border: 1px solid rgba(200, 130, 255, 0.22);
+  border-radius: 0px;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.heroSpecHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(200, 130, 255, 0.16);
+}
+
+.heroSpecEyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C882FF;
+}
+
+.heroSpecBadge {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0D0118;
+  background-color: #C882FF;
+  padding: 0.25rem 0.55rem;
+  white-space: nowrap;
+}
+
+.heroSpecHeading {
+  font-family: var(--font-sans), sans-serif !important;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 700 !important;
+  color: #FAF7FF;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.heroSpecList {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.heroSpecRow {
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(200, 130, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.heroSpecLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C882FF;
+}
+
+.heroSpecValue {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #FAF7FF;
+  line-height: 1.3;
+}
+
+.heroSpecDetail {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  color: #C4B8D8;
+  line-height: 1.45;
+}
+
+.heroSpecFooter {
+  margin: 0;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(200, 130, 255, 0.16);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #A8A0B8;
 }
 
 .eyebrow {
@@ -30,15 +139,15 @@
 }
 
 .headline {
-  font-family: var(--font-sans), sans-serif;
-  font-size: clamp(1.75rem, 4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.18;
+  font-family: var(--font-sans), sans-serif !important;
+  font-size: clamp(1.75rem, 3.4vw, 2.95rem);
+  font-weight: 700 !important;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: #FAF7FF;
-  margin-bottom: 12px;
-  max-width: 28ch;
+  margin-bottom: 14px;
+  max-width: 24ch;
 }
 
 .subheadline {
@@ -158,11 +267,15 @@
 .heroMicrocopyStrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 11px;
-  color: #A8A0B8;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: #C4B8D8;
   font-family: var(--font-sans), sans-serif;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+.heroMicrocopyItem {
+  white-space: nowrap;
 }
 
 .agendaSection {
@@ -185,9 +298,9 @@
 }
 
 .sectionHeading {
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans), sans-serif !important;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 700;
+  font-weight: 700 !important;
   color: #FAF7FF;
   line-height: 1.18;
   letter-spacing: -0.015em;
@@ -218,9 +331,9 @@
 }
 
 .agendaPillarTitle {
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans), sans-serif !important;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 600 !important;
   color: #FAF7FF;
   line-height: 1.3;
 }
@@ -266,9 +379,9 @@
 }
 
 .dossierBrand {
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans), sans-serif !important;
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 700 !important;
   color: #FAF7FF;
   letter-spacing: -0.01em;
 }
@@ -340,6 +453,35 @@
   line-height: 1.5;
 }
 
+.calendlyTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 440px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 0 28px;
+  background-color: #C882FF;
+  color: #0D0118;
+  border: 1px solid #C882FF;
+  border-radius: 0px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.calendlyTrigger:hover,
+.calendlyTrigger:focus-visible {
+  background-color: #FAF7FF;
+  border-color: #FAF7FF;
+  transform: translateY(-2px);
+  outline: none;
+}
+
 .calendlyFrame {
   width: 100%;
   min-height: 700px;
@@ -362,9 +504,9 @@
 }
 
 .fallbackHeading {
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-sans), sans-serif !important;
   font-size: clamp(1.3rem, 2.2vw, 1.85rem);
-  font-weight: 700;
+  font-weight: 700 !important;
   color: #FAF7FF;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -413,7 +555,7 @@
   border-radius: 6px;
   color: #FAF7FF;
   font-family: var(--font-sans), sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   padding: 12px 14px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
   outline: none;
@@ -441,13 +583,6 @@
 .textarea {
   min-height: 90px;
   resize: vertical;
-}
-
-.checkboxGroup {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
 }
 
 .checkboxGroup {
@@ -525,6 +660,9 @@
   text-underline-offset: 3px;
   position: relative;
   z-index: 1;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .submitError {
@@ -629,6 +767,12 @@
 @media (max-width: 1024px) {
   .agendaGrid,
   .dossierGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .heroGrid {
     grid-template-columns: 1fr;
   }
 }

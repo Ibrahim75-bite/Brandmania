@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usePresence, MOTION_EASE } from '@/presentation/hooks/usePresence';
 
 export interface SwipeableSheetProps {
@@ -26,8 +27,22 @@ export const SwipeableSheet: React.FC<SwipeableSheetProps> = ({
   useEffect(() => {
     if (!isOpen) {
       setDragY(null);
+      return;
     }
-  }, [isOpen]);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!syncHistory || typeof window === 'undefined') return;
@@ -85,7 +100,7 @@ export const SwipeableSheet: React.FC<SwipeableSheetProps> = ({
     }
   };
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === 'undefined') return null;
 
   const dragging = dragY !== null;
   const sheetTransform = dragging
@@ -94,18 +109,20 @@ export const SwipeableSheet: React.FC<SwipeableSheetProps> = ({
       ? 'translateY(0)'
       : 'translateY(100%)';
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       style={{
         position: 'fixed',
         inset: 0,
+        height: '100dvh',
         zIndex: 10000,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
         pointerEvents: 'auto',
+        overscrollBehavior: 'contain',
       }}
     >
       <div
@@ -192,8 +209,13 @@ export const SwipeableSheet: React.FC<SwipeableSheetProps> = ({
               style={{
                 background: 'none',
                 border: 'none',
-                color: 'rgba(255, 255, 255, 0.5)',
+                color: 'rgba(255, 255, 255, 0.7)',
                 fontSize: '1.25rem',
+                minWidth: '44px',
+                minHeight: '44px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 cursor: 'pointer',
               }}
             >
@@ -212,6 +234,7 @@ export const SwipeableSheet: React.FC<SwipeableSheetProps> = ({
           {children}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

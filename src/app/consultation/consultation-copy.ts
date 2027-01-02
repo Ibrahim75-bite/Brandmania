@@ -15,6 +15,35 @@ export const CONSULTATION_COPY = {
     '✓ Mutual NDA Available',
     '✓ Zero Obligation',
   ],
+  heroSpec: {
+    eyebrow: 'Briefing Specification',
+    badge: 'Mutual NDA',
+    heading: 'Executive Qualification & Scope',
+    rows: [
+      {
+        label: 'Qualification Floor',
+        value: '$700,000+ Annual Revenue',
+        detail: 'Established businesses & high-ticket brands across the UK, US & UAE',
+      },
+      {
+        label: 'Track I · Engagement',
+        value: 'Full Strategic & Performance Engagement',
+        detail: 'Brand Direction, 6-Stage Margin Recovery, and Consumer Scope',
+      },
+      {
+        label: 'Track II · Advisory',
+        value: 'Strategic Consultancy',
+        detail: 'Senior diagnostic clarity and commercial roadmap prior to full rebuild',
+      },
+      {
+        label: 'Format & Governance',
+        value: '30-Min 1-on-1 · Mutual NDA',
+        detail: 'Google Meet or Zoom (US ET) · Zero obligation · Non-binding intake',
+      },
+    ],
+    footerNote:
+      'Conducted directly with Ibrahim Badreldin. Confidential unit economics and deliverables are reviewed privately under mutual NDA.',
+  },
   stickyCta: 'Reserve Confidential Briefing →',
   stickyPrompt: 'Ready to schedule your confidential 30-minute executive briefing?',
   agendaEyebrow: 'Briefing Protocol',

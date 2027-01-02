@@ -4,6 +4,7 @@ import { resolveSiteOrigin } from '@/infrastructure/config/site-origin';
 import { getAllFunnelSlugs } from '@/content/funnels';
 import { getAllArticles } from '@/content/articles';
 import { getAllCaseStudies } from '@/content/caseStudies';
+import { getPublishedProjects } from '@/data/projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = resolveSiteOrigin();
@@ -53,11 +54,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/llms-full.txt', priority: 0.7, changeFrequency: 'weekly' },
   ];
 
-  const workRoutes: RouteDefinition[] = getAllCaseStudies().map((study) => ({
-    path: `/work/${study.slug}`,
-    priority: 0.85,
-    changeFrequency: 'weekly' as const,
-  }));
+  const workRoutes: RouteDefinition[] = [
+    ...getPublishedProjects().map((project) => ({
+      path: `/work/${project.slug}`,
+      priority: 0.85,
+      changeFrequency: 'weekly' as const,
+    })),
+    ...getAllCaseStudies().map((study) => ({
+      path: `/work/${study.slug}`,
+      priority: 0.85,
+      changeFrequency: 'weekly' as const,
+    })),
+  ];
 
   const articleRoutes: RouteDefinition[] = getAllArticles().map((article) => ({
     path: `/insights/${article.slug}`,

@@ -135,10 +135,12 @@ export const MarginRecoverySection: React.FC = () => {
           <div className={styles.summaryText}>
             STATUS: <strong>AVAILABLE FOR $700,000+ ANNUAL REVENUE BRANDS</strong>
           </div>
-          <Link href="/#qualification" className={`${styles.auditCta} hit-slop`}>
-            <span>Request Margin Recovery Diagnostic</span>
-            <ArrowRight size={16} weight="bold" />
-          </Link>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+            <Link href="/#qualification" className={`${styles.auditCta} hit-slop`}>
+              <span>Request Margin Recovery Diagnostic</span>
+              <ArrowRight size={16} weight="bold" />
+            </Link>
+          </div>
         </div>
       </Container>
     </section>

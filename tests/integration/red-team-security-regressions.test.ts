@@ -10,6 +10,7 @@ import { isSafeExternalUrl, isPrivateOrReservedIp } from '@/domain/rules/ssrf-gu
 import { submitInquirySchema } from '@/domain/validation/inquiry.schema';
 import { serializeSafeJsonLd } from '@/infrastructure/seo/safe-json-ld';
 import { POST as inquiriesPost } from '@/app/api/v1/inquiries/route';
+import { GET as formTokenGet } from '@/app/api/v1/form-token/route';
 import { POST as deletionPost } from '@/app/api/v1/privacy/deletion-request/route';
 import { POST as unsubscribePost, GET as unsubscribeGet } from '@/app/api/v1/communications/unsubscribe/route';
 import { middleware } from '@/middleware';
@@ -179,14 +180,22 @@ describe('Red-Team Security Regression Suite', () => {
       expect((await botReuseRes.json()).error.code).toBe('INVALID_FORM_TOKEN');
     });
 
-    it('sets Secure, HttpOnly, and SameSite=lax on bm_form_init in production middleware', async () => {
+    it('sets Secure, HttpOnly, and SameSite=lax on bm_form_init only from the no-store form-token endpoint', async () => {
       vi.stubEnv('NODE_ENV', 'production');
-      const res = await middleware(new NextRequest('https://www.brandmania.co/'));
+      const marketingRes = await middleware(new NextRequest('https://www.brandmania.co/'));
+      expect(marketingRes.headers.get('set-cookie') || '').not.toContain('bm_form_init=');
+
+      const res = await formTokenGet();
+      expect(res.headers.get('cache-control')).toContain('no-store');
       const setCookie = res.headers.get('set-cookie') || '';
       expect(setCookie).toContain('bm_form_init=');
       expect(setCookie.toLowerCase()).toContain('httponly');
       expect(setCookie.toLowerCase()).toContain('secure');
       expect(setCookie.toLowerCase()).toContain('samesite=lax');
+
+      const token = /bm_form_init=([^;]+)/.exec(setCookie)?.[1];
+      const verification = await verifyFormToken(decodeURIComponent(token || ''));
+      expect(verification.valid).toBe(true);
     });
   });
 

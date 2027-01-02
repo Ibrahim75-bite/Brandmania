@@ -10,4 +10,3 @@ Sentry.init({
   integrations: [Sentry.serveTunnelIntegration()],
   dataCollection: { userInfo: false },
 });
-

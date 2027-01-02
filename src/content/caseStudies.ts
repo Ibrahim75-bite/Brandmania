@@ -63,7 +63,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'In this illustrative scenario, an established business delivers at a high technical tier while its external brand posture reads like a transactional vendor. Disconnected messaging and visual inconsistency weaken perceived authority and push commercial conversations toward price concessions.',
     strategicIntervention:
       'Under Track I (Full Strategic & Performance Engagement) or Track II (Strategic Consultancy) governed by mutual NDA, BRANDMANIA establishes a disciplined visual canon, codifies executive narrative standards, and aligns positioning with high-ticket buyer expectations.',
-    imageSrc: '/brand/graphics/artboard-1-our.jpg',
+    imageSrc: '/images/work/world-05-archival.webp',
     imageAlt: 'BRANDMANIA Brand Mission and Ethos Master Artboard',
     imageWidth: 1080,
     imageHeight: 1080,
@@ -155,7 +155,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'In this illustrative scenario, an established firm possesses deep cross-functional capability yet packages its work as unbundled hourly deliverables. Buyers default to comparing rate cards rather than strategic outcomes, slowing executive decisions.',
     strategicIntervention:
       'Through Brand Direction and Margin Recovery diagnostics under mutual NDA, BRANDMANIA restructures fragmented services into clearly scoped strategic tracks—separating full rebuild execution (Track I) from executive diagnostic consultancy (Track II).',
-    imageSrc: '/brand/graphics/artboard-2-services-branding.jpg',
+    imageSrc: '/brand/graphics/brandmania-ad-agency-banner.jpg',
     imageAlt: 'Brand Direction and Commercial Architecture Reference Artboard',
     imageWidth: 1400,
     imageHeight: 900,
@@ -247,7 +247,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'In this illustrative scenario, rising acquisition costs squeeze operating margin while promotional campaigns rely on seasonal markdowns and urgent gimmicks that erode brand equity among discerning buyers.',
     strategicIntervention:
       'Applying Consumer Scope behavioral dimensions alongside Margin Recovery checks, BRANDMANIA replaces discount-heavy creatives with editorial visual pacing, clearer value contrast, and friction-reduced purchase pathways prior to scaling paid media.',
-    imageSrc: '/brand/graphics/artboard-3-services-social.jpg',
+    imageSrc: '/brand/textures/brandmania-poster.jpg',
     imageAlt: 'Performance Content and Consumer Scope Architecture Artboard',
     imageWidth: 1400,
     imageHeight: 900,

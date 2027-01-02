@@ -155,7 +155,7 @@ export default function ServicesPage() {
           </div>
 
           <div style={{ textAlign: 'center', marginTop: '4rem', paddingTop: '2.5rem', borderTop: '1px solid rgba(200, 130, 255, 0.16)' }}>
-            <Link href="/#qualification" style={{ textDecoration: 'none' }}>
+            <Link href="/#qualification" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
               <Button variant="primary" size="lg">
                 Request Strategic Consultation &rarr;
               </Button>

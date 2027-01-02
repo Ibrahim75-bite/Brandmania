@@ -52,6 +52,7 @@ export function InsightsClient({ articles }: InsightsClientProps) {
                   display: 'inline-flex',
                   alignItems: 'center',
                   padding: '8px 16px',
+                  minHeight: '44px',
                   backgroundColor: isActive ? '#C882FF' : '#160429',
                   color: isActive ? '#0D0118' : '#FAF7FF',
                   border: '1px solid',
@@ -175,6 +176,7 @@ export function InsightsClient({ articles }: InsightsClientProps) {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
+                    minHeight: '44px',
                   }}
                 >
                   <span>Read Article</span>

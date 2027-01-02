@@ -60,13 +60,17 @@ export const ConsumerScopeReader: React.FC = () => {
           </div>
         </div>
 
-        <div>
+        <div className={styles.activeContent}>
           <div className={styles.activeHeader}>
-            <span className={styles.activeBadge}>DIMENSION {activeDim.id}</span>
+            <span className={styles.activeBadge} data-testid="consumer-scope-badge">
+              DIMENSION {activeDim.id}
+            </span>
             <ArchitecturalGlyph name={activeDim.glyph} size={18} color="#C882FF" />
           </div>
 
-          <h3 className={styles.activeName}>{activeDim.name}</h3>
+          <h3 className={styles.activeName} data-testid="consumer-scope-heading">
+            {activeDim.name}
+          </h3>
 
           <p className={styles.activePrinciple}>
             &ldquo;{activeDim.principle}&rdquo;

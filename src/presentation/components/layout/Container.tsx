@@ -19,11 +19,14 @@ export function Container({
 }: ContainerProps) {
   return (
     <div
+      data-layout-container={size}
       style={{
         width: '100%',
         maxWidth: sizeMap[size],
-        padding: '0 clamp(1.5rem, 4vw, 4rem)',
+        paddingInline: 'var(--gutter-x)',
+        paddingBlock: 0,
         margin: '0 auto',
+        minWidth: 0,
         ...style,
       }}
       {...props}

@@ -1,6 +1,7 @@
 
 export interface BrandConfig {
   name: string;
+  copyrightYear: number;
   tagline: string;
   internalPhilosophy: string;
   mottos: {
@@ -59,6 +60,7 @@ export interface BrandConfig {
 
 export const BRAND: BrandConfig = {
   name: 'BRANDMANIA',
+  copyrightYear: 2027,
   tagline: 'Branded for the best',
   internalPhilosophy:
     "Let people applaud your second to greatest work, because you're creating your greatest.",

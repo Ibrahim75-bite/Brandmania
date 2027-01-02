@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { Container } from '@/presentation/components/layout/Container';
 import { CONSULTATION_COPY, CALENDLY_URL } from './consultation-copy';
 import styles from './Consultation.module.css';
 
@@ -53,7 +54,7 @@ export function ConsultationClient() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          heroPastRef.current = !entry.isIntersecting;
+          heroPastRef.current = !entry.isIntersecting && entry.boundingClientRect.top < 0;
           updateStickyState();
         }
       },
@@ -187,10 +188,13 @@ export function ConsultationClient() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.container}>
+      <Container>
         <div ref={sentinelRef} style={{ height: 0 }} />
 
-        <section className={styles.agendaSection}>
+        <section
+          className={styles.agendaSection}
+          data-testid="briefing-protocol-section"
+        >
           <div className={styles.sectionHeader}>
             <span className={styles.sectionEyebrow}>
               {CONSULTATION_COPY.agendaEyebrow}
@@ -512,7 +516,7 @@ export function ConsultationClient() {
             </form>
           </div>
         </section>
-      </div>
+      </Container>
 
       {isStickyVisible && (
         <div className={styles.stickyBar} role="complementary" aria-label="Book a call">

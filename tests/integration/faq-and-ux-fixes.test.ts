@@ -127,8 +127,11 @@ describe('FAQ Page, Visible Checkbox & Clean Footer Suite', () => {
       const packageJson = JSON.parse(
         fs.readFileSync(path.join(rootDir, 'package.json'), 'utf-8')
       );
-      expect(packageJson.scripts.postbuild).toBe('node scripts/fix-font-manifest.mjs');
+      expect(packageJson.scripts.postbuild).toBe(
+        'node scripts/fix-font-manifest.mjs && node scripts/generate-static-csp-hashes.mjs'
+      );
       expect(fs.existsSync(path.join(rootDir, 'scripts/fix-font-manifest.mjs'))).toBe(true);
+      expect(fs.existsSync(path.join(rootDir, 'scripts/generate-static-csp-hashes.mjs'))).toBe(true);
     });
 
     it('repair script reconstructs the preloadable manifest and injects font preloads into prerendered HTML', () => {

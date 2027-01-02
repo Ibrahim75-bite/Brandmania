@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifyCsrfOrigin } from './infrastructure/security/origins';
-import { generateFormToken } from './infrastructure/security/form-token';
 import { isAllowedHost } from './infrastructure/security/host-policy';
 import { createCspNonce, buildContentSecurityPolicy } from './infrastructure/security/csp';
 
@@ -10,24 +9,36 @@ export async function middleware(request: NextRequest) {
   const host = request.headers.get('host') || '';
   const hostname = host.split(':')[0].toLowerCase();
   const pathname = request.nextUrl.pathname;
-  const nonce = createCspNonce();
-  const cspHeader = buildContentSecurityPolicy({
-    isDevelopment: process.env.NODE_ENV === 'development',
-    nonce,
-  });
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-nonce', nonce);
-  requestHeaders.set('Content-Security-Policy', cspHeader);
+  const isApiRoute = pathname.startsWith('/api/');
+  const usesRequestNonce = isApiRoute || pathname === '/privacy/verify';
+  const nonce = usesRequestNonce ? createCspNonce() : undefined;
+  const cspHeader = nonce
+    ? buildContentSecurityPolicy({
+        isDevelopment: process.env.NODE_ENV === 'development',
+        nonce,
+      })
+    : undefined;
+
+  const buildPassThrough = () => {
+    if (nonce && cspHeader) {
+      const requestHeaders = new Headers(request.headers);
+      requestHeaders.set('x-nonce', nonce);
+      requestHeaders.set('Content-Security-Policy', cspHeader);
+      const response = NextResponse.next({
+        request: { headers: requestHeaders },
+      });
+      response.headers.set('Content-Security-Policy', cspHeader);
+      return response;
+    }
+    return NextResponse.next();
+  };
 
   if (
     process.env.NODE_ENV === 'production' &&
     hostname.endsWith('.vercel.app')
   ) {
-    const response = NextResponse.next({
-      request: { headers: requestHeaders },
-    });
+    const response = buildPassThrough();
     response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
-    response.headers.set('Content-Security-Policy', cspHeader);
     return response;
   }
 
@@ -54,7 +65,6 @@ export async function middleware(request: NextRequest) {
     return new NextResponse(null, { status: 404 });
   }
 
-  const isApiRoute = pathname.startsWith('/api/');
   const isStateChanging = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method);
   const isWebhook = pathname.startsWith('/api/v1/webhooks');
   const isOneClickUnsubscribe = request.method === 'POST' && pathname === '/api/v1/communications/unsubscribe';
@@ -78,23 +88,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  const response = NextResponse.next({
-    request: { headers: requestHeaders },
-  });
-  response.headers.set('Content-Security-Policy', cspHeader);
-  if (request.method === 'GET' && !isApiRoute) {
-    if (!request.cookies.has('bm_form_init')) {
-      const token = await generateFormToken();
-      response.cookies.set('bm_form_init', token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        path: '/',
-        maxAge: 3600,
-      });
-    }
-  }
-  return response;
+  return buildPassThrough();
 }
 
 export const config = {

@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { LEGAL_CONTENT } from '@/content/legal';
+import { COOKIE_CONSENT_COPY } from '@/content/legalConsent';
 import { COOKIE_CONSENT_KEY } from './consent';
 
 export { COOKIE_CONSENT_KEY } from './consent';
@@ -11,34 +12,36 @@ export function CookieConsentBanner() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
+    const interactionEvents = [
+      'scroll',
+      'wheel',
+      'touchstart',
+      'pointerdown',
+      'keydown',
+    ] as const;
+
+    const removeListeners = () => {
+      interactionEvents.forEach((eventName) => {
+        window.removeEventListener(eventName, reveal);
+      });
+    };
 
     const reveal = () => {
-      if (cancelled) {
-        return;
-      }
       try {
-        if (!localStorage.getItem(COOKIE_CONSENT_KEY)) {
-          setIsVisible(true);
+        if (localStorage.getItem(COOKIE_CONSENT_KEY)) {
+          removeListeners();
+          return;
         }
-      } catch {
-        setIsVisible(true);
-      }
+      } catch {}
+      setIsVisible(true);
+      removeListeners();
     };
 
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(reveal, { timeout: 2500 });
-      return () => {
-        cancelled = true;
-        window.cancelIdleCallback(idleId);
-      };
-    }
+    interactionEvents.forEach((eventName) => {
+      window.addEventListener(eventName, reveal, { passive: true });
+    });
 
-    const timerId = window.setTimeout(reveal, 2500);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timerId);
-    };
+    return removeListeners;
   }, []);
 
   const handleAcceptAnalytics = () => {
@@ -71,12 +74,13 @@ export function CookieConsentBanner() {
     setIsVisible(false);
   };
 
-  if (!isVisible) return null;
+  if (!isVisible || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <aside
       role="region"
       aria-label="Cookie and Privacy Consent"
+      data-testid="cookie-consent-banner"
       style={{
         position: 'fixed',
         bottom: 0,
@@ -113,7 +117,7 @@ export function CookieConsentBanner() {
               fontWeight: 600,
             }}
           >
-            {LEGAL_CONTENT.cookieConsent.bannerTitle}
+            {COOKIE_CONSENT_COPY.bannerTitle}
           </span>
           <p
             style={{
@@ -123,7 +127,7 @@ export function CookieConsentBanner() {
               margin: 0,
             }}
           >
-            {LEGAL_CONTENT.cookieConsent.bannerText}{' '}
+            {COOKIE_CONSENT_COPY.bannerText}{' '}
             <Link
               href="/privacy"
               style={{
@@ -164,7 +168,7 @@ export function CookieConsentBanner() {
               transition: 'all 0.2s ease',
             }}
           >
-            {LEGAL_CONTENT.cookieConsent.acceptAllLabel}
+            {COOKIE_CONSENT_COPY.acceptAllLabel}
           </button>
 
           <button
@@ -185,10 +189,11 @@ export function CookieConsentBanner() {
               transition: 'all 0.2s ease',
             }}
           >
-            {LEGAL_CONTENT.cookieConsent.essentialOnlyLabel}
+            {COOKIE_CONSENT_COPY.essentialOnlyLabel}
           </button>
         </div>
       </div>
-    </aside>
+    </aside>,
+    document.body
   );
 }

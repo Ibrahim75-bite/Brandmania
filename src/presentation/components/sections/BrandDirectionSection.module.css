@@ -23,6 +23,7 @@
   gap: 2rem;
   position: sticky;
   top: 100px;
+  min-width: 0;
 }
 
 .marker {
@@ -38,7 +39,7 @@
 
 .headline {
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(3rem, 5.5vw, 5.25rem);
+  font-size: clamp(2.75rem, 5.5vw, 5.25rem);
   font-weight: 400;
   line-height: 0.94;
   letter-spacing: -0.02em;
@@ -59,14 +60,23 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1rem 0;
+  padding: 1.05rem 0;
   border-bottom: 1px solid rgba(13, 1, 24, 0.1);
 }
 
-.pillarLeft {
+.pillarLead {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.pillarMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
 }
 
 .pillarNum {
@@ -74,28 +84,83 @@
   font-size: 11px;
   font-weight: 600;
   color: #4A0099;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.pillarIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  flex-shrink: 0;
+}
+
+.pillarIcon {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .pillarTitle {
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 400;
+  line-height: 1.2;
   color: #070709;
+  margin: 0;
 }
 
 .pillarDesc {
   font-family: var(--font-body), sans-serif;
-  font-size: 12px;
+  font-size: 12.5px;
   color: #3D3A45;
   text-align: right;
   max-width: 240px;
-  line-height: 1.45;
+  flex-shrink: 0;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.brandingTestLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.9rem 1.25rem;
+  border: 2px solid #151218;
+  background-color: #FCF9F2;
+  color: #151218;
+  box-shadow: 4px 4px 0 #151218;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.brandingTestLink:hover,
+.brandingTestLink:focus-visible {
+  background-color: #151218;
+  color: #FCF9F2;
+  outline: 2px solid #4A0099;
+  outline-offset: 2px;
 }
 
 .rightCol {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 .tabsNav {
@@ -153,6 +218,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   padding: 0.85rem 1.25rem;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
@@ -175,5 +242,35 @@
 
   .leftCol {
     position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .pillarRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    padding: 1.35rem 0;
+  }
+
+  .pillarLead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .pillarTitle {
+    width: 100%;
+    font-size: 1.35rem;
+    line-height: 1.22;
+  }
+
+  .pillarDesc {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.55;
   }
 }

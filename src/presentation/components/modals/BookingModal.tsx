@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useCallback, useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { BrandEye } from '../primitives/BrandEye';
 import { Button } from '../primitives/Button';
 import { Badge } from '../primitives/Badge';
@@ -82,6 +83,7 @@ export function BookingModal({
     if (isOpen) {
       timestampRef.current = new Date().toUTCString();
       triggerRef.current = document.activeElement as HTMLElement | null;
+      const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
 
@@ -98,7 +100,7 @@ export function BookingModal({
 
       return () => {
         clearTimeout(focusTimer);
-        document.body.style.overflow = 'unset';
+        document.body.style.overflow = previousOverflow;
         window.removeEventListener('keydown', handleKeyDown);
         if (triggerRef.current && typeof triggerRef.current.focus === 'function') {
           triggerRef.current.focus();
@@ -107,7 +109,7 @@ export function BookingModal({
     }
   }, [isOpen, handleKeyDown]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const rawBookingUrl = bookingUrl || MODAL_BOOKING_URL;
   let effectiveBookingUrl: string | undefined;
@@ -123,13 +125,14 @@ export function BookingModal({
   }
   const hasExternalBooking = Boolean(effectiveBookingUrl);
 
-  return (
+  return createPortal(
     <div
       className={styles.overlay}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
+      data-testid="booking-modal-overlay"
     >
       <div
         ref={modalRef}
@@ -305,6 +308,7 @@ export function BookingModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

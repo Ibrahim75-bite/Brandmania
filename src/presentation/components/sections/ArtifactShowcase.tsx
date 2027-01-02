@@ -52,22 +52,35 @@ export const ArtifactShowcase: React.FC<{ items: ShowcaseItem[] }> = ({ items })
   }
 
   return (
-    <div className={styles.stickyHud} role="region" aria-label="Showcase Navigation HUD">
+    <div
+      className={styles.stickyHud}
+      role="region"
+      aria-label="Showcase Navigation HUD"
+      data-testid="artifact-showcase-hud"
+    >
       <div className={styles.hudLeft}>
         <span className={styles.hudCounter}>
           {active.id} / 0{items.length}
         </span>
-        <span className={styles.hudActiveTitle}>{active.title}</span>
+        <span className={styles.hudActiveTitle} data-testid="artifact-hud-title">
+          {active.title}
+        </span>
       </div>
 
-      <div className={styles.hudPills} role="tablist" aria-label="Artifact Selectors">
+      <div
+        className={styles.hudPills}
+        role="tablist"
+        aria-label="Artifact Selectors"
+        data-testid="artifact-hud-pills"
+      >
         {items.map((item, idx) => (
           <button
             key={item.id}
+            type="button"
             role="tab"
             aria-selected={idx === activeIndex}
             onClick={() => scrollToArtwork(item.id, idx)}
-            className={`${styles.hudPill} ${idx === activeIndex ? styles.hudPillActive : ''} hit-slop`}
+            className={`${styles.hudPill} ${idx === activeIndex ? styles.hudPillActive : ''}`}
           >
             {item.id}
           </button>

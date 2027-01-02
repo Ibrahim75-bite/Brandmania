@@ -24,6 +24,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({
       id="structured-data-jsonld"
       type="application/ld+json"
       nonce={nonce}
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{ __html: jsonLdString }}
     />
   );

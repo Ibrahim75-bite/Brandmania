@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { headers } from 'next/headers';
 import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import React from 'react';
 import '../presentation/styles/globals.css';
@@ -32,7 +31,6 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
-  preload: false,
 });
 
 export const metadata: Metadata = constructMetadata();
@@ -44,12 +42,11 @@ export const viewport: Viewport = {
   themeColor: '#0D011A',
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const nonce = (await headers()).get('x-nonce') ?? undefined;
   const fontVariables = `${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`;
 
   return (
@@ -59,15 +56,15 @@ export default async function RootLayout({
         style={{
           display: 'flex',
           flexDirection: 'column',
-          minHeight: '100vh',
+          minHeight: '100dvh',
           backgroundColor: 'var(--ground-primary, #0D011A)',
           color: 'var(--ink-primary, #FAF7FF)',
           fontFamily: 'var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif',
         }}
       >
         <SkipToContent />
-        <AnalyticsProvider nonce={nonce}>
-          <StructuredData nonce={nonce} />
+        <AnalyticsProvider>
+          <StructuredData />
           <SmoothScroll />
           <Header />
           <main id="main-content" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>

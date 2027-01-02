@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import {
   BookOpenText,
   ChatText,
@@ -35,19 +36,35 @@ export const BrandDirectionSection: React.FC = () => {
               Aligning what you are with what the market perceives
             </h2>
 
-            <div className={styles.pillarsList}>
+            <div className={styles.pillarsList} data-testid="brand-direction-pillars">
               {pillars.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
-                  <div key={pillar.num} className={styles.pillarRow}>
-                    <div className={styles.pillarLeft}>
-                      <span className={styles.pillarNum}>{pillar.num}</span>
-                      <Icon size={16} weight="duotone" color="#4A0099" data-contrast="#3D3A45" />
-                      <span className={styles.pillarTitle}>{pillar.title}</span>
+                  <div
+                    key={pillar.num}
+                    className={styles.pillarRow}
+                    data-testid={`pillar-row-${pillar.num}`}
+                  >
+                    <div className={styles.pillarLead}>
+                      <div className={styles.pillarMeta} data-testid={`pillar-meta-${pillar.num}`}>
+                        <span className={styles.pillarNum}>{pillar.num}</span>
+                        <span className={styles.pillarIconWrap} aria-hidden="true">
+                          <Icon
+                            size={18}
+                            weight="duotone"
+                            color="#4A0099"
+                            className={styles.pillarIcon}
+                            data-contrast="#3D3A45"
+                          />
+                        </span>
+                      </div>
+                      <h3 className={styles.pillarTitle} data-testid={`pillar-title-${pillar.num}`}>
+                        {pillar.title}
+                      </h3>
                     </div>
-                    <span className={styles.pillarDesc}>
+                    <p className={styles.pillarDesc} data-testid={`pillar-desc-${pillar.num}`}>
                       {pillar.desc}
-                    </span>
+                    </p>
                   </div>
                 );
               })}
